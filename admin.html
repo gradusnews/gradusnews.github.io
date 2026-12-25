@@ -116,6 +116,9 @@ input:focus,select:focus{border-color:var(--yellow)}
               <input type="url" id="img" placeholder="https://..." autocomplete="off">
             </div>
           </div>
+          <label style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--text);display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:14px">
+              <input type="checkbox" id="hero" style="width:auto;accent-color:#f9ba02"> Сделать главной новостью (HERO)
+          </label>
           <label>Текст новости</label>
           <div class="toolbar">
             <button type="button" class="tb" onclick="cmd('bold')"><b>Ж</b> жирный</button>
@@ -262,7 +265,7 @@ function renderList(){
   box.innerHTML=sorted.map(function(n){
     return '<div class="item" onclick="editItem(\''+n.id+'\')">'
       +'<div class="t">'+esc(n.title)+'</div>'
-      +'<div class="m"><span class="chip '+CATS[n.cat].c+'">'+CATS[n.cat].n+'</span>'
+      +'<div class="m">'+(n.hero?'<span class="chip" style="background:#f9ba02">HERO</span>':'')+'<span class="chip '+CATS[n.cat].c+'">'+CATS[n.cat].n+'</span>'
       +'<span>'+fmtDate(n.dt)+'</span>'
       +'<span class="acts"><button class="mini" onclick="event.stopPropagation();editItem(\''+n.id+'\')">править</button>'
       +'<button class="mini" onclick="event.stopPropagation();downloadItem(\''+n.id+'\')">html</button>'
@@ -297,6 +300,9 @@ function save(){
   if(!/^[a-z0-9-]+$/.test(slug)){alert('Slug может содержать только латиницу, цифры и дефис');return}
   var dup=news.find(function(n){return n.slug===slug && n.id!==editId});
   if(dup){slug=slug+'-2'}
+  if(document.getElementById('hero').checked){
+  news.forEach(function(n){n.hero=false});
+}
   var item={
     id:editId||('n'+Date.now()),
     title:title,
@@ -304,6 +310,7 @@ function save(){
     dt:document.getElementById('dt').value||nowLocal(),
     slug:slug,
     img:document.getElementById('img').value.trim(),
+    hero:document.getElementById('hero').checked,
     body:body
   };
   if(editId){
@@ -328,6 +335,7 @@ function editItem(id){
   document.getElementById('dt').value=n.dt; dtFromValue();
   document.getElementById('slug').value=n.slug;
   document.getElementById('img').value=n.img||'';
+  document.getElementById('hero').checked=!!n.hero;
   document.getElementById('body').innerHTML=n.body;
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -355,6 +363,7 @@ function resetForm(){
   document.getElementById('saveBtn').textContent='Сохранить новость';
   document.getElementById('f').reset();
   document.getElementById('slug').value='';
+  document.getElementById('hero').checked=false;
   document.getElementById('body').innerHTML='';
   document.getElementById('dt').value=nowLocal(); dtFromValue();
 }
@@ -651,7 +660,8 @@ function generateSite(){
   if(!news.length){alert('Сначала сохраните хотя бы одну новость');return}
   var sorted=news.slice().sort(function(a,b){return b.dt.localeCompare(a.dt)});
   var files=[];
-  var hero=sorted[0], rest=sorted.slice(1);
+  var hero=sorted.find(function(n){return n.hero})||sorted[0];
+var rest=sorted.filter(function(n){return n!==hero});
   var idx='<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
   +'<title>Градус — сводки онлайн</title><meta name="description" content="Актуальные происшествия: ДТП, пожары, криминал. Сводки онлайн."><style>'+pageCSS()+'</style></head><body>'
   +topbarHTML()+headerHTML(false)+'<div class="wrap">';
@@ -690,7 +700,8 @@ function saveFile(html,name){
 function downloadIndex(){
   if(!news.length){alert('Сначала сохраните хотя бы одну новость');return}
   var sorted=news.slice().sort(function(a,b){return b.dt.localeCompare(a.dt)});
-  var hero=sorted[0], rest=sorted.slice(1);
+  var hero=sorted.find(function(n){return n.hero})||sorted[0];
+var rest=sorted.filter(function(n){return n!==hero});
   var idx='<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
   +'<title>ГРАДУС — сводки online</title><meta name="description" content="Сводки происшествий в режиме реального времени: ДТП, пожары, криминал, ЧС.">'
   +'<style>'+pageCSS()+'</style></head><body>'
