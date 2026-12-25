@@ -74,6 +74,7 @@ input:focus,select:focus{border-color:var(--yellow)}
     <div>
       <div class="panel">
         <h2 id="formTitle">Новая новость</h2>
+        <div id="draftSt" style="font-size:12px;color:#f9ba02;min-height:16px;margin:-4px 0 10px"></div>
         <form id="f" onsubmit="return false">
           <label>Заголовок</label>
           <input type="text" id="title" placeholder="Например: В Донецке ночью горел склад" autocomplete="off">
@@ -128,6 +129,7 @@ input:focus,select:focus{border-color:var(--yellow)}
             <button type="button" class="tb" onclick="cmd('insertUnorderedList')">• Список</button>
             <button type="button" class="tb" onclick="cmd('insertOrderedList')">1. Список</button>
             <button type="button" class="tb" onclick="cmd('formatBlock','BLOCKQUOTE')">Цитата</button>
+            <button type="button" class="tb" onclick="addLink()">Ссылка</button>
             <button type="button" class="tb" onclick="cmd('removeFormat')">Очистить формат</button>
           </div>
           <div id="body" contenteditable="true"></div>
@@ -231,7 +233,7 @@ function nowLocal(){
 function pad(n){return (n<10?'0':'')+n}
 (function(){
   var h=document.getElementById('dtH'),m=document.getElementById('dtM');
-  for(var i=0;i<24;i++){var o=document.createElement('option');o.value=pad(i);o.textContent=pad(i)+':00'.slice(3);h.appendChild(o)}
+  for(var i=0;i<24;i++){var o=document.createElement('option');o.value=pad(i);o.textContent=pad(i)+':00';h.appendChild(o)}
   for(var j=0;j<60;j+=5){var o2=document.createElement('option');o2.value=pad(j);o2.textContent=':'+pad(j);m.appendChild(o2)}
 })();
 function dateStr(back){
@@ -252,7 +254,7 @@ function dtFromValue(){
   if(ds===dateStr(0))sel.value='today';
   else if(ds===dateStr(1))sel.value='yesterday';
   else if(ds===dateStr(2))sel.value='before';
-  else{sel.value='custom';document.getElementById('dtDate').value=ds;di=document.getElementById('dtDate');di.style.display='block'}
+  else{sel.value='custom';document.getElementById('dtDate').value=ds;var di=document.getElementById('dtDate');di.style.display='block'}
   if(/^[0-9]{2}:[0-9]{2}$/.test(tm)){
     document.getElementById('dtH').value=tm.slice(0,2);
     var mv=Math.round(parseInt(tm.slice(3,5),10)/5)*5;if(mv===60)mv=55;
@@ -268,7 +270,7 @@ function renderList(){
   box.innerHTML=sorted.map(function(n){
     return '<div class="item" onclick="editItem(\''+n.id+'\')">'
       +'<div class="t">'+esc(n.title)+'</div>'
-      +'<div class="m">'+(n.hero?'<span class="chip" style="background:#f9ba02">HERO</span>':'')+'<span class="chip '+CATS[n.cat].c+'">'+CATS[n.cat].n+'</span>'
+      +'<div class="m">'+(n.hero?'<span class="chip" style="background:#f9ba02">HERO</span>':'')+'<span class="chip '+(CATS[n.cat]||CATS.obshestvo).c+'">'+(CATS[n.cat]||CATS.obshestvo).n+'</span>'
       +'<span>'+fmtDate(n.dt)+'</span>'
       +'<span class="acts"><button class="mini" onclick="event.stopPropagation();editItem(\''+n.id+'\')">править</button>'
       +'<button class="mini" onclick="event.stopPropagation();downloadItem(\''+n.id+'\')">html</button>'
@@ -292,7 +294,21 @@ function cmd(c,v){
   document.getElementById('body').focus();
   document.execCommand(c,false,v||null);
 }
-
+function addLink(){
+  var url=prompt('Адрес ссылки (например, https://tass.ru/...)');
+  if(!url)return;
+  if(!/^https?:\/\//i.test(url))url='https://'+url;
+  var b=document.getElementById('body');
+  b.focus();
+  document.execCommand('createLink',false,url);
+  var links=b.querySelectorAll('a');
+  for(var i=0;i<links.length;i++){
+    if(!links[i].getAttribute('href'))continue;
+    links[i].style.color='#F9BA02';
+    links[i].style.fontWeight='700';
+    links[i].style.textDecoration='underline';
+  }
+}
 function save(){
   var title=document.getElementById('title').value.trim();
   var body=document.getElementById('body').innerHTML.trim();
@@ -350,6 +366,7 @@ function editItem(id){
   document.getElementById('img').value=n.img||'';
   document.getElementById('hero').checked=!!n.hero;
   document.getElementById('body').innerHTML=n.body;
+  draftSaveNow();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function delItem(id){
@@ -384,7 +401,12 @@ function resetForm(){
   document.getElementById('slug').value='';
   document.getElementById('hero').checked=false;
   document.getElementById('body').innerHTML='';
-  function copyText(t,label){
+  draftClear();
+  document.getElementById('dt').value=nowLocal(); dtFromValue();
+}
+
+/* ---------- копирование ---------- */
+function copyText(t,label){
   function done(){
     var st=document.getElementById('genSt');
     st.className='st ok';
@@ -415,8 +437,62 @@ function copyIndex(){
   window._cpIndex=true;
   downloadIndex();
 }
-  document.getElementById('dt').value=nowLocal(); dtFromValue();
+
+/* ---------- черновик ---------- */
+var DKEY='pn_draft';
+var draftTimer=null;
+function draftSaveNow(){
+  var d={
+    time:Date.now(),
+    editId:editId||'',
+    title:document.getElementById('title').value,
+    cat:document.getElementById('cat').value,
+    dt:document.getElementById('dt').value,
+    slug:document.getElementById('slug').value,
+    slugTouched:!!slugTouched,
+    img:document.getElementById('img').value,
+    hero:document.getElementById('hero').checked,
+    body:document.getElementById('body').innerHTML
+  };
+  if(!stripHtml(d.body)&&!d.title.trim()&&!d.editId){try{localStorage.removeItem(DKEY)}catch(e){}return}
+  try{localStorage.setItem(DKEY,JSON.stringify(d))}catch(e){}
+  var st=document.getElementById('draftSt');
+  if(st)st.textContent='Черновик сохранён '+pad(new Date().getHours())+':'+pad(new Date().getMinutes());
 }
+function draftSave(){
+  if(draftTimer)clearTimeout(draftTimer);
+  draftTimer=setTimeout(draftSaveNow,400);
+}
+function draftClear(){
+  try{localStorage.removeItem(DKEY)}catch(e){}
+  var st=document.getElementById('draftSt');
+  if(st)st.textContent='';
+}
+function draftRestore(){
+  var d=null;
+  try{d=JSON.parse(localStorage.getItem(DKEY)||'null')}catch(e){}
+  if(!d) return;
+  if(!stripHtml(d.body||'')&&!(d.title||'').trim()) return;
+  editId=d.editId||null;
+  slugTouched=!!d.slugTouched;
+  document.getElementById('formTitle').textContent=editId?'Правка новости (черновик восстановлен)':'Новая новость (черновик восстановлен)';
+  if(editId)document.getElementById('saveBtn').textContent='Сохранить изменения';
+  document.getElementById('title').value=d.title||'';
+  document.getElementById('cat').value=d.cat||'dtp';
+  document.getElementById('dt').value=d.dt||nowLocal();
+  dtFromValue();
+  document.getElementById('slug').value=d.slug||'';
+  document.getElementById('img').value=d.img||'';
+  document.getElementById('hero').checked=!!d.hero;
+  document.getElementById('body').innerHTML=d.body||'';
+  var st=document.getElementById('draftSt');
+  if(st&&d.time){var t=new Date(d.time);st.textContent='Черновик восстановлен — последний раз сохранён в '+pad(t.getHours())+':'+pad(t.getMinutes());}
+}
+(function(){
+  var f=document.getElementById('f');
+  f.addEventListener('input',draftSave);
+  f.addEventListener('change',draftSave);
+})();
 
 /* ---------- генерация сайта ---------- */
 function cardHTML(n,wide){
@@ -451,6 +527,7 @@ function categoryPageHTML(catKey){
     pg+='<div class="grid3">'+sorted.map(function(x){return cardHTML(x,false)}).join('')+'</div>';
   }
   pg+='</div></section></main>'+footerHTML()
+  +'<script>window.NEWS_INDEX='+newsIndexJSON()+';<\/script>'
   +'<script>'+pageJS(tickerItems())+'<\/script></body></html>';
   return pg;
 }
@@ -473,7 +550,7 @@ function leadOf(n){return n.lead||n.d||n.desc||n.description||n.body||''}
 function bodyOf(n){return n.body||n.text||n.content||n.lead||''}
 function imgOf(n){
   var v=(n.img||'').trim();
-  return v?'img/'+v:'';
+  return !v?'':(/^(https?:|data:|\/\/|img\/)/i.test(v)?v:'img/'+v);
 }
 function fmtTime(n){
   var d=String(n.dt||'');
@@ -579,6 +656,8 @@ function pageCSS(){
   +'.art__meta{font-size:13px;color:var(--muted);margin-bottom:16px}'
   +'.art__meta b{color:var(--red);text-transform:uppercase;font-size:11px;letter-spacing:.5px}'
   +'.art img{max-width:100%;border-radius:4px;margin:6px 0 14px}'
+  +'.art a:not(.back){color:#F9BA02;font-weight:700;text-decoration:underline}'
+  +'.art a:not(.back):hover{color:#d64541}'
   +'.art p{margin:0 0 14px}'
   +'.art h2{margin:22px 0 8px;font-size:22px}'
   +'.art h3{margin:16px 0 6px;font-size:17px}'
@@ -693,7 +772,7 @@ function articleHTML(n){
   }
   return '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
   +'<title>'+esc(titleOf(n))+' — Градус</title>'
-  +'<meta name="description" content="'+esc(leadOf(n)).slice(0,160)+'">'
+  +'<meta name="description" content="'+esc(stripHtml(leadOf(n))).slice(0,160)+'">'
   +'<style>'+pageCSS()+'</style></head><body>'
   +topbarHTML()+headerHTML(false)
   +'<main><div class="art">'
@@ -703,42 +782,13 @@ function articleHTML(n){
   +(imgOf(n)?'<img src="'+esc(imgOf(n))+'" alt="">':'')
   +out
   +'</div></main>'+footerHTML()
+  +'<script>window.NEWS_INDEX='+newsIndexJSON()+';<\/script>'
   +'<script>'+pageJS(tickerItems())+'<\/script></body></html>';
 }
 
-function generateSite(){
-  if(!news.length){alert('Сначала сохраните хотя бы одну новость');return}
-  var sorted=news.slice().sort(function(a,b){return b.dt.localeCompare(a.dt)});
-  var files=[];
-  var hero=sorted.find(function(n){return n.hero})||sorted[0];
-var rest=sorted.filter(function(n){return n!==hero});
-  var idx='<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-  +'<title>Градус — сводки онлайн</title><meta name="description" content="Актуальные происшествия: ДТП, пожары, криминал. Сводки онлайн."><style>'+pageCSS()+'</style></head><body>'
-  +topbarHTML()+headerHTML(false)+'<div class="wrap">';
-  if(rest.length){
-    idx+='<div class="grid">'+cardHTML(hero,true)
-    +'<div>'+rest.slice(0,3).map(function(n){return cardHTML(n,false)}).join('')+'</div></div>';
-    if(rest.length>3){
-      idx+='<div class="sec-t">Все новости</div><div class="cards">'
-      +rest.slice(3).map(function(n){return cardHTML(n,false)}).join('')+'</div>';
-    }
-  } else {
-    idx+=cardHTML(hero,true);
-  }
-  idx+='</div>'+footerHTML()+'</body></html>';
-  files.push({name:'index.html',data:new TextEncoder().encode(idx)});
-  sorted.forEach(function(n){
-    files.push({name:'novosti/'+n.slug+'.html',data:new TextEncoder().encode(articleHTML(n))});
-  });
-  var blob=makeZip(files);
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='sayt-proisshestviya.zip';
-  document.body.appendChild(a); a.click(); a.remove();
-  document.getElementById('genSt').className='st ok';
-  document.getElementById('genSt').textContent='Готово! Архив скачан: index.html + '+sorted.length+' статей в novosti/. Распакуйте и откройте index.html.';
+function newsIndexJSON(){
+  return JSON.stringify(news.slice().sort(function(a,b){return b.dt.localeCompare(a.dt)}).map(function(x){return{t:titleOf(x),s:x.slug+'.html'}}).slice(0,200)).replace(/</g,'\\u003c');
 }
-
 function saveFile(html,name){
   var blob=new Blob([html],{type:'text/html;charset=utf-8'});
   var a=document.createElement('a');
@@ -748,7 +798,7 @@ function saveFile(html,name){
 }
 
 function downloadIndex(){
-  if(!news.length){alert('Сначала сохраните хотя бы одну новость');return}
+  if(!news.length){window._cpIndex=false;alert('Сначала сохраните хотя бы одну новость');return}
   var sorted=news.slice().sort(function(a,b){return b.dt.localeCompare(a.dt)});
   var hero=sorted.find(function(n){return n.hero})||sorted[0];
 var rest=sorted.filter(function(n){return n!==hero});
@@ -777,7 +827,7 @@ var rest=sorted.filter(function(n){return n!==hero});
   +'</ul></div></aside>'
   +'</div></div>';
   idx+='</main>'+footerHTML()
-  +'<script>window.NEWS_INDEX='+JSON.stringify(sorted.map(function(x){return{t:titleOf(x),s:x.slug+'.html'}}).slice(0,200)).replace(/</g,'\\u003c')+';<\/script>'
+  +'<script>window.NEWS_INDEX='+newsIndexJSON()+';<\/script>'
   +'<script>'+pageJS(tickerItems())+'<\/script></body></html>';
   if(window._cpIndex){window._cpIndex=false;copyText(idx,'index.html')}
 else saveFile(idx,'index.html');  var st=document.getElementById('genSt');
@@ -827,6 +877,7 @@ function downloadCats(){
 document.getElementById('dt').value=nowLocal(); dtFromValue();
 
 renderList();
+draftRestore();
 </script>
 </body>
 </html>
