@@ -91,9 +91,21 @@ input:focus,select:focus{border-color:var(--yellow)}
                 <option value="obshestvo">Общество</option>
               </select>
             </div>
-            <div><label>Дата и время</label>
-              <input type="datetime-local" id="dt">
-            </div>
+            <div><label>Дата публикации</label>
+  <select id="dtDay" onchange="dtSync()" style="width:100%;background:#0d0d0f;border:1px solid var(--line);border-radius:5px;color:var(--text);padding:9px 11px;font-size:14px;outline:none">
+    <option value="today">Сегодня</option>
+    <option value="yesterday">Вчера</option>
+    <option value="before">Позавчера</option>
+    <option value="custom">Другая дата…</option>
+  </select>
+  <input type="date" id="dtDate" style="display:none;width:100%;background:#0d0d0f;border:1px solid var(--line);border-radius:5px;color:var(--text);padding:9px 11px;font-size:14px;outline:none;margin-top:6px">
+  <label style="margin-top:10px">Время публикации</label>
+  <div style="display:flex;gap:6px">
+    <select id="dtH" onchange="dtSync()" style="flex:1;background:#0d0d0f;border:1px solid var(--line);border-radius:5px;color:var(--text);padding:9px 8px;font-size:14px;outline:none"></select>
+    <select id="dtM" onchange="dtSync()" style="flex:1;background:#0d0d0f;border:1px solid var(--line);border-radius:5px;color:var(--text);padding:9px 8px;font-size:14px;outline:none"></select>
+  </div>
+    <input type="hidden" id="dt">
+</div>
           </div>
           <div class="row">
             <div><label>Адрес страницы (slug)</label>
@@ -210,7 +222,38 @@ function nowLocal(){
   var d=new Date(),p=function(n){return (n<10?'0':'')+n};
   return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());
 }
-
+function pad(n){return (n<10?'0':'')+n}
+(function(){
+  var h=document.getElementById('dtH'),m=document.getElementById('dtM');
+  for(var i=0;i<24;i++){var o=document.createElement('option');o.value=pad(i);o.textContent=pad(i)+':00'.slice(3);h.appendChild(o)}
+  for(var j=0;j<60;j+=5){var o2=document.createElement('option');o2.value=pad(j);o2.textContent=':'+pad(j);m.appendChild(o2)}
+})();
+function dateStr(back){
+  var d=new Date();d.setDate(d.getDate()-back);
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+}
+function dtSync(){
+  var day=document.getElementById('dtDay').value;
+  var di=document.getElementById('dtDate');
+  di.style.display=(day==='custom')?'block':'none';
+  var ds=(day==='today')?dateStr(0):(day==='yesterday')?dateStr(1):(day==='before')?dateStr(2):(di.value||dateStr(0));
+  document.getElementById('dt').value=ds+'T'+document.getElementById('dtH').value+':'+document.getElementById('dtM').value;
+}
+function dtFromValue(){
+  var v=document.getElementById('dt').value||nowLocal();
+  var ds=v.slice(0,10),tm=v.slice(11,16);
+  var sel=document.getElementById('dtDay');
+  if(ds===dateStr(0))sel.value='today';
+  else if(ds===dateStr(1))sel.value='yesterday';
+  else if(ds===dateStr(2))sel.value='before';
+  else{sel.value='custom';document.getElementById('dtDate').value=ds;di=document.getElementById('dtDate');di.style.display='block'}
+  if(/^[0-9]{2}:[0-9]{2}$/.test(tm)){
+    document.getElementById('dtH').value=tm.slice(0,2);
+    var mv=Math.round(parseInt(tm.slice(3,5),10)/5)*5;if(mv===60)mv=55;
+    document.getElementById('dtM').value=pad(mv);
+  }
+  dtSync();
+}
 function renderList(){
   var box=document.getElementById('list');
   document.getElementById('cnt').textContent=news.length;
@@ -282,7 +325,7 @@ function editItem(id){
   document.getElementById('saveBtn').textContent='Сохранить изменения';
   document.getElementById('title').value=n.title;
   document.getElementById('cat').value=n.cat;
-  document.getElementById('dt').value=n.dt;
+  document.getElementById('dt').value=n.dt; dtFromValue();
   document.getElementById('slug').value=n.slug;
   document.getElementById('img').value=n.img||'';
   document.getElementById('body').innerHTML=n.body;
@@ -313,7 +356,7 @@ function resetForm(){
   document.getElementById('f').reset();
   document.getElementById('slug').value='';
   document.getElementById('body').innerHTML='';
-  document.getElementById('dt').value=nowLocal();
+  document.getElementById('dt').value=nowLocal(); dtFromValue();
 }
 
 /* ---------- генерация сайта ---------- */
@@ -369,7 +412,10 @@ var ICONS={
 function titleOf(n){return n.title||n.t||n.name||''}
 function leadOf(n){return n.lead||n.d||n.desc||n.description||n.body||''}
 function bodyOf(n){return n.body||n.text||n.content||n.lead||''}
-function imgOf(n){return n.img||n.image||n.photo||''}
+function imgOf(n){
+  var v=(n.img||'').trim();
+  return v?'img/'+v:'';
+}
 function fmtTime(n){
   var d=String(n.dt||'');
   if(d.length<10)return'';
@@ -516,7 +562,7 @@ function headerHTML(root){
   +'<nav class="mainnav" id="nav"><div class="container">'
   +'<button class="burger" id="burger" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="M0 0h16v2H0zM0 7h16v2H0zM0 14h16v2H0z"/></svg>Рубрики</button>'
   +'<div class="navdrop">'
-  +'<a href="index.html" class="navlink">Главное</a>'
+  +'<a href="/" class="navlink">Главное</a>'
   +'<a href="dtp.html" class="navlink">ДТП и аварии</a>'
   +'<a href="chs.html" class="navlink">Пожары и ЧС</a>'
   +'<a href="kriminal.html" class="navlink">Криминал</a>'
@@ -538,7 +584,7 @@ function footerHTML(){
   return '<footer class="footer"><div class="container"><div class="footer__grid">'
  +'<div><div class="footer__logo">Градус <span>online</span></div>'
   +'<p style="margin-top:10px">Независимая сводка происшествий: ДТП, пожары, криминал и ЧС — коротко, по фактам, круглосуточно.</p></div>'
-  +'<div><div class="footer__links"><a href="index.html">Главное</a><a href="dtp.html">ДТП и аварии</a><a href="chs.html">Пожары и ЧС</a><a href="kriminal.html">Криминал</a></div>'
+  +'<div><div class="footer__links"><a href="/">Главное</a><a href="dtp.html">ДТП и аварии</a><a href="chs.html">Пожары и ЧС</a><a href="kriminal.html">Криминал</a><a href="gaz.html">Взрывы и газ</a><a href="pogoda.html">Погода и стихия</a><a href="voda.html">На воде</a><a href="transport.html">Транспорт и ЖД</a><a href="gkh.html">ЖКХ и отключения</a><a href="obshestvo.html">Общество</a></div>'
   +'<address style="font-style:normal;margin-top:14px;line-height:1.7">Почта редакции: <a href="mailto:gradus-news@mail.ru">gradus-news@mail.ru</a><br>Телефон редакции: [телефон редакции]</address></div>'
   +'</div><div class="footer__legal"><p>Копирование материалов без разрешения правообладателей не допускается.</p>'
   +'<p style="margin-top:8px">16+ · © 2026, все права защищены.</p></div></div></footer>'
@@ -717,7 +763,8 @@ function downloadCats(){
     }, i*800);
   });
 }
-document.getElementById('dt').value=nowLocal();
+document.getElementById('dt').value=nowLocal(); dtFromValue();
+
 renderList();
 </script>
 </body>
