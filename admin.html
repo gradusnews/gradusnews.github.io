@@ -290,6 +290,12 @@ function cmd(c,v){
   document.getElementById('body').focus();
   document.execCommand(c,false,v||null);
 }
+document.getElementById('body').addEventListener('paste',function(e){
+  e.preventDefault();
+  var t=(e.clipboardData||window.clipboardData).getData('text/plain');
+  document.execCommand('insertText',false,t);
+});
+
 function addLink(){
   var url=prompt('Адрес ссылки (например, https://tass.ru/...)');
   if(!url)return;
@@ -675,6 +681,7 @@ function pageCSS(){
   +'.card:hover .card__title{color:var(--yellow)}'
   +'.badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font:700 11px "PT Sans",Arial;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:2px;z-index:2}'
   +'.section{padding:26px 0}'
+  +'.twocol{display:grid;grid-template-columns:1fr 300px;gap:36px;padding:26px 0}'
   +'.section-title{font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;border-bottom:3px solid var(--dark);padding-bottom:8px;margin-bottom:16px}'
   +'.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}'
   +'.ncard{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:transform .2s,box-shadow .2s}'
@@ -723,8 +730,11 @@ function pageCSS(){
   +'@keyframes navfade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}'
   +'@media (min-width:901px){.navdrop{overflow-x:auto;scrollbar-width:none;padding-right:60px}.navdrop::-webkit-scrollbar{display:none}}'
   +'@media (max-width:900px){.burger{display:flex}.mainnav a.navlink{display:none}.navdrop{display:none;position:absolute;top:48px;left:0;right:0;background:#1e1e1e;border-bottom:3px solid var(--yellow);box-shadow:0 10px 24px rgba(0,0,0,.35)}.mainnav.open .navdrop{display:block;animation:navfade .25s ease}.mainnav.open .navdrop a.navlink{display:block;height:auto;padding:11px 16px;font-size:13px;color:#e8e8e8;border-bottom:1px solid #2c2c2c}.mainnav.open .navdrop a.navlink:last-child{border-bottom:none}.mainnav.open .navdrop a.navlink:hover{color:var(--yellow);background:#262626}.hcenter__note{display:none}}'
-  +'@media (max-width:560px){.grid3{grid-template-columns:1fr}.logo__name{font-size:20px}}';
-}
+  +'@media (max-width:560px){.grid3{grid-template-columns:1fr}.logo__name{font-size:20px}'
+  +'.mainnews__grid{grid-template-columns:1fr}.twocol{grid-template-columns:1fr}'
+  +'.card--wide .card__title{font-size:18px}.mainnews{padding:16px 0 20px}'
+  +'.search .container{flex-direction:column}.search button{padding:10px 0}}'
+  +'@media (max-width:900px) and (min-width:561px){.grid3{grid-template-columns:repeat(2,1fr)}}';}
 
 function topbarHTML(){
   return '<header class="topbar"><div class="container">'
@@ -805,10 +815,22 @@ function pageJS(tk){
   +'})();';
 }
 
+function cleanBodyHTML(h){
+  var d=document.createElement('div');
+  d.innerHTML=h||'';
+  var els=d.querySelectorAll('[style]');
+  for(var i=0;i<els.length;i++){els[i].removeAttribute('style')}
+  var sp=d.querySelectorAll('span');
+  for(var j=0;j<sp.length;j++){
+    var p=sp[j].parentNode;
+    while(sp[j].firstChild)p.insertBefore(sp[j].firstChild,sp[j]);
+    p.removeChild(sp[j]);
+  }
+  return d.innerHTML;
+}
 function articleHTML(n){
   var b=bodyOf(n), out;
-  if(/</.test(b)){out=b}
-  else{
+  if(/</.test(b)){out=cleanBodyHTML(b)}  else{
     out=b.split(/\n\s*\n/).map(function(p){
       return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>';
     }).join('');
@@ -853,7 +875,7 @@ var rest=sorted.filter(function(n){return n!==hero});
   +cardHTML(hero,true)
   +'<div style="display:grid;gap:18px;align-content:start">'+rest.slice(0,2).map(function(x){return sideCardHTML(x)}).join('')+'</div>'
   +'</div></div></section></main>';
-  idx+='<div class="container"><div style="display:grid;grid-template-columns:1fr 300px;gap:36px;padding:26px 0">'
+  idx+='<div class="container">'<div class="twocol">'
   +'<div><h2 class="section-title">Главное сейчас</h2><ul class="newslist">'
   +sorted.slice(0,8).map(function(x){
     return '<li><time>'+esc(String(x.dt).slice(11,16))+'</time><a href="'+esc(x.slug)+'.html">'+esc(titleOf(x))+'</a><span class="newslist__cat">'+esc(CATS[x.cat]?CATS[x.cat].n:'')+'</span></li>';
