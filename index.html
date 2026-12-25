@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПРОИСШЕСТВИЯ — сводки online</title>
+<meta name="description" content="Сводки происшествий в режиме реального времени: ДТП, пожары, криминал, ЧС.">
+<style>
+:root{
+  --dark:#141414; --dark2:#1e1e1e; --yellow:#F9BA02; --red:#d64541;
+  --text:#1c1c1c; --muted:#7a7a7a; --bg:#f4f4f4; --line:#e2e2e2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"PT Sans",Arial,sans-serif;color:var(--text);background:var(--bg);font-size:16px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.container{max-width:1140px;margin:0 auto;padding:0 16px}
+
+/* ── top bar ── */
+.topbar{background:var(--dark);color:#cfcfcf;font-size:13px}
+.topbar .container{display:flex;align-items:center;gap:18px;height:38px}
+.topbar a:hover{color:var(--yellow)}
+.topbar__city{display:flex;align-items:center;gap:6px;margin-right:auto}
+.topbar__city svg{width:10px;height:10px;fill:var(--yellow)}
+.topbar__socials{display:flex;gap:12px;align-items:center}
+.topbar__socials svg{width:16px;height:16px;fill:#cfcfcf;transition:fill .2s}
+.topbar__socials a:hover svg{fill:var(--yellow)}
+.topbar__18{border:1px solid #555;padding:1px 6px;border-radius:2px;color:#999}
+
+/* ── header center ── */
+.hcenter{background:#fff;border-bottom:1px solid var(--line)}
+.hcenter .container{display:flex;align-items:center;gap:16px;padding:14px 16px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo__mark{width:52px;height:52px;background:var(--yellow);border-radius:6px;display:grid;place-items:center}
+.logo__mark svg{width:30px;height:30px;fill:#141414}
+.logo__name{font-size:26px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--dark)}
+.logo__slogan{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:2px}
+.hcenter__note{margin-left:auto;font-size:13px;color:var(--muted)}
+.hcenter__note b{color:var(--red)}
+
+/* ── nav ── */
+.mainnav{background:var(--dark2);position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.mainnav .container{display:flex;align-items:center;gap:4px;height:48px;position:relative}
+@media (min-width:901px){
+.navdrop{overflow-x:auto;scrollbar-width:none;padding-right:60px}
+.navdrop::-webkit-scrollbar{display:none}
+}
+
+.burger{display:none;background:none;border:0;color:#fff;font-size:14px;cursor:pointer;align-items:center;gap:8px;padding:0 10px}
+.burger svg{width:18px;height:18px;fill:#fff}
+.navdrop{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
+.mainnav a.navlink{color:#e8e8e8;font-size:13px;font-weight:700;text-transform:uppercase;padding:0 10px;height:48px;display:flex;align-items:center;position:relative;white-space:nowrap;flex:0 0 auto;transition:color .2s}
+.mainnav a.navlink::after{content:'';position:absolute;left:14px;right:14px;bottom:0;height:3px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.mainnav a.navlink:hover{color:var(--yellow)}
+.mainnav a.navlink:hover::after{transform:scaleX(1)}
+.mainnav__spacer{flex:0 0 8px}
+.searchbtn{background:var(--dark2);border:0;cursor:pointer;padding:0 12px;position:absolute;right:16px;top:0;height:48px;z-index:3;box-shadow:-18px 0 14px -6px rgba(30,30,30,.85)}
+.searchbtn svg{width:18px;height:18px;fill:#e8e8e8}
+.searchbtn:hover svg{fill:var(--yellow)}
+
+/* dropdown menu */
+.menu{display:none;background:#fff;border-bottom:3px solid var(--yellow);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.menu.open{display:block}
+.menu .container{padding:18px 16px 22px}
+.menu__cols{display:flex;gap:32px;flex-wrap:wrap}
+.menu__list{list-style:none;min-width:200px}
+.menu__list a{display:block;padding:7px 0;font-weight:700;font-size:15px;border-bottom:1px solid var(--line)}
+.menu__list a:hover{color:var(--yellow)}
+.menu__tabs{flex:2;min-width:280px}
+.menu__tablist{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.menu__tablist button{border:1px solid var(--line);background:#fff;padding:7px 14px;font:700 13px "PT Sans",Arial;cursor:pointer;border-radius:3px}
+.menu__tablist button.active{background:var(--dark);color:var(--yellow);border-color:var(--dark)}
+.menu__tabpanel{display:none;padding:16px;background:#fafafa;border-left:3px solid var(--yellow);font-size:14px;color:#444}
+.menu__tabpanel.active{display:block}
+
+/* search row */
+.search{display:none;background:#fff;border-bottom:1px solid var(--line)}
+.search.open{display:block}
+.search .container{padding:14px 16px;display:flex;gap:10px}
+.search input{flex:1;padding:10px 14px;border:1px solid var(--line);border-radius:3px;font:16px "PT Sans",Arial}
+.search button{background:var(--yellow);border:0;font:700 14px "PT Sans",Arial;padding:0 22px;cursor:pointer;border-radius:3px}
+
+/* ── main news ── */
+.mainnews{background:var(--dark);color:#fff;padding:22px 0 28px}
+.mainnews__grid{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.card{position:relative;display:block;overflow:hidden;border-radius:4px;background:#2a2a2a}
+.card__media{aspect-ratio:16/9;width:100%;position:relative;overflow:hidden}
+.card__media .ph{position:absolute;inset:0;display:grid;place-items:center}
+.card__media svg{width:64px;height:64px;fill:rgba(255,255,255,.55)}
+.card--wide .card__media{aspect-ratio:1056/594}
+.card--wide .ph{background:linear-gradient(120deg,#3a2f12,#141414 60%)}
+.card--fire .ph{background:linear-gradient(120deg,#4a1d1a,#1a0d0c 65%)}
+.card--road .ph{background:linear-gradient(120deg,#1f2b3a,#0d1420 65%)}
+.card--shield .ph{background:linear-gradient(120deg,#2f2340,#120d1a 65%)}
+.card--flood .ph{background:linear-gradient(120deg,#153a3a,#0c1a1a 65%)}
+.card__body{padding:14px 16px 16px}
+.card__time{font-size:12px;color:var(--yellow);letter-spacing:.5px;text-transform:uppercase}
+.card--wide .card__title{font-size:22px;font-weight:800;line-height:1.25;margin-top:6px}
+.card__title{font-size:16px;font-weight:700;line-height:1.3;margin-top:6px}
+.card:hover .card__title{color:var(--yellow)}
+.badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font:700 11px "PT Sans",Arial;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:2px;z-index:2}
+
+/* ticker */
+.ticker{background:var(--yellow);color:#141414;overflow:hidden;white-space:nowrap}
+.ticker__inner{display:inline-block;padding:8px 0;font:700 14px "PT Sans",Arial;animation:tick 40s linear infinite}
+.ticker__inner span{margin:0 28px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.ticker__inner{animation:none}.reveal{opacity:1!important;transform:none!important}}
+
+/* ── layout main+aside ── */
+.layout{display:grid;grid-template-columns:1fr 300px;gap:36px;padding:26px 0}
+.section-title{font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;border-bottom:3px solid var(--dark);padding-bottom:8px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline}
+.section-title a{font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
+.section-title a:hover{color:var(--yellow)}
+.newslist{list-style:none}
+.newslist li{padding:12px 0;border-bottom:1px solid var(--line)}
+.newslist time{font-size:12px;color:var(--red);font-weight:700;margin-right:8px}
+.newslist a{font-weight:700;font-size:15px}
+.newslist a:hover{color:var(--yellow)}
+.newslist__cat{font-size:11px;color:var(--muted);text-transform:uppercase;display:block;margin-top:3px}
+
+/* aside widgets */
+.widget{background:#fff;border:1px solid var(--line);border-radius:4px;padding:16px;margin-bottom:18px}
+.widget h4{font-size:14px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;border-left:3px solid var(--yellow);padding-left:8px}
+.widget date,.widget .date{font-size:13px;color:var(--muted)}
+.sos-list{list-style:none;font:700 15px "PT Sans",Arial}
+.sos-list li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
+.sos-list a{color:var(--red)}
+.announce{background:var(--dark);color:#fff}
+.announce h4{color:var(--yellow)}
+.announce p{font-size:13px;color:#bbb;margin-bottom:10px}
+.announce form{display:flex;flex-direction:column;gap:8px}
+.announce input,.announce textarea{background:#2a2a2a;border:1px solid #444;color:#fff;padding:8px 10px;font:14px "PT Sans",Arial;border-radius:3px}
+.announce textarea{min-height:70px;resize:vertical}
+.announce button{background:var(--yellow);border:0;padding:10px;font:700 14px "PT Sans",Arial;cursor:pointer;border-radius:3px}
+.formmsg{display:none;margin-top:10px;font-size:13px;color:var(--yellow)}
+.formmsg.show{display:block}
+
+/* ── section grids ── */
+.section{padding:26px 0}
+.section.white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section.dark{background:var(--dark);color:#fff}
+.section.dark .section-title{border-color:var(--yellow);color:#fff}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ncard{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.section.dark .ncard{background:#1e1e1e;border-color:#333}
+.ncard:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.12)}
+.ncard__media{aspect-ratio:508/286;position:relative}
+.ncard__media svg{position:absolute;left:14px;bottom:10px;width:34px;height:34px;fill:rgba(255,255,255,.6)}
+.ncard__meta{display:flex;gap:10px;align-items:center;padding:10px 14px 0;font-size:12px}
+.ncard__cat{color:var(--red);font-weight:700;text-transform:uppercase;font-size:11px}
+.section.dark .ncard time,.section.dark .ncard__meta{color:#aaa}
+.ncard time{color:var(--muted)}
+.ncard h3{padding:8px 14px 14px;font-size:15px;font-weight:700;line-height:1.35}
+.ncard:hover h3{color:var(--yellow)}
+
+/* ── footer ── */
+.footer{background:var(--dark);color:#9a9a9a;padding:34px 0 26px;font-size:13px;margin-top:30px}
+.footer a:hover{color:var(--yellow)}
+.footer__grid{display:grid;grid-template-columns:1fr 2fr;gap:36px}
+.footer__logo{color:#fff;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.footer__logo span{color:var(--yellow)}
+.footer__legal{border-top:1px solid #2a2a2a;margin-top:26px;padding-top:16px;font-size:12px;line-height:1.6}
+.footer__links{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.footer .demostamp{display:inline-block;background:#2a2a2a;color:var(--yellow);padding:2px 8px;border-radius:2px;font-weight:700;margin-bottom:10px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* pageup */
+.pageup{position:fixed;right:18px;bottom:18px;background:var(--yellow);border:0;border-radius:50%;width:44px;height:44px;cursor:pointer;display:none;place-items:center;z-index:60}
+.pageup svg{width:16px;height:16px;fill:#141414}
+.pageup.visible{display:grid}
+
+/* подложка мобильного меню */
+.nav-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+.nav-overlay.show{opacity:1;visibility:visible}
+@keyframes navfade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* responsive */
+@media (max-width:900px){
+  .mainnews__grid,.layout,.footer__grid{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+  .burger{display:flex}
+  .mainnav a.navlink{display:none}
+  .navdrop{display:none;position:absolute;top:48px;left:0;right:0;background:#1e1e1e;border-bottom:3px solid var(--yellow);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .mainnav.open .navdrop{display:block;animation:navfade .25s ease}
+  .mainnav.open .navdrop a.navlink{display:block;height:auto;padding:11px 16px;font-size:13px;color:#e8e8e8;border-bottom:1px solid #2c2c2c}
+  .mainnav.open .navdrop a.navlink:last-child{border-bottom:none}
+  .mainnav.open .navdrop a.navlink:hover{color:var(--yellow);background:#262626}
+  .hcenter__note{display:none}
+}
+@media (max-width:560px){.grid3{grid-template-columns:1fr}.logo__name{font-size:20px}}
+
+</style>
+</head>
+<body>
+
+<!-- шапка: верхняя полоса -->
+<header class="topbar">
+  <div class="container">
+    <div class="topbar__socials" aria-label="Социальные сети">
+      <a href="#" aria-label="ВКонтакте" title="ВКонтакте"><svg viewBox="0 0 64 64"><path d="M4 14h7c1 3 3 8 5 12 3 5 5 7 6 7 1 0 1-4 1-6s0-7-1-9l-2-3a1 1 0 0 1 .8-1.6h11c1 0 2 1 2 2v14s.5 3 3 0 6-8 8-13l1-2c.3-.7 1-1 2-1h7c2 0 2 1 2 3l-1 2s-3 5-6 9c-3 4-3 5-3 6s8 8 10 11c.5.9.9 1.7 1.3 2.4.7 1.3-.3 3-1.8 3h-8c-.7 0-1.4-.4-1.7-1L39 43c-3-2-3 1-3 1v2c0 2-2 4-4 4h-2S19 50 10 37 2 20 2 16c-.2-1.2.7-2 2-2z"/></svg></a>
+      <a href="#" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 512 512"><path d="M485 98 415 425c-5 23-19 29-38 18l-106-78-51 49c-6 6-10 10-21 10l8-108 195-176c8-8-2-12-13-4L147 289 43 256c-23-7-23-23 5-34l410-157c19-7 35 4 27 33z"/></svg></a>
+      <a href="#" aria-label="Одноклассники" title="Одноклассники"><svg viewBox="0 0 64 64"><path d="M32 2c-7 0-13 6-13 13s6 14 13 14 13-6 13-14S39 2 32 2zm0 18c-2 0-4-2-4-5s2-4 4-4 5 2 5 4-3 5-5 5zm17 18c-3 2-7 3-11 4l11 13c1 1 1 3 0 5-2 3-5 3-7 0l-10-11-10 11c-1 1-2 2-3 2-1 0-3-1-4-2-1-2-1-4 0-5l10-13c-4-1-7-2-11-4-2-1-3-4-2-6 1-2 4-3 6-2 8 4 17 4 25 0 2-1 5 0 6 2 1 2 0 5-2 6z"/></svg></a>
+    </div>
+    <span class="topbar__18">16+</span>
+  </div>
+</header>
+
+<!-- шапка: логотип -->
+<header class="hcenter">
+  <div class="container">
+    <a href="#" class="logo">
+      <span class="logo__mark"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>
+      <span>
+        <span class="logo__name">Градус</span>
+        <span class="logo__slogan" style="display:block">сводки online</span>
+      </span>
+    </a>
+    <p class="hcenter__note">Режим работы редакции: круглосуточно<br><b>Экстренно: 112</b></p>
+  </div>
+</header>
+
+<!-- навигация -->
+<nav class="mainnav" id="nav">
+  <div class="container">
+    <button class="burger" id="burger" aria-expanded="false">
+      <svg viewBox="0 0 16 16"><path d="M0 0h16v2H0zM0 7h16v2H0zM0 14h16v2H0z"/></svg>
+      Рубрики
+    </button>
+    <div class="navdrop">
+      <a href="#main" class="navlink">Главное</a>
+      <a href="dtp.html" class="navlink">ДТП и аварии</a>
+      <a href="chs.html" class="navlink">Пожары и ЧС</a>
+      <a href="kriminal.html" class="navlink">Криминал</a>
+      <a href="gaz.html" class="navlink">Взрывы и газ</a>
+      <a href="pogoda.html" class="navlink">Погода и стихия</a>
+      <a href="voda.html" class="navlink">На воде</a>
+      <a href="transport.html" class="navlink">Транспорт и ЖД</a>
+      <a href="gkh.html" class="navlink">ЖКХ и отключения</a>
+      <a href="obshestvo.html" class="navlink">Общество</a>
+      <a href="#sos" class="navlink">Сообщить</a>
+    </div>
+    <span class="mainnav__spacer"></span>
+    <button class="searchbtn" id="searchbtn" aria-label="Поиск">
+      <svg viewBox="0 0 24 24"><path d="M20.6 18.4 15.9 13.7a7 7 0 1 0-2.2 2.2l4.7 4.7a1.5 1.5 0 0 0 2.2-2.2zM5 10a5 5 0 1 1 10 0A5 5 0 0 1 5 10z"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- строка поиска -->
+<div class="search" id="search">
+  <form class="container" id="searchform">
+    <input type="text" id="searchq" placeholder="Поиск по сайту" aria-label="Поиск">
+    <button type="submit">Искать</button>
+  </form>
+</div>
+
+<!-- бегущая строка -->
+<div class="ticker" aria-label="Экстренная лента">
+  <div class="ticker__inner" id="ticker"></div>
+</div>
+<main>
+  <!-- главный блок -->
+  <section class="mainnews" id="main">
+    <div class="container">
+      <div class="mainnews__grid">
+        <a href="#dtp" class="card card--wide">
+          <span class="badge">Срочно</span>
+          <div class="card__media"><div class="ph"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div></div>
+          <div class="card__body">
+            <span class="card__time">Сегодня · обновляется</span>
+            <h1 class="card__title">Заголовок главной новости. Здесь разместите самую важную сводку дня — происшествие, которое обсуждают прямо сейчас</h1>
+          </div>
+        </a>
+        <div style="display:grid;gap:18px;align-content:start">
+          <a href="#fire" class="card card--fire">
+            <div class="card__media"><div class="ph"><svg viewBox="0 0 24 24"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-1-2-1-3 3 2 4 4 4 6a6 6 0 0 1-12 0c0-5 5-7 6-12z"/></svg></div></div>
+            <div class="card__body">
+              <span class="card__time">Пожары и ЧС</span>
+              <h2 class="card__title">Заголовок второй новости: место для сводки о пожаре или аварии</h2>
+            </div>
+          </a>
+          <a href="#crime" class="card card--road">
+            <div class="card__media"><div class="ph"><svg viewBox="0 0 24 24"><path d="M6 11 8 6h8l2 5h2v2h-1a2 2 0 1 1-4 0H9a2 2 0 1 1-4 0H4v-2h2zm3-4-1 3h8l-1-3z"/></svg></div></div>
+            <div class="card__body">
+              <span class="card__time">ДТП</span>
+              <h2 class="card__title">Заголовок третьей новости: место для сводки о ДТП</h2>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- лента главное + колонка -->
+  <div class="container">
+    <div class="layout">
+      <div>
+        <h2 class="section-title">Главное сейчас <a href="#dtp">все сводки →</a></h2>
+        <ul class="newslist">
+          <li><time>17:40</time><a href="#dtp">Авария на трассе: перекрыто движение, на месте работают экипажи ДПС</a><span class="newslist__cat">ДТП и аварии</span></li>
+          <li><time>16:55</time><a href="#fire">Пожар в жилом доме локализован: спасатели эвакуировали жильцов</a><span class="newslist__cat">Пожары и ЧС</span></li>
+          <li><time>16:10</time><a href="#crime">Сотрудники полиции просят помощи в розыске: приметы пропавшего</a><span class="newslist__cat">Криминал</span></li>
+          <li><time>15:30</time><a href="#fire">Повреждение на газопроводе: часть улицы перекрыта, работы идут</a><span class="newslist__cat">Пожары и ЧС</span></li>
+          <li><time>14:05</time><a href="#dtp">Обвал грунта временно закрыл участок дороги — объезд по другой трассе</a><span class="newslist__cat">Общество</span></li>
+        </ul>
+      </div>
+      <aside>
+        <div class="widget">
+          <div class="date" id="datetoday">Сегодня</div>
+        </div>
+        <div class="widget">
+          <h4>Экстренные телефоны</h4>
+          <ul class="sos-list">
+            <li>Единый номер <a href="tel:112">112</a></li>
+            <li>Пожарные <a href="tel:101">101</a></li>
+            <li>Полиция <a href="tel:102">102</a></li>
+            <li>Скорая помощь <a href="tel:103">103</a></li>
+            <li>Газовая служба <a href="tel:104">104</a></li>
+          </ul>
+        </div>
+        <div class="widget announce" id="sos">
+          <h4>Сообщить о происшествии</h4>
+          <p>Стать свидетелем ЧП? Напишите нам — при необходимости опубликуем с соблюдением вашей анонимности.</p>
+          <form id="sosform">
+            <input type="text" id="sosname" placeholder="Как к вам обращаться" aria-label="Имя">
+            <textarea id="sostext" placeholder="Что произошло, где и когда" aria-label="Описание происшествия"></textarea>
+            <button type="submit">Отправить</button>
+          </form>
+          <div class="formmsg" id="sosmsg">Спасибо! Сообщение получено.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ДТП -->
+  <section class="section white" id="dtp">
+    <div class="container">
+      <h2 class="section-title">ДТП и аварии <a href="#dtp">все материалы →</a></h2>
+      <div class="grid3">
+        <article class="ncard reveal">
+          <a href="#dtp"><div class="ncard__media card--road"><div class="ph" style="position:absolute;inset:0"><svg viewBox="0 0 24 24"><path d="M6 11 8 6h8l2 5h2v2h-1a2 2 0 1 1-4 0H9a2 2 0 1 1-4 0H4v-2h2zm3-4-1 3h8l-1-3z"/></svg></div></div></a>
+          <div class="ncard__meta"><span class="ncard__cat">ДТП</span><time>17:40</time></div>
+          <h3><a href="#dtp">Заголовок материала о дорожной аварии: замените текстом своей новости</a></h3>
+        </article>
+        <article class="ncard reveal">
+          <a href="#dtp"><div class="ncard__media card--road"><div class="ph" style="position:absolute;inset:0"><svg viewBox="0 0 24 24"><path d="M6 11 8 6h8l2 5h2v2h-1a2 2 0 1 1-4 0H9a2 2 0 1 1-4 0H4v-2h2zm3-4-1 3h8l-1-3z"/></svg></div></div></a>
+          <div class="ncard__meta"><span class="ncard__cat">ДТП</span><time>13:20</time></div>
+          <h3><a href="#dtp">Заголовок второго материала рубрики: место для вашей сводки</a></h3>
+        </article>
+        <article class="ncard reveal">
+          <a href="#dtp"><div class="ncard__media card--road"><div class="ph" style="position:absolute;inset:0"><svg viewBox="0 0 24 24"><path d="M6 11 8 6h8l2 5h2v2h-1a2 2 0 1 1-4 0H9a2 2 0 1 1-4 0H4v-2h2zm3-4-1 3h8l-1-3z"/></svg></div></div></a>
+          <div class="ncard__meta"><span class="ncard__cat">ДТП</span><time>09:45</time></div>
+          <h3><a href="#dtp">Заголовок третьего материала рубрики: место для вашей сводки</a></h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Пожары -->
+  <section class="section" id="fire">
+    <div class="container">
+      <h2 class="section-title">Пожары и ЧС <a href="#fire">все материалы →</a></h2>
+      <div class="grid3">
+        <article class="ncard reveal">
+          <a href="#fire"><div class="ncard__media card--fire"><div class="ph" style="position:absolute;inset:0"><svg viewBox="0 0 24 24"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-1-2-1-3 3 2 4 4 4 6a6 6 0 0 1-12 0c0-5 5-7 6-12z"/></svg></div></div></a>
+          <div class="ncard__meta"><span class="ncard__cat">Пожар</span><time>16:55</time></div>
+          <h3><a href="#fire">Заголовок материала о пожаре: замените текстом своей новости</a></h3>
+        </article>
+        <article class="ncard reveal">
+          <a href="#fire"><div class="ncard__media card--flood"><div class="ph" style="position:absolute;inset:0"><svg viewBox="0 0 24 24"><path d="M12 3c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z"/></svg></div></div></a>
+          <div class="ncard__meta"><span class="ncard__cat">ЧС</span><time>15:05</time></div>
+          <h3><a href="#fire">Заголовок второго материала рубрики: место для вашей сводки</a></h3>
+        </article>
+        <article class="ncard reveal">
+          <a href="#fire"><div class="ncard__media card--fire"><div class="ph" style="position:absolute;inset:0"><svg viewBox="0 0 24 24"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-1-2-1-3 3 2 4 4 4 6a6 6 0 0 1-12 0c0-5 5-7 6-12z"/></svg></div></div></a>
+          <div class="ncard__meta"><span class="ncard__cat">Пожар</span><time>11:30</time></div>
+          <h3><a href="#fire">Заголовок третьего материала рубрики: место для вашей сводки</a></h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Криминал -->
+  <section class="section dark" id="crime">
+    <div class="container">
+      <h2 class="section-title">Криминал <a href="#crime" style="color:#aaa">все материалы →</a></h2>
+      <div class="grid3">
+        <article class="ncard reveal">
+          <a href="#crime"><div class="ncard__media card--shield"><div class="ph" style="position:absolute;inset:0"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg></div></div></a>
+          <div class="ncard__meta"><span class="ncard__cat">Криминал</span><time>16:10</time></div>
+          <h3><a href="#crime">Заголовок материала рубрики «Криминал»: замените текстом своей новости</a></h3>
+        </article>
+        <article class="ncard reveal">
+          <a href="#crime"><div class="ncard__media card--shield"><div class="ph" style="position:absolute;inset:0"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg></div></div></a>
+          <div class="ncard__meta"><span class="ncard__cat">Розыск</span><time>12:15</time></div>
+          <h3><a href="#crime">Заголовок второго материала: место для вашей сводки</a></h3>
+        </article>
+        <article class="ncard reveal">
+          <a href="#crime"><div class="ncard__media card--shield"><div class="ph" style="position:absolute;inset:0"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg></div></div></a>
+          <div class="ncard__meta"><span class="ncard__cat">Криминал</span><time>10:00</time></div>
+          <h3><a href="#crime">Заголовок третьего материала: место для вашей сводки</a></h3>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__logo">Градус <span>online</span></div>
+        <p style="margin-top:10px">Независимая сводка происшествий: ДТП, пожары, криминал и ЧС — коротко, по фактам, круглосуточно.</p>
+      </div>
+      <div>
+        <div class="footer__links">
+          <a href="#main">Главное</a>
+          <a href="#dtp">ДТП и аварии</a>
+          <a href="#fire">Пожары и ЧС</a>
+          <a href="#crime">Криминал</a>
+          <a href="#sos">Сообщить о происшествии</a>
+        </div>
+        <address style="font-style:normal;margin-top:14px;line-height:1.7">
+          Почта редакции: <a href="gradus-news@mail.ru">[почта редакции]</a><br>
+          Телефон редакции: <a href="#">[телефон редакции]</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span class="demostamp">Демо-контент</span>
+      <p>Все заголовки и новости на этой странице — демонстрационные заполнители. Замените их реальными материалами перед публикацией. Копирование материалов сторонних СМИ без разрешения правообладателей не допускается.</p>
+      <p>Сетевое издание: [данные о регистрации СМИ]. Главный редактор: [Ф. И. О.]. Учредитель: [данные].</p>
+      <p style="margin-top:8px">16+ · © [год], все права защищены.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="pageup" id="pageup" aria-label="Наверх">
+  <svg viewBox="0 0 24 24"><path d="M12 5 4 13h5v6h6v-6h5z"/></svg>
+</button>
+
+<script>
+(function(){
+    // бегущая строка: правим только этот список
+  var TICKER_ITEMS = [
+    'СРОЧНО: сводка обновляется круглосуточно',
+    'Экстренные службы: 101 — пожарные, 102 — полиция, 103 — скорая, 112 — единый номер',
+    'Сообщить о происшествии можно через форму внизу страницы'
+  ];
+  var tickerEl = document.getElementById('ticker');
+  if (tickerEl) {
+    tickerEl.innerHTML = '';
+    TICKER_ITEMS.concat(TICKER_ITEMS).forEach(function(t){
+      var s = document.createElement('span');
+      s.textContent = '\u25CF ' + t;
+      tickerEl.appendChild(s);
+    });
+  }
+
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('burger');
+  var overlay = document.getElementById('navOverlay');
+
+  // колесо мышки над меню = прокрутка разделов влево/вправо
+  var navBox = document.querySelector('.mainnav .navdrop');
+  if (navBox) navBox.addEventListener('wheel', function(e){
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      navBox.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }
+  }, {passive:false});
+
+  function closeNav(){
+    nav.classList.remove('open');
+    if (overlay) overlay.classList.remove('show');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+
+  burger.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (overlay) overlay.classList.toggle('show', open);
+  });
+
+  if (overlay) overlay.addEventListener('click', closeNav);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeNav(); });
+
+  // клик по любому пункту мобильного меню закрывает его
+  document.querySelectorAll('.mainnav a.navlink').forEach(function(a){
+    a.addEventListener('click', closeNav);
+  });
+
+  // поиск
+  var search = document.getElementById('search');
+  document.getElementById('searchbtn').addEventListener('click', function(){
+    closeNav();
+    search.classList.toggle('open');
+    if (search.classList.contains('open')) document.getElementById('searchq').focus();
+  });
+  document.getElementById('searchform').addEventListener('submit', function(e){
+    e.preventDefault();
+    var q = document.getElementById('searchq').value.trim();
+    var note = document.createElement('p');
+    note.textContent = q ? 'Запрос «' + q + '»: поиск не дал результатов.' : 'Введите слово для поиска.';
+    var old = search.querySelector('.search-note');
+    if (old) old.remove();
+    note.className = 'search-note';
+    note.style.cssText = 'font-size:13px;color:#7a7a7a;padding:0 16px 12px';
+    search.appendChild(note);
+  });
+
+  // форма «сообщить о происшествии»
+  document.getElementById('sosform').addEventListener('submit', function(e){
+    e.preventDefault();
+    var txt = document.getElementById('sostext').value.trim();
+    var msg = document.getElementById('sosmsg');
+    if (!txt) { msg.textContent = 'Опишите происшествие — без текста отправить нельзя.'; }
+    else { msg.textContent = 'Спасибо! Сообщение получено.'; }
+    msg.classList.add('show');
+  });
+
+  // дата
+  var d = new Date();
+  var months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  document.getElementById('datetoday').textContent = d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+
+  // выплывание блоков
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); }
+      });
+    }, {threshold: .15});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('show'); });
+  }
+
+  // наверх
+  var up = document.getElementById('pageup');
+  window.addEventListener('scroll', function(){
+    up.classList.toggle('visible', window.scrollY > 600);
+  });
+  up.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+</script>
+</body>
+</html>
