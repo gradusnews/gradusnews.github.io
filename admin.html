@@ -134,6 +134,7 @@ input:focus,select:focus{border-color:var(--yellow)}
           <div class="hint">Совет: вставляйте текст из любого источника, а потом выделите фрагменты и примените кнопки выше. Форматирование сохранится на странице статьи.</div>
           <div class="actions">
             <button class="btn" id="saveBtn" onclick="save()">Сохранить новость</button>
+            <button class="btn ghost" onclick="downloadCurrent()">Статья + раздел</button>
             <button class="btn ghost" onclick="resetForm()">Очистить форму</button>
           </div>
         </form>
@@ -321,7 +322,12 @@ function save(){
   }
   localStorage.setItem(KEY,JSON.stringify(news));
   resetForm(); renderList();
-  document.getElementById('genSt').className='st ok';
+  if(window._dlNow){
+  window._dlNow=false;
+  downloadItem(item.id);
+  var k=item.cat;
+  saveFile(categoryPageHTML(k), CAT_FILES[k]);
+}  document.getElementById('genSt').className='st ok';
   document.getElementById('genSt').textContent='Сохранено: «'+title+'». Всего новостей: '+news.length;
 }
 function editItem(id){
@@ -348,6 +354,12 @@ function delItem(id){
   if(editId===id) resetForm();
   renderList();
 }
+function downloadCurrent(){
+  window._dlNow=true;
+  save();
+  if(window._dlNow) window._dlNow=false;
+}
+
 function downloadItem(id){
   var n=news.find(function(x){return x.id===id});
   if(!n) return;
