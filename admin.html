@@ -135,6 +135,7 @@ input:focus,select:focus{border-color:var(--yellow)}
           <div class="actions">
             <button class="btn" id="saveBtn" onclick="save()">Сохранить новость</button>
             <button class="btn ghost" onclick="downloadCurrent()">Статья + раздел</button>
+            <button class="btn ghost" onclick="copyArticle()">Копировать статью</button>
             <button class="btn ghost" onclick="resetForm()">Очистить форму</button>
           </div>
         </form>
@@ -155,6 +156,7 @@ input:focus,select:focus{border-color:var(--yellow)}
         <button class="btn" onclick="downloadIndex()">Скачать index.html (главная)</button>
         <button class="btn ghost" onclick="downloadAll()">Скачать все статьи</button>
         <button class="btn ghost" onclick="downloadCats()">Скачать разделы</button>
+        <button class="btn ghost" onclick="copyIndex()">Копировать index.html</button>
         <div class="st" id="genSt">Все файлы кладите в одну папку: index.html и статьи-файлы рядом.</div>
       </div>
     </div>
@@ -327,7 +329,12 @@ function save(){
   downloadItem(item.id);
   var k=item.cat;
   saveFile(categoryPageHTML(k), CAT_FILES[k]);
-}  document.getElementById('genSt').className='st ok';
+}  
+if(window._cpNow){
+  window._cpNow=false;
+  copyText(articleHTML(item),'статья «'+title+'»');
+}
+document.getElementById('genSt').className='st ok';
   document.getElementById('genSt').textContent='Сохранено: «'+title+'». Всего новостей: '+news.length;
 }
 function editItem(id){
@@ -377,6 +384,37 @@ function resetForm(){
   document.getElementById('slug').value='';
   document.getElementById('hero').checked=false;
   document.getElementById('body').innerHTML='';
+  function copyText(t,label){
+  function done(){
+    var st=document.getElementById('genSt');
+    st.className='st ok';
+    st.textContent='Скопировано: '+label+'. Откройте файл в VS Code: Ctrl+A, Ctrl+V, Ctrl+S.';
+  }
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=t;
+    ta.style.cssText='position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta);
+    ta.focus();ta.select();
+    var ok=false;
+    try{ok=document.execCommand('copy')}catch(e){}
+    ta.remove();
+    if(ok)done();else alert('Копирование не сработало — используйте кнопку «Скачать»');
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done,fallback);
+  }else fallback();
+}
+function copyArticle(){
+  window._cpNow=true;
+  save();
+  if(window._cpNow)window._cpNow=false;
+}
+function copyIndex(){
+  if(!news.length){alert('Сначала сохраните хотя бы одну новость');return}
+  window._cpIndex=true;
+  downloadIndex();
+}
   document.getElementById('dt').value=nowLocal(); dtFromValue();
 }
 
@@ -741,8 +779,8 @@ var rest=sorted.filter(function(n){return n!==hero});
   idx+='</main>'+footerHTML()
   +'<script>window.NEWS_INDEX='+JSON.stringify(sorted.map(function(x){return{t:titleOf(x),s:x.slug+'.html'}}).slice(0,200)).replace(/</g,'\\u003c')+';<\/script>'
   +'<script>'+pageJS(tickerItems())+'<\/script></body></html>';
-  saveFile(idx,'index.html');
-  var st=document.getElementById('genSt');
+  if(window._cpIndex){window._cpIndex=false;copyText(idx,'index.html')}
+else saveFile(idx,'index.html');  var st=document.getElementById('genSt');
   st.className='st ok';
   st.textContent='Скачан index.html в стиле Царьград. Далее: «Скачать все статьи» и «Скачать разделы».';
 }
