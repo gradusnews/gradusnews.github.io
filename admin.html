@@ -136,9 +136,9 @@ input:focus,select:focus{border-color:var(--yellow)}
           <div class="hint">Совет: вставляйте текст из любого источника, а потом выделите фрагменты и примените кнопки выше. Форматирование сохранится на странице статьи.</div>
           <div class="actions">
             <button class="btn" id="saveBtn" onclick="save()">Сохранить новость</button>
-            <button class="btn ghost" onclick="downloadCurrent()">Статья + раздел</button>
-            <button class="btn ghost" onclick="copyArticle()">Копировать статью</button>
+            <button class="btn" onclick="downloadEverything()">Скачать всё: статья + раздел + index</button>
             <button class="btn ghost" onclick="resetForm()">Очистить форму</button>
+
           </div>
         </form>
       </div>
@@ -155,12 +155,8 @@ input:focus,select:focus{border-color:var(--yellow)}
         </form>
       </div>
       <div class="panel gen">
-        <button class="btn" onclick="downloadIndex()">Скачать index.html (главная)</button>
-        <button class="btn ghost" onclick="downloadAll()">Скачать все статьи</button>
-        <button class="btn ghost" onclick="downloadCats()">Скачать разделы</button>
-        <button class="btn ghost" onclick="copyIndex()">Копировать index.html</button>
-        <div class="st" id="genSt">Все файлы кладите в одну папку: index.html и статьи-файлы рядом.</div>
-      </div>
+  <div class="st" id="genSt">Нажмите «Скачать всё» — файлы кладите в папку САЙТ, затем Commit и Sync.</div>
+</div>
     </div>
   </div>
 </div>
@@ -353,22 +349,57 @@ if(window._cpNow){
 document.getElementById('genSt').className='st ok';
   document.getElementById('genSt').textContent='Сохранено: «'+title+'». Всего новостей: '+news.length;
 }
-function editItem(id){
-  var n=news.find(function(x){return x.id===id});
-  if(!n) return;
-  editId=id; slugTouched=true;
-  document.getElementById('formTitle').textContent='Правка новости';
-  document.getElementById('saveBtn').textContent='Сохранить изменения';
-  document.getElementById('title').value=n.title;
-  document.getElementById('cat').value=n.cat;
-  document.getElementById('dt').value=n.dt; dtFromValue();
-  document.getElementById('slug').value=n.slug;
-  document.getElementById('img').value=n.img||'';
-  document.getElementById('hero').checked=!!n.hero;
-  document.getElementById('body').innerHTML=n.body;
-  draftSaveNow();
-  window.scrollTo({top:0,behavior:'smooth'});
+function save(keepForm){
+  var title=document.getElementById('title').value.trim();
+  var body=document.getElementById('body').innerHTML.trim();
+  var text=stripHtml(body);
+  if(!title){alert('Введите заголовок');return}
+  if(!text){alert('Введите текст новости');return}
+  var slug=document.getElementById('slug').value.trim()||slugify(title);
+  if(!/^[a-z0-9-]+$/.test(slug)){alert('Slug может содержать только латиницу, цифры и дефис');return}
+  var dup=news.find(function(n){return n.slug===slug && n.id!==editId});
+  if(dup){slug=slug+'-2'}
+  if(document.getElementById('hero').checked){
+    news.forEach(function(n){n.hero=false});
+  }
+  var item={
+    id:editId||('n'+Date.now()),
+    title:title,
+    cat:document.getElementById('cat').value,
+    dt:document.getElementById('dt').value||nowLocal(),
+    slug:slug,
+    img:document.getElementById('img').value.trim(),
+    hero:document.getElementById('hero').checked,
+    body:body
+  };
+  if(editId){
+    var i=news.findIndex(function(n){return n.id===editId});
+    if(i>-1) news[i]=item;
+  } else {
+    news.unshift(item);
+  }
+  localStorage.setItem(KEY,JSON.stringify(news));
+  if(keepForm){
+    editId=item.id;
+    document.getElementById('formTitle').textContent='Правка новости';
+    document.getElementById('saveBtn').textContent='Сохранить изменения';
+  } else {
+    resetForm();
+  }
+  renderList();
+  if(window._dlNow){
+    window._dlNow=false;
+    downloadItem(item.id);
+    saveFile(categoryPageHTML(item.cat), CAT_FILES[item.cat]);
+  }
+  if(window._cpNow){
+    window._cpNow=false;
+    copyText(articleHTML(item),'статья «'+title+'»');
+  }
+  document.getElementById('genSt').className='st ok';
+  document.getElementById('genSt').textContent='Сохранено: «'+title+'». Всего новостей: '+news.length;
 }
+
 function delItem(id){
   var n=news.find(function(x){return x.id===id});
   if(!n) return;
@@ -378,6 +409,18 @@ function delItem(id){
   if(editId===id) resetForm();
   renderList();
 }
+function downloadEverything(){
+  save(true);
+  var n=news.find(function(x){return x.id===editId});
+  if(!n){alert('Заполните заголовок и текст новости');return}
+  var st=document.getElementById('genSt');
+  st.className='st';
+  st.textContent='Скачиваю: статья, раздел, index.html. Браузер спросит разрешение на скачивание нескольких файлов — нажмите «Разрешить».';
+  saveFile(articleHTML(n), n.slug+'.html');
+  setTimeout(function(){ saveFile(categoryPageHTML(n.cat), CAT_FILES[n.cat]); },600);
+  setTimeout(function(){ downloadIndex(); },1200);
+}
+
 function downloadCurrent(){
   window._dlNow=true;
   save();
