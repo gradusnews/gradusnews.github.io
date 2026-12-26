@@ -94,6 +94,7 @@ label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;
 <div id="dbList"></div>
 <div class="row" style="margin-top:12px">
 <select id="secSel"></select>
+<button id="downloadIndexButton">Скачать только index.html с бегущей строкой</button>
 <button class="ghost" style="flex:0 0 auto" onclick="downloadSectionOnly()">Скачать раздел</button>
 <button class="ghost" style="flex:0 0 auto" onclick="downloadIndexOnly()">Скачать index.html</button>
 <button class="ghost" style="flex:0 0 auto" onclick="downloadAllSections()">Скачать все разделы</button>
@@ -321,6 +322,15 @@ function log(msg,cls){var el=$('log');var d=document.createElement('div');if(cls
 // ---- старт ----
 CATS.forEach(function(c){var o=document.createElement('option');o.value=c[0];o.textContent=c[1];$('fCat').appendChild(o);o.value=c[0];var o2=document.createElement('option');o2.value=c[0];o2.textContent=c[1];$('secSel').appendChild(o2)});
 loadDb();loadTicks();renderTicks();renderTools();renderDb();loadForm();if(!$('fSlug').value)renderThumbs();
+// Добавляем обработчик для новой кнопки
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('downloadIndexButton').addEventListener('click', function() {
+        if (confirm('Действительно скачать только index.html с бегущей строкой?')) {
+            downloadIndexOnly();
+        }
+    });
+});
+
 </script>
 </body>
 </html>
