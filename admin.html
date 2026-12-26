@@ -3,163 +3,182 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Админка — Происшествия</title>
+<title>Редактор — Градус</title>
 <style>
-:root{--bg:#101012;--panel:#191a1c;--panel2:#1f2023;--line:#2a2b2e;--yellow:#f9ba02;--text:#e8e8e8;--muted:#9a9a9a;--red:#e5484d;--blue:#4da3ff}
+:root{--yel:#F9BA02;--dark:#141414;--line:#e4e4e4;--muted:#7a7a7a;--text:#1c1c1c;--bg:#f4f4f4}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+body{background:var(--bg);color:var(--text);font:15px/1.55 "PT Sans",Arial,sans-serif}
 a{color:inherit;text-decoration:none}
-.topbar{background:#000;border-bottom:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
-.topbar .logo{display:flex;align-items:center;gap:10px}
-.topbar .mark{width:34px;height:34px;background:var(--yellow);border-radius:6px;color:#141414;display:grid;place-items:center;font-weight:800;font-size:11px;letter-spacing:-.5px}
-.topbar b{color:var(--text);font-size:15px;text-transform:uppercase;letter-spacing:.5px}
-.topbar .tag{border:1px solid var(--yellow);color:var(--yellow);border-radius:3px;padding:1px 7px;font-size:11px}
-.topbar .note{margin-left:auto;font-size:12px}
-.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
-.grid{display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:start}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.panel h2 .cnt{color:var(--yellow)}
-.list{max-height:520px;overflow:auto}
-.item{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
-.item:hover{background:var(--panel2)}
-.item .t{font-weight:600;font-size:14px;line-height:1.35}
-.item .m{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:12px;color:var(--muted)}
+.top{background:var(--dark);color:#eee;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.mark{width:38px;height:38px;background:var(--yel);border-radius:8px;display:grid;place-items:center;flex:0 0 auto}
+.mark svg{width:20px;height:20px;fill:#141414}
+.top b{font-size:18px;letter-spacing:1px;text-transform:uppercase}
+.top .tag{border:1px solid var(--yel);color:var(--yel);font-size:11px;padding:2px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:1px}
+.top .note{margin-left:auto;font-size:12px;color:#999;text-align:right}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:18px}
+.card h1{font-size:22px;margin-bottom:4px}
+.card .sub{font-size:13px;color:var(--muted)}
+.draftSt{font-size:12px;color:#b8860b;min-height:16px;margin-top:6px}
+label{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 5px}
+input[type=text],select{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:14px "PT Sans",Arial,sans-serif;color:var(--text);background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--yel)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.slugline{font-size:13px;color:var(--muted);margin-top:6px}
+.slugline b{color:var(--text)}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tb{background:#f7f7f7;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px 10px;font:13px "PT Sans",Arial,sans-serif;cursor:pointer}
+.tb:hover{border-color:var(--yel);color:#8a6d00}
+#body{min-height:280px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;margin-top:10px;outline:none;font-size:15px;line-height:1.6}
+#body:focus{border-color:var(--yel)}
+#body h2{font-size:19px;margin:14px 0 6px}
+#body h3{font-size:16px;margin:12px 0 5px}
+#body p{margin:0 0 10px}
+#body ul,#body ol{margin:0 0 10px 22px}
+#body blockquote{border-left:3px solid var(--yel);padding:4px 12px;color:var(--muted);margin:0 0 10px}
+.btn{display:inline-block;background:var(--yel);color:#141414;border:none;border-radius:6px;padding:11px 20px;font-weight:700;font-size:14px;cursor:pointer;font-family:"PT Sans",Arial,sans-serif}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--muted)}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.st{font-size:13px;color:var(--muted);margin-top:12px;min-height:18px;line-height:1.5}
+.st.ok{color:#2f8f3f}
+.list .item{padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.list .item:hover{background:#fafafa}
+.item .t{font-weight:700;font-size:14px;line-height:1.35}
+.item .m{display:flex;gap:8px;align-items:center;margin-top:5px;font-size:12px;color:var(--muted);flex-wrap:wrap}
 .chip{font-size:11px;padding:1px 8px;border-radius:3px;color:#141414;font-weight:700}
-.chip.dtp{background:var(--yellow)}.chip.fire{background:var(--red);color:#fff}.chip.crime{background:var(--blue);color:#fff}
+.chip.hero{background:var(--yel)}
+.chip.cat{background:#eee}
 .item .acts{margin-left:auto;display:flex;gap:6px}
 .mini{background:none;border:1px solid var(--line);color:var(--muted);border-radius:4px;padding:2px 8px;font-size:12px;cursor:pointer}
 .mini:hover{color:var(--text);border-color:var(--muted)}
-.mini.del:hover{color:var(--red);border-color:var(--red)}
-.empty{padding:26px 14px;color:var(--muted);font-size:13px;text-align:center}
-form{padding:14px}
-label{display:block;font-size:12px;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.5px}
-label:first-child{margin-top:0}
-input[type=text],input[type=url],input[type=datetime-local],select{width:100%;background:#0d0d0f;border:1px solid var(--line);border-radius:5px;color:var(--text);padding:9px 11px;font-size:14px;outline:none}
-input:focus,select:focus{border-color:var(--yellow)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
-.tb{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:5px;padding:6px 10px;font-size:13px;cursor:pointer}
-.tb:hover{border-color:var(--yellow);color:var(--yellow)}
-#body{min-height:320px;background:#0d0d0f;border:1px solid var(--line);border-radius:5px;padding:14px;margin-top:10px;outline:none;font-size:15px;line-height:1.6}
-#body:focus{border-color:var(--yellow)}
-#body h2{font-size:19px;margin:14px 0 6px;color:#fff}
-#body h3{font-size:16px;margin:12px 0 5px;color:#fff}
-#body p{margin:0 0 10px}
-#body ul,#body ol{margin:0 0 10px 22px}
-#body blockquote{border-left:3px solid var(--yellow);padding:4px 12px;color:var(--muted);margin:0 0 10px}
-.btn{display:inline-block;background:var(--yellow);color:#141414;border:none;border-radius:5px;padding:10px 18px;font-weight:700;font-size:14px;cursor:pointer}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.btn.ghost:hover{border-color:var(--muted)}
-.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.gen{margin-top:20px;padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.gen .st{font-size:13px;color:var(--muted)}
-.gen .st.ok{color:#5fbf6a}
-.hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+.mini.del:hover{color:#c0392b;border-color:#c0392b}
+.empty{padding:20px 4px;color:var(--muted);font-size:13px}
+.tickerfields{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.tickerfields>div{display:flex;gap:6px}
+.tickbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center;padding:16px 0 40px}
+.steps{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.6;border-top:1px dashed var(--line);padding-top:12px}
+.steps b{color:var(--text)}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="logo"><div class="mark">П</div><b>Происшествия</b><span class="tag">админка</span></div>
-  <div class="note">Данные хранятся в этом браузере (localStorage)</div>
+<div class="top">
+  <div class="mark"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
+  <div><b>Градус</b> <span class="tag">редактор</span></div>
+  <div class="note">Данные хранятся в этом браузере</div>
 </div>
 <div class="wrap">
-  <div class="grid">
-    <div class="panel">
-      <h2>Новости <span class="cnt" id="cnt">0</span></h2>
-      <div class="list" id="list"></div>
-    </div>
-    <div>
-      <div class="panel">
-        <h2 id="formTitle">Новая новость</h2>
-        <div id="draftSt" style="font-size:12px;color:#f9ba02;min-height:16px;margin:-4px 0 10px"></div>
-        <form id="f" onsubmit="return false">
-          <label>Заголовок</label>
-          <input type="text" id="title" placeholder="Например: В Донецке ночью горел склад" autocomplete="off">
-          <div class="row">
-            <div><label>Рубрика</label>
-              <select id="cat">
-                <option value="dtp">ДТП и аварии</option>
-                <option value="fire">Пожары и ЧС</option>
-                <option value="crime">Криминал</option>
-                <option value="gaz">Взрывы и газ</option>
-                <option value="pogoda">Погода и стихия</option>
-                <option value="voda">Происшествия на воде</option>
-                <option value="transport">Транспорт и ЖД</option>
-                <option value="gkh">ЖКХ и отключения</option>
-                <option value="obshestvo">Общество</option>
-              </select>
-            </div>
-            <div><label>Дата публикации</label>
-  <select id="dtDay" onchange="dtSync()" style="width:100%;background:#0d0d0f;border:1px solid var(--line);border-radius:5px;color:var(--text);padding:9px 11px;font-size:14px;outline:none">
-    <option value="today">Сегодня</option>
-    <option value="yesterday">Вчера</option>
-    <option value="before">Позавчера</option>
-    <option value="custom">Другая дата…</option>
-  </select>
-  <input type="date" id="dtDate" style="display:none;width:100%;background:#0d0d0f;border:1px solid var(--line);border-radius:5px;color:var(--text);padding:9px 11px;font-size:14px;outline:none;margin-top:6px">
-  <label style="margin-top:10px">Время публикации</label>
-  <div style="display:flex;gap:6px">
-    <select id="dtH" onchange="dtSync()" style="flex:1;background:#0d0d0f;border:1px solid var(--line);border-radius:5px;color:var(--text);padding:9px 8px;font-size:14px;outline:none"></select>
-    <select id="dtM" onchange="dtSync()" style="flex:1;background:#0d0d0f;border:1px solid var(--line);border-radius:5px;color:var(--text);padding:9px 8px;font-size:14px;outline:none"></select>
-  </div>
-    <input type="hidden" id="dt">
-</div>
-          </div>
-          <div class="row">
-            <div><label>Адрес страницы (slug)</label>
-              <input type="text" id="slug" placeholder="pozhar-v-donecke" autocomplete="off">
-              <button type="button" class="tb" style="margin-top:6px" onclick="genSlug()">Сгенерировать с заголовка</button>
-            </div>
-            <div><label>Фото — ссылка (не обязательно)</label>
-              <input type="url" id="img" placeholder="https://..." autocomplete="off">
-            </div>
-          </div>
-          <label style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--text);display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:14px">
-              <input type="checkbox" id="hero" style="width:auto;accent-color:#f9ba02"> Сделать главной новостью (HERO)
-          </label>
-          <label>Текст новости</label>
-          <div class="toolbar">
-            <button type="button" class="tb" onclick="cmd('bold')"><b>Ж</b> жирный</button>
-            <button type="button" class="tb" onclick="cmd('italic')"><i>К</i> курсив</button>
-            <button type="button" class="tb" onclick="cmd('formatBlock','H2')">Заголовок</button>
-            <button type="button" class="tb" onclick="cmd('formatBlock','P')">Абзац</button>
-            <button type="button" class="tb" onclick="cmd('insertUnorderedList')">• Список</button>
-            <button type="button" class="tb" onclick="cmd('insertOrderedList')">1. Список</button>
-            <button type="button" class="tb" onclick="cmd('formatBlock','BLOCKQUOTE')">Цитата</button>
-            <button type="button" class="tb" onclick="addLink()">Ссылка</button>
-            <button type="button" class="tb" onclick="cmd('removeFormat')">Очистить формат</button>
-          </div>
-          <div id="body" contenteditable="true"></div>
-          <div class="hint">Совет: вставляйте текст из любого источника, а потом выделите фрагменты и примените кнопки выше. Форматирование сохранится на странице статьи.</div>
-          <div class="actions">
-            <button class="btn" id="saveBtn" onclick="save()">Сохранить новость</button>
-            <button class="btn" onclick="downloadEverything()">Скачать всё: статья + раздел + index</button>
-            <button class="btn ghost" onclick="resetForm()">Очистить форму</button>
 
+  <div class="card">
+    <h1>Публикация новости</h1>
+    <div class="sub">Заполните поля и нажмите одну кнопку — полученные файлы положите в папку САЙТ, затем Commit и Sync.</div>
+    <button type="button" class="btn ghost" style="margin-top:12px" onclick="resetForm()">Очистить черновик</button>
+    <div class="draftSt" id="draftSt"></div>
+
+    <form id="f" onsubmit="return false">
+      <label>Заголовок</label>
+      <input type="text" id="title" placeholder="Например: В Донецке ночью горел склад" autocomplete="off">
+
+      <div class="row">
+        <div>
+          <label>Рубрика</label>
+          <select id="cat">
+            <option value="dtp">ДТП и аварии</option>
+            <option value="fire">Пожары и ЧС</option>
+            <option value="crime">Криминал</option>
+            <option value="gaz">Взрывы и газ</option>
+            <option value="pogoda">Погода и стихия</option>
+            <option value="voda">Происшествия на воде</option>
+            <option value="transport">Транспорт и ЖД</option>
+            <option value="gkh">ЖКХ и отключения</option>
+            <option value="obshestvo">Общество</option>
+          </select>
+        </div>
+        <div>
+          <label>Дата публикации</label>
+          <select id="dtDay" onchange="dtSync()">
+            <option value="today">Сегодня</option>
+            <option value="yesterday">Вчера</option>
+            <option value="before">Позавчера</option>
+            <option value="custom">Другая дата…</option>
+          </select>
+          <input type="date" id="dtDate" style="display:none;margin-top:6px">
+          <label style="margin-top:10px">Время публикации</label>
+          <div style="display:flex;gap:6px">
+            <select id="dtH" onchange="dtSync()" style="flex:1"></select>
+            <select id="dtM" onchange="dtSync()" style="flex:1"></select>
           </div>
-        </form>
+          <input type="hidden" id="dt">
+        </div>
       </div>
-      <div class="panel">
-        <h2>Горячие заголовки — бегущая строка</h2>
-        <form onsubmit="return false">
-          <div id="tickerfields"></div>
-          <div class="actions">
-            <button type="button" class="tb" id="tickeradd">+ Добавить поле</button>
-            <button type="button" class="btn" id="tickersave">Сохранить заголовки</button>
-            <span id="tickermsg" style="font-size:13px;color:#5fbf6a;align-self:center"></span>
-          </div>
-          <div class="hint">Каждое поле — один заголовок бегущей строки. Пустые поля игнорируются. После сохранения перескачайте index.html, статьи и разделы.</div>
-        </form>
+
+      <label>Адрес страницы (slug) — латиницей</label>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="slug" placeholder="pozhar-v-donecke" autocomplete="off">
+        <button type="button" class="tb" style="white-space:nowrap" onclick="genSlug()">Из заголовка</button>
       </div>
-      <div class="panel gen">
-  <div class="st" id="genSt">Нажмите «Скачать всё» — файлы кладите в папку САЙТ, затем Commit и Sync.</div>
-</div>
-    </div>
+      <div class="slugline">Файл статьи на GitHub: <b id="slugFile">—</b></div>
+
+      <label>Описание (подзаголовок)</label>
+      <input type="text" id="desc" placeholder="Одна фраза — до 120 символов, попадёт в поиск и соцсети" autocomplete="off">
+
+      <label>Фото — имя файла из папки img (не обязательно)</label>
+      <input type="text" id="img" placeholder="имя-файла.webp" autocomplete="off">
+      <div class="hint">Путь img/ подставится сам. Сам файл фото загрузите в папку img через VS Code.</div>
+
+      <label style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--text);display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input type="checkbox" id="hero" style="width:auto;accent-color:#F9BA02"> Сделать главной новостью (HERO)
+      </label>
+
+      <label>Текст новости</label>
+      <div class="toolbar">
+        <button type="button" class="tb" onclick="cmd('bold')"><b>Ж</b> жирный</button>
+        <button type="button" class="tb" onclick="cmd('italic')"><i>К</i> курсив</button>
+        <button type="button" class="tb" onclick="cmd('formatBlock','H2')">Заголовок</button>
+        <button type="button" class="tb" onclick="cmd('formatBlock','P')">Абзац</button>
+        <button type="button" class="tb" onclick="cmd('insertUnorderedList')">• Список</button>
+        <button type="button" class="tb" onclick="cmd('insertOrderedList')">1. Список</button>
+        <button type="button" class="tb" onclick="cmd('formatBlock','BLOCKQUOTE')">Цитата</button>
+        <button type="button" class="tb" onclick="addLink()">Ссылка</button>
+        <button type="button" class="tb" onclick="cmd('removeFormat')">Очистить формат</button>
+      </div>
+      <div id="body" contenteditable="true"></div>
+      <div class="hint">Вставляйте текст из любого источника — он попадёт без чужих фонов и стилей. Фрагменты форматируйте кнопками выше.</div>
+
+      <div class="actions">
+        <button type="button" class="btn" onclick="downloadEverything()">Скачать всё: статья + раздел + index</button>
+        <button type="button" class="btn ghost" onclick="preview()">Предпросмотр</button>
+        <button type="button" class="btn ghost" onclick="copyArticleHTML()">Скопировать HTML статьи</button>
+      </div>
+      <div class="st" id="st">Каждое скачивание — три файла: статья (slug.html), страница раздела, index.html.</div>
+      <div class="steps"><b>Порядок публикации:</b> 1) «Скачать всё» — файлы падают в «Загрузки». 2) Положите их в папку САЙТ с заменой. 3) В VS Code — Commit и Sync. Готово.</div>
+    </form>
   </div>
+
+  <div class="card">
+    <h1 style="font-size:18px">Опубликованные новости <span id="cnt" style="color:var(--muted);font-weight:400;font-size:14px"></span></h1>
+    <div class="list" id="list" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h1 style="font-size:18px">Горячие заголовки — бегущая строка</h1>
+    <div class="hint" style="margin-top:4px">Каждое поле — один заголовок бегущей строки. Пустые игнорируются.</div>
+    <div id="tickerfields" class="tickerfields"></div>
+    <div class="tickbtn">
+      <button type="button" class="tb" id="tickeradd">+ Добавить поле</button>
+      <button type="button" class="btn ghost" id="tickersave">Сохранить заголовки</button>
+      <span id="tickermsg" style="font-size:13px;color:#2f8f3f"></span>
+    </div>
+    <div class="hint">После сохранения заголовков перескачайте index.html — он же входит в «Скачать всё».</div>
+  </div>
+
 </div>
+<div class="footer">© 2026 Градус · Редактор</div>
+
 <script>
 var CATS={
   dtp:{n:'ДТП и аварии',c:'dtp'},
@@ -178,7 +197,7 @@ var editId=null, slugTouched=false;
 /* ---------- горячие заголовки ---------- */
 function tickerSaved(){try{return JSON.parse(localStorage.getItem('pn_ticker')||'[]')}catch(e){return []}}
 function tickerRow(v){
-  var d=document.createElement('div');d.style.cssText='display:flex;gap:6px;margin-top:6px';
+  var d=document.createElement('div');
   var i=document.createElement('input');i.type='text';i.placeholder='Горячий заголовок — одна строка';
   i.value=v||'';
   var x=document.createElement('button');x.type='button';x.className='mini';x.textContent='\u2715';x.title='Удалить поле';
@@ -258,32 +277,22 @@ function dtFromValue(){
   }
   dtSync();
 }
-function renderList(){
-  var box=document.getElementById('list');
-  document.getElementById('cnt').textContent=news.length;
-  if(!news.length){box.innerHTML='<div class="empty">Пока пусто. Заполните форму справа и нажмите «Сохранить новость».</div>';return}
-  var sorted=news.slice().sort(function(a,b){return b.dt.localeCompare(a.dt)});
-  box.innerHTML=sorted.map(function(n){
-    return '<div class="item" onclick="editItem(\''+n.id+'\')">'
-      +'<div class="t">'+esc(n.title)+'</div>'
-      +'<div class="m">'+(n.hero?'<span class="chip" style="background:#f9ba02">HERO</span>':'')+'<span class="chip '+(CATS[n.cat]||CATS.obshestvo).c+'">'+(CATS[n.cat]||CATS.obshestvo).n+'</span>'
-      +'<span>'+fmtDate(n.dt)+'</span>'
-      +'<span class="acts"><button class="mini" onclick="event.stopPropagation();editItem(\''+n.id+'\')">править</button>'
-      +'<button class="mini" onclick="event.stopPropagation();downloadItem(\''+n.id+'\')">html</button>'
-      +'<button class="mini del" onclick="event.stopPropagation();delItem(\''+n.id+'\')">удалить</button></span></div>'
-      +'</div>';
-  }).join('');
-}
 
+function slugFileSync(){
+  var s=document.getElementById('slug').value.trim()||slugify(document.getElementById('title').value);
+  document.getElementById('slugFile').textContent=s?s+'.html':'—';
+}
 document.getElementById('title').addEventListener('input',function(){
   if(!slugTouched){document.getElementById('slug').value=slugify(this.value)}
+  slugFileSync();
 });
-document.getElementById('slug').addEventListener('input',function(){slugTouched=true});
+document.getElementById('slug').addEventListener('input',function(){slugTouched=true;slugFileSync()});
 function genSlug(){
   var t=document.getElementById('title').value.trim();
   if(!t){alert('Сначала введите заголовок');return}
   document.getElementById('slug').value=slugify(t);
   slugTouched=true;
+  slugFileSync();
 }
 
 function cmd(c,v){
@@ -303,107 +312,51 @@ function addLink(){
   var b=document.getElementById('body');
   b.focus();
   document.execCommand('createLink',false,url);
-  var links=b.querySelectorAll('a');
-  for(var i=0;i<links.length;i++){
-    if(!links[i].getAttribute('href'))continue;
-    links[i].style.color='#F9BA02';
-    links[i].style.fontWeight='700';
-    links[i].style.textDecoration='underline';
-  }
 }
-function save(){
-  var title=document.getElementById('title').value.trim();
-  var body=document.getElementById('body').innerHTML.trim();
-  var text=stripHtml(body);
-  if(!title){alert('Введите заголовок');return}
-  if(!text){alert('Введите текст новости');return}
-  var slug=document.getElementById('slug').value.trim()||slugify(title);
-  if(!/^[a-z0-9-]+$/.test(slug)){alert('Slug может содержать только латиницу, цифры и дефис');return}
-  var dup=news.find(function(n){return n.slug===slug && n.id!==editId});
-  if(dup){slug=slug+'-2'}
-  if(document.getElementById('hero').checked){
-  news.forEach(function(n){n.hero=false});
-}
-  var item={
-    id:editId||('n'+Date.now()),
-    title:title,
+
+function draftItem(){
+  return {
+    id:editId||'',
+    title:document.getElementById('title').value.trim(),
     cat:document.getElementById('cat').value,
     dt:document.getElementById('dt').value||nowLocal(),
-    slug:slug,
+    slug:document.getElementById('slug').value.trim()||slugify(document.getElementById('title').value),
+    desc:document.getElementById('desc').value.trim(),
     img:document.getElementById('img').value.trim(),
     hero:document.getElementById('hero').checked,
-    body:body
+    body:document.getElementById('body').innerHTML.trim()
   };
-  if(editId){
-    var i=news.findIndex(function(n){return n.id===editId});
-    if(i>-1) news[i]=item;
-  } else {
-    news.unshift(item);
-  }
-  localStorage.setItem(KEY,JSON.stringify(news));
-  resetForm(); renderList();
-  if(window._dlNow){
-  window._dlNow=false;
-  downloadItem(item.id);
-  var k=item.cat;
-  saveFile(categoryPageHTML(k), CAT_FILES[k]);
-}  
-if(window._cpNow){
-  window._cpNow=false;
-  copyText(articleHTML(item),'статья «'+title+'»');
 }
-document.getElementById('genSt').className='st ok';
-  document.getElementById('genSt').textContent='Сохранено: «'+title+'». Всего новостей: '+news.length;
-}
+
 function save(keepForm){
-  var title=document.getElementById('title').value.trim();
-  var body=document.getElementById('body').innerHTML.trim();
-  var text=stripHtml(body);
-  if(!title){alert('Введите заголовок');return}
-  if(!text){alert('Введите текст новости');return}
-  var slug=document.getElementById('slug').value.trim()||slugify(title);
-  if(!/^[a-z0-9-]+$/.test(slug)){alert('Slug может содержать только латиницу, цифры и дефис');return}
-  var dup=news.find(function(n){return n.slug===slug && n.id!==editId});
-  if(dup){slug=slug+'-2'}
-  if(document.getElementById('hero').checked){
-    news.forEach(function(n){n.hero=false});
+  var it=draftItem();
+  if(!it.title){alert('Введите заголовок');return}
+  if(!stripHtml(it.body)){alert('Введите текст новости');return}
+  if(!/^[a-z0-9-]+$/.test(it.slug)){alert('Slug может содержать только латиницу, цифры и дефис');return}
+  var dup=news.find(function(n){return n.slug===it.slug && n.id!==editId});
+  if(dup){
+    var ok=confirm('Новость с таким адресом уже есть: «'+dup.title+'». ОК — заменить её этой статьёй. Отмена — сохранить как копию (-2).');
+    if(ok){editId=dup.id;it.id=dup.id} else {it.slug=it.slug+'-2'}
   }
-  var item={
-    id:editId||('n'+Date.now()),
-    title:title,
-    cat:document.getElementById('cat').value,
-    dt:document.getElementById('dt').value||nowLocal(),
-    slug:slug,
-    img:document.getElementById('img').value.trim(),
-    hero:document.getElementById('hero').checked,
-    body:body
-  };
+  it.id=editId||('n'+Date.now());
+  if(it.hero){news.forEach(function(n){n.hero=false})}
   if(editId){
     var i=news.findIndex(function(n){return n.id===editId});
-    if(i>-1) news[i]=item;
+    if(i>-1) news[i]=it; else news.unshift(it);
   } else {
-    news.unshift(item);
+    news.unshift(it);
   }
   localStorage.setItem(KEY,JSON.stringify(news));
   if(keepForm){
-    editId=item.id;
-    document.getElementById('formTitle').textContent='Правка новости';
-    document.getElementById('saveBtn').textContent='Сохранить изменения';
+    editId=it.id;
+    slugTouched=true;
+    document.getElementById('slug').value=it.slug;
+    slugFileSync();
   } else {
     resetForm();
   }
   renderList();
-  if(window._dlNow){
-    window._dlNow=false;
-    downloadItem(item.id);
-    saveFile(categoryPageHTML(item.cat), CAT_FILES[item.cat]);
-  }
-  if(window._cpNow){
-    window._cpNow=false;
-    copyText(articleHTML(item),'статья «'+title+'»');
-  }
-  document.getElementById('genSt').className='st ok';
-  document.getElementById('genSt').textContent='Сохранено: «'+title+'». Всего новостей: '+news.length;
+  setSt(true,'Сохранено: «'+it.title+'». Всего новостей: '+news.length);
 }
 
 function delItem(id){
@@ -415,52 +368,76 @@ function delItem(id){
   if(editId===id) resetForm();
   renderList();
 }
+function editItem(id){
+  var n=news.find(function(x){return x.id===id});
+  if(!n) return;
+  editId=id; slugTouched=true;
+  document.getElementById('title').value=n.title||'';
+  document.getElementById('cat').value=n.cat||'dtp';
+  document.getElementById('dt').value=n.dt||nowLocal();
+  dtFromValue();
+  document.getElementById('slug').value=n.slug||'';
+  document.getElementById('desc').value=n.desc||'';
+  document.getElementById('img').value=(n.img||'').replace(/^img\//i,'');
+  document.getElementById('hero').checked=!!n.hero;
+  document.getElementById('body').innerHTML=n.body||'';
+  slugFileSync();
+  window.scrollTo({top:0,behavior:'smooth'});
+  setSt(true,'Открыта для правки: «'+n.title+'»');
+}
 function downloadEverything(){
+  var it=draftItem();
+  if(!it.title||!stripHtml(it.body)){alert('Заполните заголовок и текст новости');return}
   save(true);
   var n=news.find(function(x){return x.id===editId});
-  if(!n){alert('Заполните заголовок и текст новости');return}
-  var st=document.getElementById('genSt');
-  st.className='st';
-  st.textContent='Скачиваю: статья, раздел, index.html. Браузер спросит разрешение на скачивание нескольких файлов — нажмите «Разрешить».';
+  if(!n){setSt(false,'Нажмите «Скачать всё» ещё раз');return}
+  setSt(false,'Скачиваю: статья, раздел, index.html. Если браузер спросит — разрешите скачивание нескольких файлов.');
   saveFile(articleHTML(n), n.slug+'.html');
-  setTimeout(function(){ saveFile(categoryPageHTML(n.cat), CAT_FILES[n.cat]); },600);
-  setTimeout(function(){ downloadIndex(); },1200);
+  setTimeout(function(){saveFile(categoryPageHTML(n.cat), CAT_FILES[n.cat]);},600);
+  setTimeout(function(){downloadIndex();},1200);
 }
-
-function downloadCurrent(){
-  window._dlNow=true;
-  save();
-  if(window._dlNow) window._dlNow=false;
-}
-
 function downloadItem(id){
   var n=news.find(function(x){return x.id===id});
   if(!n) return;
-  var blob=new Blob([articleHTML(n)],{type:'text/html;charset=utf-8'});
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download=n.slug+'.html';
-  document.body.appendChild(a); a.click(); a.remove();
+  saveFile(articleHTML(n), n.slug+'.html');
 }
 function resetForm(){
   editId=null; slugTouched=false;
-  document.getElementById('formTitle').textContent='Новая новость';
-  document.getElementById('saveBtn').textContent='Сохранить новость';
   document.getElementById('f').reset();
   document.getElementById('slug').value='';
+  document.getElementById('desc').value='';
   document.getElementById('hero').checked=false;
   document.getElementById('body').innerHTML='';
-  draftClear();
+  document.getElementById('dtDate').style.display='none';
   document.getElementById('dt').value=nowLocal(); dtFromValue();
+  slugFileSync();
+  draftClear();
+}
+function setSt(ok,text){
+  var st=document.getElementById('st');
+  st.className='st'+(ok?' ok':'');
+  st.textContent=text;
 }
 
-/* ---------- копирование ---------- */
+/* ---------- предпросмотр и копирование ---------- */
+function currentItem(){
+  var it=draftItem();
+  if(!it.title||!stripHtml(it.body)){alert('Заполните заголовок и текст новости');return null}
+  return it;
+}
+function preview(){
+  var it=currentItem();
+  if(!it)return;
+  var blob=new Blob([articleHTML(it)],{type:'text/html;charset=utf-8'});
+  window.open(URL.createObjectURL(blob),'_blank');
+}
+function copyArticleHTML(){
+  var it=currentItem();
+  if(!it)return;
+  copyText(articleHTML(it),'HTML статьи — вставьте в новый файл на GitHub (Add file → Create new file), имя '+it.slug+'.html');
+}
 function copyText(t,label){
-  function done(){
-    var st=document.getElementById('genSt');
-    st.className='st ok';
-    st.textContent='Скопировано: '+label+'. Откройте файл в VS Code: Ctrl+A, Ctrl+V, Ctrl+S.';
-  }
+  function done(){setSt(true,'Скопировано: '+label)}
   function fallback(){
     var ta=document.createElement('textarea');
     ta.value=t;
@@ -470,39 +447,18 @@ function copyText(t,label){
     var ok=false;
     try{ok=document.execCommand('copy')}catch(e){}
     ta.remove();
-    if(ok)done();else alert('Копирование не сработало — используйте кнопку «Скачать»');
+    if(ok)done();else alert('Копирование не сработало — используйте кнопку «Скачать всё»');
   }
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(t).then(done,fallback);
   }else fallback();
-}
-function copyArticle(){
-  window._cpNow=true;
-  save();
-  if(window._cpNow)window._cpNow=false;
-}
-function copyIndex(){
-  if(!news.length){alert('Сначала сохраните хотя бы одну новость');return}
-  window._cpIndex=true;
-  downloadIndex();
 }
 
 /* ---------- черновик ---------- */
 var DKEY='pn_draft';
 var draftTimer=null;
 function draftSaveNow(){
-  var d={
-    time:Date.now(),
-    editId:editId||'',
-    title:document.getElementById('title').value,
-    cat:document.getElementById('cat').value,
-    dt:document.getElementById('dt').value,
-    slug:document.getElementById('slug').value,
-    slugTouched:!!slugTouched,
-    img:document.getElementById('img').value,
-    hero:document.getElementById('hero').checked,
-    body:document.getElementById('body').innerHTML
-  };
+  var d={time:Date.now(),editId:editId||'',title:document.getElementById('title').value,cat:document.getElementById('cat').value,dt:document.getElementById('dt').value,slug:document.getElementById('slug').value,slugTouched:!!slugTouched,desc:document.getElementById('desc').value,img:document.getElementById('img').value,hero:document.getElementById('hero').checked,body:document.getElementById('body').innerHTML};
   if(!stripHtml(d.body)&&!d.title.trim()&&!d.editId){try{localStorage.removeItem(DKEY)}catch(e){}return}
   try{localStorage.setItem(DKEY,JSON.stringify(d))}catch(e){}
   var st=document.getElementById('draftSt');
@@ -524,16 +480,16 @@ function draftRestore(){
   if(!stripHtml(d.body||'')&&!(d.title||'').trim()) return;
   editId=d.editId||null;
   slugTouched=!!d.slugTouched;
-  document.getElementById('formTitle').textContent=editId?'Правка новости (черновик восстановлен)':'Новая новость (черновик восстановлен)';
-  if(editId)document.getElementById('saveBtn').textContent='Сохранить изменения';
   document.getElementById('title').value=d.title||'';
   document.getElementById('cat').value=d.cat||'dtp';
   document.getElementById('dt').value=d.dt||nowLocal();
   dtFromValue();
   document.getElementById('slug').value=d.slug||'';
+  document.getElementById('desc').value=d.desc||'';
   document.getElementById('img').value=d.img||'';
   document.getElementById('hero').checked=!!d.hero;
   document.getElementById('body').innerHTML=d.body||'';
+  slugFileSync();
   var st=document.getElementById('draftSt');
   if(st&&d.time){var t=new Date(d.time);st.textContent='Черновик восстановлен — последний раз сохранён в '+pad(t.getHours())+':'+pad(t.getMinutes());}
 }
@@ -595,7 +551,7 @@ var ICONS={
   obshestvo:{cls:'card--city',p:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 5h2v6h-2zm0 8h2v2h-2z'}
 };
 function titleOf(n){return n.title||n.t||n.name||''}
-function leadOf(n){return n.lead||n.d||n.desc||n.description||n.body||''}
+function leadOf(n){return n.desc||n.lead||n.d||n.description||''}
 function bodyOf(n){return n.body||n.text||n.content||n.lead||''}
 function imgOf(n){
   var v=(n.img||'').trim();
@@ -830,7 +786,8 @@ function cleanBodyHTML(h){
 }
 function articleHTML(n){
   var b=bodyOf(n), out;
-  if(/</.test(b)){out=cleanBodyHTML(b)}  else{
+  if(/</.test(b)){out=cleanBodyHTML(b)}
+  else{
     out=b.split(/\n\s*\n/).map(function(p){
       return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>';
     }).join('');
@@ -863,10 +820,10 @@ function saveFile(html,name){
 }
 
 function downloadIndex(){
-  if(!news.length){window._cpIndex=false;alert('Сначала сохраните хотя бы одну новость');return}
   var sorted=news.slice().sort(function(a,b){return b.dt.localeCompare(a.dt)});
+  if(!sorted.length){alert('Сначала сохраните хотя бы одну новость');return}
   var hero=sorted.find(function(n){return n.hero})||sorted[0];
-var rest=sorted.filter(function(n){return n!==hero});
+  var rest=sorted.filter(function(n){return n!==hero});
   var idx='<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
   +'<title>ГРАДУС — сводки online</title><meta name="description" content="Сводки происшествий в режиме реального времени: ДТП, пожары, криминал, ЧС.">'
   +'<style>'+pageCSS()+'</style></head><body>'
@@ -875,7 +832,7 @@ var rest=sorted.filter(function(n){return n!==hero});
   +cardHTML(hero,true)
   +'<div style="display:grid;gap:18px;align-content:start">'+rest.slice(0,2).map(function(x){return sideCardHTML(x)}).join('')+'</div>'
   +'</div></div></section></main>';
-  idx+='<div class="container">'<div class="twocol">'
+  idx+='<div class="container"><div class="twocol">'
   +'<div><h2 class="section-title">Главное сейчас</h2><ul class="newslist">'
   +sorted.slice(0,8).map(function(x){
     return '<li><time>'+esc(String(x.dt).slice(11,16))+'</time><a href="'+esc(x.slug)+'.html">'+esc(titleOf(x))+'</a><span class="newslist__cat">'+esc(CATS[x.cat]?CATS[x.cat].n:'')+'</span></li>';
@@ -894,10 +851,7 @@ var rest=sorted.filter(function(n){return n!==hero});
   idx+='</main>'+footerHTML()
   +'<script>window.NEWS_INDEX='+newsIndexJSON()+';<\/script>'
   +'<script>'+pageJS(tickerItems())+'<\/script></body></html>';
-  if(window._cpIndex){window._cpIndex=false;copyText(idx,'index.html')}
-else saveFile(idx,'index.html');  var st=document.getElementById('genSt');
-  st.className='st ok';
-  st.textContent='Скачан index.html в стиле Царьград. Далее: «Скачать все статьи» и «Скачать разделы».';
+  saveFile(idx,'index.html');
 }
 
 function sideCardHTML(n){
@@ -909,40 +863,27 @@ function sideCardHTML(n){
   +'<h2 class="card__title">'+esc(titleOf(n))+'</h2></div></a>';
 }
 
-function downloadAll(){
-  if(!news.length){alert('Сначала сохраните хотя бы одну новость');return}
+function renderList(){
+  var box=document.getElementById('list');
+  document.getElementById('cnt').textContent=news.length?('· '+news.length):'';
+  if(!news.length){box.innerHTML='<div class="empty">Пока пусто. Заполните форму выше и нажмите «Скачать всё».</div>';return}
   var sorted=news.slice().sort(function(a,b){return b.dt.localeCompare(a.dt)});
-  var st=document.getElementById('genSt');
-  st.className='st';
-  st.textContent='Скачиваю статьи. Браузер спросит разрешение скачать несколько файлов — нажмите «Разрешить».';
-  sorted.forEach(function(n,i){
-    setTimeout(function(){
-      saveFile(articleHTML(n), n.slug+'.html');
-      if(i===sorted.length-1){
-        st.className='st ok';
-        st.textContent='Готово! Все статьи скачаны — положите их рядом с index.html в одну папку.';
-      }
-    }, i*800);
-  });
+  box.innerHTML=sorted.map(function(n){
+    return '<div class="item" onclick="editItem(\''+n.id+'\')">'
+      +'<div class="t">'+esc(n.title)+'</div>'
+      +'<div class="m">'+(n.hero?'<span class="chip hero">HERO</span>':'')+'<span class="chip cat">'+(CATS[n.cat]||CATS.obshestvo).n+'</span>'
+      +'<span>'+fmtDate(n.dt)+'</span>'
+      +'<span class="acts"><button class="mini" onclick="event.stopPropagation();editItem(\''+n.id+'\')">править</button>'
+      +'<button class="mini" onclick="event.stopPropagation();downloadItem(\''+n.id+'\')">html</button>'
+      +'<button class="mini del" onclick="event.stopPropagation();delItem(\''+n.id+'\')">удалить</button></span></div>'
+      +'</div>';
+  }).join('');
 }
-function downloadCats(){
-  var st=document.getElementById('genSt');
-  st.className='st';
-  st.textContent='Скачиваю страницы разделов. Разрешите браузеру скачать несколько файлов.';
-  CATS_ORDER.forEach(function(k,i){
-    setTimeout(function(){
-      saveFile(categoryPageHTML(k), CAT_FILES[k]);
-      if(i===CATS_ORDER.length-1){
-        st.className='st ok';
-        st.textContent='Готово! Скачаны dtp.html, chs.html, kriminal.html — положите их рядом с index.html.';
-      }
-    }, i*800);
-  });
-}
-document.getElementById('dt').value=nowLocal(); dtFromValue();
 
+document.getElementById('dt').value=nowLocal(); dtFromValue();
 renderList();
 draftRestore();
+slugFileSync();
 </script>
 </body>
 </html>
