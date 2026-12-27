@@ -304,7 +304,8 @@
   function fmt(d){ try{ return new Date(d).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}) + ', ' + new Date(d).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}); }catch(e){ return d; } }
 
   function filtered(){
-    return NEWS.filter(function(n){
+    return NEWS.filter(function(n, idx){
+      if(idx === 0) return false; /* hero-статья не дублируется в ленте */
       var okCat = !cat || n.category === cat;
       var okQ = !query || (n.title+' '+(n.excerpt||'')).toLowerCase().indexOf(query) !== -1;
       return okCat && okQ;
