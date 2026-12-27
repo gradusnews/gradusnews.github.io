@@ -3,431 +3,385 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Админка ГРАДУС</title>
+<title>ГРАДУС — админка</title>
 <style>
-  :root{--accent:#c8102e;}
-  *{box-sizing:border-box;}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:0;background:#f4f5f7;color:#1a1a1a;line-height:1.5;}
-  header{background:#1a1a1a;color:#fff;padding:14px 20px;}
-  header h1{margin:0;font-size:22px;}
-  header p{margin:4px 0 0;font-size:14px;color:#c9c9c9;}
-  main{max-width:860px;margin:0 auto;padding:20px;}
-  section.card{background:#fff;border:1px solid #e2e2e2;border-radius:12px;padding:20px;margin:0 0 20px;}
-  h2{margin:0 0 6px;font-size:19px;}
-  h2 .num{display:inline-block;background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-size:14px;margin-right:8px;}
-  .hint{color:#666;font-size:14px;margin:0 0 14px;}
-  .status{font-size:14px;padding:8px 12px;border-radius:8px;background:#eef7ee;border:1px solid #bfe3bf;margin-bottom:12px;}
-  .status.warn{background:#fdf3e7;border-color:#f0d4a8;}
-  button{font-size:16px;padding:12px 20px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;}
-  button:hover{filter:brightness(1.1);}
-  button.gray{background:#555;}
-  button:disabled{background:#aaa;cursor:not-allowed;}
-  input[type=text],input[type=file],textarea{width:100%;font-size:15px;padding:10px;border:1px solid #ccc;border-radius:8px;}
-  textarea{min-height:140px;resize:vertical;font-family:inherit;}
-  label{display:block;font-weight:600;margin:14px 0 4px;}
-  .small{font-size:13px;color:#666;}
-  .result{margin-top:12px;font-size:14px;color:#1a6b2f;background:#eef7ee;border:1px solid #bfe3bf;border-radius:8px;padding:10px 12px;display:none;}
-  .check{display:flex;align-items:center;gap:8px;margin:12px 0;}
-  .check input{width:auto;}
+:root{--accent:#c8102e;}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f4f6;margin:0;color:#1a1a1a;}
+header{background:#141414;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;}
+header .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);}
+header h1{font-size:18px;margin:0;letter-spacing:1px;}
+main{max-width:780px;margin:20px auto;padding:0 16px 40px;}
+section{background:#fff;border-radius:10px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+h2{margin:0 0 12px;font-size:17px;}
+.step{display:inline-block;background:var(--accent);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-size:13px;margin-right:8px;}
+button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:10px 18px;font-size:15px;cursor:pointer;margin-top:10px;}
+button:hover{background:#a50d26;}
+textarea{width:100%;min-height:130px;font-size:14px;padding:10px;border:1px solid #ccc;border-radius:6px;}
+input[type=text]{width:100%;font-size:14px;padding:8px;border:1px solid #ccc;border-radius:6px;}
+label{display:block;margin:12px 0 4px;font-size:14px;font-weight:bold;}
+#fileInfo{margin-top:8px;font-size:13px;color:#0a7a2f;font-weight:bold;}
+#log{margin-top:12px;font-size:13px;background:#101010;color:#c9f7c9;border-radius:6px;padding:10px;display:none;white-space:pre-wrap;}
+.note{font-size:13px;color:#666;margin:8px 0 0;}
 </style>
 </head>
 <body>
-<header>
-  <h1>Админка ГРАДУС</h1>
-  <p>Бегущая строка и публикация статей</p>
-</header>
+<header><span class="dot"></span><h1>ГРАДУС — админка</h1></header>
 <main>
 
-<section class="card">
-  <h2><span class="num">1</span>Откройте файл сайта</h2>
-  <p class="hint">Выберите файл <b>index.html</b> из папки D:\САЙТ. Это нужно после каждого открытия админки заново.</p>
-  <div class="status warn" id="status">Файл сайта пока не открыт</div>
-  <input type="file" id="file-input" accept=".html">
-  <div class="small" id="saved-note" style="margin-top:8px;"></div>
+<section>
+  <h2><span class="step">1</span>Откройте файл сайта</h2>
+  <input type="file" id="siteFile" accept=".html,text/html">
+  <div id="fileInfo"></div>
+  <p class="note">Выберите файл index.html из папки сайта. Админка правит только динамические блоки: бегущую строку, ленту, «Читают сейчас» и поиск. Дизайн, меню и подвал не трогаются.</p>
 </section>
 
-<section class="card">
-  <h2><span class="num">2</span>Бегущая строка — заголовки</h2>
-  <p class="hint">Каждый заголовок — на отдельной строке. Между ними на сайте появится красная точка, строка будет крутиться по кругу и въезжать справа.</p>
-  <textarea id="ticker-lines" placeholder="Заголовок первый
-Заголовок второй
-Заголовок третий"></textarea>
-  <p style="margin:14px 0 0;">
-    <button id="ticker-btn">Обновить бегущую строку</button>
-  </p>
-  <div class="result" id="ticker-result"></div>
+<section>
+  <h2><span class="step">2</span>Бегущая строка — заголовки</h2>
+  <textarea id="tickerInput" placeholder="Каждый заголовок — на отдельной строке"></textarea>
+  <button type="button" id="btnTicker">Обновить бегущую строку</button>
+  <p class="note">Строка берётся только отсюда. Один заголовок — одна строка. Нажмите кнопку, скачается index.html — положите его в папку сайта с заменой.</p>
 </section>
 
-<section class="card">
-  <h2><span class="num">3</span>Новая статья</h2>
-  <p class="hint">После публикации скачается архив gradus-site.zip — распакуйте его в D:\САЙТ с заменой файлов.</p>
-
-  <label for="a-title">Заголовок статьи</label>
-  <input type="text" id="a-title" placeholder="Например: В Ростове-на-Дону произошло …">
-
-  <label for="a-cat">Рубрика</label>
-  <select id="a-cat" style="width:100%;font-size:15px;padding:10px;border:1px solid #ccc;border-radius:8px;">
-    <option>ЧП</option>
-    <option>Криминал</option>
-    <option>ДТП</option>
-    <option>Пожары</option>
-    <option>Катастрофы</option>
-  </select>
-
-  <label for="a-img">Картинка (необязательно)</label>
-  <input type="file" id="a-img" accept="image/*">
-
-  <label for="a-body">Текст статьи</label>
-  <textarea id="a-body" style="min-height:220px;" placeholder="Текст новости. Каждый абзац — с новой строки."></textarea>
-
-  <div class="check">
-    <input type="checkbox" id="a-ticker" checked>
-    <label for="a-ticker" style="margin:0;">Показывать заголовок статьи в бегущей строке</label>
-  </div>
-
-  <p style="margin:14px 0 0;">
-    <button id="pub-btn">Опубликовать статью</button>
-  </p>
-  <div class="result" id="pub-result"></div>
+<section>
+  <h2><span class="step">3</span>Новая статья</h2>
+  <label for="artTitle">Заголовок статьи</label>
+  <input type="text" id="artTitle" placeholder="Например: В Ростове-на-Дону перекрыли движение из-за ДТП">
+  <label for="artCategory">Рубрика</label>
+  <input type="text" id="artCategory" placeholder="Криминал / ДТП / ЧП / Пожары...">
+  <label for="artText">Текст статьи (абзацы разделяйте пустой строкой)</label>
+  <textarea id="artText" style="min-height:200px" placeholder="Первый абзац&#10;&#10;Второй абзац"></textarea>
+  <label for="artImage">Фото статьи (не обязательно)</label>
+  <input type="file" id="artImage" accept="image/*">
+  <button type="button" id="btnPublish">Опубликовать статью</button>
+  <p class="note">Скачается архив gradus-site.zip. Распакуйте его в папку сайта с заменой файлов, затем в VS Code: плюсик, галочка, Sync Changes.</p>
 </section>
+
+<div id="log"></div>
 
 </main>
+
 <script>
-'use strict';
-const $ = id => document.getElementById(id);
-const state = { name:null, html:null };
+var siteHTML = null;
+var siteName = '';
 
-/* ---------- служебное ---------- */
-function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function parseHtml(){ return new DOMParser().parseFromString(state.html,'text/html'); }
-function download(name, blob){
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = name;
-  document.body.appendChild(a); a.click();
-  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-}
-function showResult(id, msg){ const el=$(id); el.textContent=msg; el.style.display='block'; }
+var T={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'c','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};
 
-/* ---------- транслит для адреса статьи ---------- */
-const RU = {'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'c','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};
-function makeSlug(t){
-  return t.toLowerCase().split('').map(ch => RU[ch] !== undefined ? RU[ch] : ch)
-    .join('').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60) || 'news';
+function slugify(s){
+  s = String(s).toLowerCase().split('').map(function(ch){
+    if (T[ch] !== undefined) return T[ch];
+    if (ch >= 'a' && ch <= 'z') return ch;
+    return '-';
+  }).join('');
+  s = s.replace(/-+/g,'-').replace(/^-+|-+$/g,'');
+  return s || 'news';
 }
 
-/* ---------- шаг 1: файл сайта ---------- */
-$('file-input').addEventListener('change', async e => {
-  const f = e.target.files[0];
-  if(!f) return;
-  state.name = f.name;
-  state.html = await f.text();
-  localStorage.setItem('gtn-file', f.name);
-  afterLoad();
-});
-function afterLoad(){
-  const st = $('status');
-  st.className = 'status';
-  st.textContent = 'Файл открыт: ' + state.name;
-  const doc = parseHtml();
-  const ol = doc.querySelector('.ticker-list');
-  const lines = ol ? Array.from(ol.querySelectorAll('li')).map(li => li.textContent.trim()).filter(Boolean) : [];
-  $('ticker-lines').value = lines.join('\n');
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
-(function(){
-  const saved = localStorage.getItem('gtn-file');
-  if(saved) $('saved-note').textContent = 'В прошлый раз вы открывали: ' + saved + '. После перезапуска браузера выберите этот файл заново — это нормально.';
-})();
 
-/* ---------- встроенные стили и скрипт бегущей строки ---------- */
-const TICKER_CSS = [
-'/* === Бегущая строка ГРАДУС (управляется админкой) === */',
-'.ticker{display:flex;align-items:center;}',
-'.ticker .gtn-viewport{overflow:hidden;flex:1;min-width:0;}',
-'.ticker .gtn-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:gtn-move 30s linear infinite;}',
-'.ticker .gtn-viewport:hover .gtn-track{animation-play-state:paused;}',
-'.gtn-track .ticker-list{display:inline-flex;align-items:center;margin:0;padding:0;list-style:none;}',
-'.gtn-track .ticker-list li{display:inline-flex;align-items:center;}',
-'.gtn-track .ticker-list li::after{content:"\\2022";color:#c8102e;margin:0 18px;font-size:1.2em;font-weight:700;}',
-'.gtn-track .ticker-list li a{white-space:nowrap;}',
-'@keyframes gtn-move{from{transform:translateX(0);}to{transform:translateX(-50%);}}'
-].join('\n');
-
-const TICKER_JS = [
-'/* === Бегущая строка ГРАДУС: цикл и движение === */',
-'(function(){',
-' function init(){',
-'  document.querySelectorAll(".ticker").forEach(function(tk){',
-'   var ol = tk.querySelector(".ticker-list");',
-'   if(!ol || tk.querySelector(".gtn-track")) return;',
-'   var vp = document.createElement("div"); vp.className = "gtn-viewport";',
-'   var tr = document.createElement("div"); tr.className = "gtn-track";',
-'   tk.appendChild(vp); vp.appendChild(tr); tr.appendChild(ol);',
-'   var copy = ol.cloneNode(true); copy.setAttribute("aria-hidden","true"); tr.appendChild(copy);',
-'   var w = ol.scrollWidth + 40;',
-'   tr.style.animationDuration = Math.max(15, Math.round(w/60)) + "s";',
-'  });',
-' }',
-' if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();',
-'})();'
-].join('\n');
-
-function injectTickerAssets(doc){
-  const oldCss = doc.getElementById('gradus-ticker-css');
-  if(oldCss) oldCss.remove();
-  const style = doc.createElement('style');
-  style.id = 'gradus-ticker-css';
-  style.textContent = TICKER_CSS;
-  doc.head.appendChild(style);
-
-  const oldJs = doc.getElementById('gradus-ticker-js');
-  if(oldJs) oldJs.remove();
-  const script = doc.createElement('script');
-  script.id = 'gradus-ticker-js';
-  script.textContent = TICKER_JS;
-  doc.body.appendChild(script);
+function unescapeHtml(s){
+  return String(s).replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
 }
-function serialize(doc){ return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML; }
 
-/* ---------- шаг 2: обновить бегущую строку ---------- */
-$('ticker-btn').addEventListener('click', () => {
-  if(!state.html){ alert('Сначала откройте файл сайта (шаг 1).'); return; }
-  const lines = $('ticker-lines').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  if(lines.length === 0){ alert('Впишите хотя бы один заголовок — по одному на строку.'); return; }
-  const doc = parseHtml();
-  const ol = doc.querySelector('.ticker-list');
-  if(!ol){ alert('В файле не найден блок бегущей строки (.ticker-list). Файл не изменён.'); return; }
-  ol.innerHTML = lines.map(t => '<li><a href="/news/all/">' + esc(t) + '</a></li>').join('\n            ');
-  injectTickerAssets(doc);
-  download('index.html', new Blob([serialize(doc)], {type:'text/html;charset=utf-8'}));
-  showResult('ticker-result', 'Готово! Скачан index.html: замените им файл в D:\\САЙТ, затем VS Code → плюсик → галочка → Sync Changes.');
+function log(msg){
+  var el = document.getElementById('log');
+  el.style.display = 'block';
+  el.textContent = msg;
+}
+
+document.getElementById('siteFile').addEventListener('change', function(e){
+  var f = e.target.files[0];
+  if (!f) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    siteHTML = String(reader.result);
+    siteName = f.name;
+    document.getElementById('fileInfo').textContent = 'Файл открыт: ' + f.name;
+    var m = siteHTML.match(/<ol class="ticker-list"[^>]*>([\s\S]*?)<\/ol>/);
+    var titles = [];
+    if (m) {
+      var rx = /<li><a[^>]*>([\s\S]*?)<\/a><\/li>/g, mm;
+      while ((mm = rx.exec(m[1])) !== null) titles.push(unescapeHtml(mm[1].trim()));
+    }
+    document.getElementById('tickerInput').value = titles.join('\n');
+    log('Файл открыт. Заголовки бегущей строки подгружены в поле шага 2.');
+  };
+  reader.readAsText(f, 'utf-8');
 });
 
-/* ---------- ZIP (без внешних библиотек) ---------- */
-const CRC_TABLE = (function(){
-  const t = new Uint32Array(256);
-  for(let n=0;n<256;n++){
-    let c = n;
-    for(let k=0;k<8;k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-    t[n] = c >>> 0;
+function replaceRegion(html, startStr, endStr, replacement){
+  var i = html.indexOf(startStr);
+  if (i < 0) return {html: html, ok: false};
+  var j = html.indexOf(endStr, i + startStr.length);
+  if (j < 0) return {html: html, ok: false};
+  return {html: html.slice(0, i) + replacement + html.slice(j + endStr.length), ok: true};
+}
+
+function ensureTickerCss(html){
+  var css = '<style id="gradus-ticker-css">' +
+    '.ticker{overflow:hidden}' +
+    '.ticker-list{display:flex;align-items:center;margin:0;padding:0;list-style:none;width:max-content;animation:gradus-ticker-scroll 30s linear infinite;}' +
+    '.ticker-list li{display:flex;align-items:center;white-space:nowrap;}' +
+    '.ticker-list li::after{content:"\\2022";color:#c8102e;margin:0 26px;font-size:20px;line-height:1;}' +
+    '@keyframes gradus-ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}' +
+    '.ticker:hover .ticker-list{animation-play-state:paused}' +
+    '</style>';
+  if (html.indexOf('gradus-ticker-css') >= 0) {
+    var m = html.match(/<style id="gradus-ticker-css">[\s\S]*?<\/style>/);
+    if (m) html = html.replace(m[0], css);
+    return html;
   }
-  return t;
-})();
+  var i = html.indexOf('</head>');
+  if (i < 0) return html;
+  return html.slice(0, i) + css + html.slice(i);
+}
+
+function fixSearchForm(html){
+  if (html.indexOf('gradus-search-fixed') >= 0) return html;
+  var i = html.indexOf('<form class="search-form"');
+  if (i < 0) return html;
+  var j = html.indexOf('</form>', i);
+  if (j < 0) return html;
+  var block = html.slice(i, j);
+  block = block.replace('gradus-search-fixed', '');
+  block = block.replace(/action="[^"]*"/, 'action="https://yandex.ru/search/"');
+  block = block.replace('<input type="search" id="site-search" name="q"',
+    '<input type="search" id="site-search" name="q"');
+  block = block.replace(/name="q"/, "name=\"q\" data-fixed=\"gradus-search-fixed\"");
+  var newBlock = block.replace(/<form class="search-form"([^>]*)>/,
+    '<form class="search-form"$1 onsubmit="var q=document.getElementById(\'site-search\');q.name=\'text\';q.value=\'site:gradusnews.github.io \'+q.value;return true;">');
+  newBlock = newBlock.replace('data-fixed="gradus-search-fixed"', '');
+  return html.slice(0, i) + newBlock + html.slice(j);
+}
+
+function buildTickerItems(lines){
+  return lines.map(function(t){
+    return '<li><a href="/news/' + slugify(t) + '/">' + escapeHtml(t) + '</a></li>';
+  }).join('');
+}
+
+document.getElementById('btnTicker').addEventListener('click', function(){
+  if (!siteHTML) { alert('Сначала откройте файл сайта в шаге 1.'); return; }
+  var lines = document.getElementById('tickerInput').value.split('\n')
+    .map(function(s){return s.trim();}).filter(function(s){return s.length > 0;});
+  var inner = buildTickerItems(lines) + buildTickerItems(lines);
+  var duration = 24 + lines.length * 8;
+  var r = replaceRegion(siteHTML, '<ol class="ticker-list"', '</ol>',
+    '<ol class="ticker-list" style="animation-duration:' + duration + 's">' + inner + '</ol>');
+  if (!r.ok) { alert('Не нашла блок бегущей строки в вашем index.html. Файл не изменён.'); return; }
+  var html = ensureTickerCss(r.html);
+  html = fixSearchForm(html);
+  siteHTML = html;
+  download('index.html', html);
+  log('Готово: скачан index.html с новой бегущей строкой.\nПоложите его в папку сайта с заменой, затем VS Code: плюсик, галочка, Sync Changes.');
+});
+
+function download(name, data){
+  var blob = (data instanceof Uint8Array) ? new Blob([data]) : new Blob([data], {type:'text/html;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+
 function crc32(buf){
-  let c = 0xFFFFFFFF;
-  for(let i=0;i<buf.length;i++) c = CRC_TABLE[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+  var t = crc32.t;
+  if (!t) {
+    t = crc32.t = [];
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c;
+    }
+  }
+  var c = 0xFFFFFFFF;
+  for (var i = 0; i < buf.length; i++) c = t[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
   return (c ^ 0xFFFFFFFF) >>> 0;
 }
+
 function makeZip(files){
-  const enc = new TextEncoder();
-  const chunks = [], central = [];
-  let offset = 0;
-  for(const f of files){
-    const nameB = enc.encode(f.name);
-    const data = f.data;
-    const crc = crc32(data);
-    const loc = new Uint8Array(30 + nameB.length);
-    const dv = new DataView(loc.buffer);
+  var enc = new TextEncoder();
+  var chunks = [], central = [], offset = 0;
+  files.forEach(function(f){
+    var name = enc.encode(f.name), data = f.data, crc = crc32(data);
+    var local = new Uint8Array(30 + name.length);
+    var dv = new DataView(local.buffer);
     dv.setUint32(0, 0x04034b50, true);
     dv.setUint16(4, 20, true);
-    dv.setUint16(6, 0x0800, true);   // UTF-8 имена
-    dv.setUint16(8, 0, true);        // метод: без сжатия
+    dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true);
     dv.setUint16(10, 0, true);
-    dv.setUint16(12, 0x5166, true);
+    dv.setUint16(12, 0, true);
     dv.setUint32(14, crc, true);
     dv.setUint32(18, data.length, true);
     dv.setUint32(22, data.length, true);
-    dv.setUint16(26, nameB.length, true);
+    dv.setUint16(26, name.length, true);
     dv.setUint16(28, 0, true);
-    loc.set(nameB, 30);
-    chunks.push(loc, data);
-    const cen = new Uint8Array(46 + nameB.length);
-    const cv = new DataView(cen.buffer);
-    cv.setUint32(0, 0x02014b50, true);
-    cv.setUint16(4, 20, true);
-    cv.setUint16(6, 20, true);
-    cv.setUint16(8, 0x0800, true);
-    cv.setUint16(10, 0, true);
-    cv.setUint16(12, 0, true);
-    cv.setUint16(14, 0x5166, true);
-    cv.setUint32(16, crc, true);
-    cv.setUint32(20, data.length, true);
-    cv.setUint32(24, data.length, true);
-    cv.setUint16(28, nameB.length, true);
-    cv.setUint32(42, offset, true);
-    cen.set(nameB, 46);
-    central.push(cen);
-    offset += loc.length + data.length;
-  }
-  let cdSize = 0;
-  for(const c of central) cdSize += c.length;
-  const eocd = new Uint8Array(22);
-  const ev = new DataView(eocd.buffer);
-  ev.setUint32(0, 0x06054b50, true);
-  ev.setUint16(8, files.length, true);
-  ev.setUint16(10, files.length, true);
-  ev.setUint32(12, cdSize, true);
-  ev.setUint32(16, offset, true);
-  const all = chunks.concat(central, [eocd]);
-  let total = 0;
-  for(const p of all) total += p.length;
-  const out = new Uint8Array(total);
-  let pos = 0;
-  for(const p of all){ out.set(p, pos); pos += p.length; }
-  return new Blob([out], {type:'application/zip'});
+    local.set(name, 30);
+    chunks.push(local, data);
+    central.push({name: name, crc: crc, size: data.length, offset: offset});
+    offset += local.length + data.length;
+  });
+  var cdChunks = [], cdSize = 0;
+  central.forEach(function(e){
+    var c = new Uint8Array(46 + e.name.length);
+    var dv = new DataView(c.buffer);
+    dv.setUint32(0, 0x02014b50, true);
+    dv.setUint16(4, 20, true);
+    dv.setUint16(6, 20, true);
+    dv.setUint16(8, 0x0800, true);
+    dv.setUint16(10, 0, true);
+    dv.setUint16(12, 0, true);
+    dv.setUint16(14, 0, true);
+    dv.setUint32(16, e.crc, true);
+    dv.setUint32(20, e.size, true);
+    dv.setUint32(24, e.size, true);
+    dv.setUint16(28, e.name.length, true);
+    dv.setUint16(30, 0, true);
+    dv.setUint16(32, 0, true);
+    dv.setUint16(34, 0, true);
+    dv.setUint16(36, 0, true);
+    dv.setUint32(38, 0, true);
+    dv.setUint32(42, e.offset, true);
+    c.set(e.name, 46);
+    cdChunks.push(c);
+    cdSize += c.length;
+  });
+  var end = new Uint8Array(22);
+  var dv = new DataView(end.buffer);
+  dv.setUint32(0, 0x06054b50, true);
+  dv.setUint16(8, central.length, true);
+  dv.setUint16(10, central.length, true);
+  dv.setUint32(12, cdSize, true);
+  dv.setUint32(16, offset, true);
+  var all = chunks.concat(cdChunks, [end]);
+  var total = 0;
+  all.forEach(function(a){ total += a.length; });
+  var out = new Uint8Array(total), pos = 0;
+  all.forEach(function(a){ out.set(a, pos); pos += a.length; });
+  return out;
 }
 
-/* ---------- страница статьи ---------- */
-function articlePage(a){
-  return '<!DOCTYPE html>\n<html lang="ru">\n<head>\n'
-  + '<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
-  + '<title>' + esc(a.title) + ' — ГРАДУС</title>\n'
-  + '<meta name="description" content="' + esc(a.excerpt) + '">\n'
-  + '<style>'
-  + '*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f7f7f7;color:#1a1a1a;line-height:1.6}'
-  + '.top{background:#1a1a1a;padding:14px 20px}.top a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}.top .accent{color:#c8102e}'
-  + 'main{max-width:760px;margin:0 auto;padding:24px 16px}h1{font-size:28px;margin:10px 0}'
-  + '.meta{color:#777;font-size:14px;margin-bottom:16px}.meta b{color:#c8102e}'
-  + 'figure{margin:0 0 20px}img{max-width:100%;height:auto;border-radius:10px}'
-  + 'p{margin:0 0 16px;font-size:17px}.back{display:inline-block;margin-top:10px;color:#c8102e;text-decoration:none;font-weight:600}'
-  + 'footer{border-top:1px solid #ddd;margin-top:30px;padding:16px;color:#777;font-size:13px}'
-  + '</style>\n</head>\n<body>\n'
-  + '<div class="top"><a href="/">ГРАДУС<span class="accent">.</span></a></div>\n'
-  + '<main>\n<h1>' + esc(a.title) + '</h1>\n'
-  + '<div class="meta">' + esc(a.dateRu) + ' &nbsp;&middot;&nbsp; <b>' + esc(a.cat) + '</b></div>\n'
-  + (a.imgPage ? '<figure><img src="' + a.imgPage + '" alt="' + esc(a.title) + '"></figure>\n' : '')
-  + a.paras + '\n'
-  + '<a class="back" href="/">&#8592; На главную</a>\n</main>\n'
-  + '<footer>&copy; 2024&ndash;2026 ГРАДУС. При копировании обязательна ссылка на источник.</footer>\n'
-  + '</body>\n</html>\n';
+var months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function fmtDate(d){
+  return d.getDate() + ' ' + months[d.getMonth()] + ', ' + d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+}
+function fmtDateFull(d){
+  return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear() + ', ' + d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
 }
 
-/* ---------- шаг 3: опубликовать статью ---------- */
-$('pub-btn').addEventListener('click', async () => {
-  if(!state.html){ alert('Сначала откройте файл сайта (шаг 1).'); return; }
-  const title = $('a-title').value.trim();
-  const body = $('a-body').value.trim();
-  if(!title || !body){ alert('Заполните заголовок и текст статьи.'); return; }
-  const cat = $('a-cat').value;
-  const imgFile = $('a-img').files[0] || null;
-  const inTicker = $('a-ticker').checked;
-  const slug = makeSlug(title);
-  const now = new Date();
-  const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-  const dateRu = now.getUTCDate() + ' ' + months[now.getUTCMonth()] + ', '
-    + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
-  const iso = now.toISOString().slice(0,19) + '+00:00';
-  const paras = body.split(/\n+/).map(p => '<p>' + esc(p.trim()) + '</p>').join('\n');
-  const excerpt = body.replace(/\s+/g,' ').slice(0, 160) + (body.length > 160 ? '…' : '');
-  const ext = imgFile ? (imgFile.name.split('.').pop() || 'jpg').toLowerCase() : null;
-  const imgName = ext ? 'img/' + slug + '.' + ext : null;
+document.getElementById('btnPublish').addEventListener('click', function(){
+  if (!siteHTML) { alert('Сначала откройте файл сайта в шаге 1.'); return; }
+  var title = document.getElementById('artTitle').value.trim();
+  var category = document.getElementById('artCategory').value.trim() || 'ЧП';
+  var text = document.getElementById('artText').value.trim();
+  var imgFile = document.getElementById('artImage').files[0];
+  if (!title) { alert('Введите заголовок статьи.'); return; }
+  if (!text) { alert('Введите текст статьи.'); return; }
 
-  const doc = parseHtml();
+  var slug = slugify(title);
+  var now = new Date();
+  var iso = now.toISOString();
+  var dstr = fmtDate(now), dfull = fmtDateFull(now);
+  var paras = text.split(/\n\s*\n/).map(function(p){ return p.trim(); }).filter(Boolean);
+  var excerpt = paras[0] || '';
+  if (excerpt.length > 160) excerpt = excerpt.slice(0, 157) + '...';
 
-  /* главная новость */
-  const lead = doc.querySelector('.news-card--lead');
-  if(lead){
-    const link = lead.querySelector('a');
-    if(link) link.setAttribute('href', '/news/' + slug + '/');
-    const img = lead.querySelector('img');
-    if(img && imgName){ img.setAttribute('src', imgName); img.setAttribute('alt', title); }
-    const t = lead.querySelector('h2');
-    if(t) t.textContent = title;
-    const ex = lead.querySelector('.news-card__excerpt');
-    if(ex) ex.textContent = excerpt;
-    const tm = lead.querySelector('time');
-    if(tm){ tm.setAttribute('datetime', iso); tm.textContent = dateRu; }
-    const cg = lead.querySelector('.news-card__category');
-    if(cg) cg.textContent = cat;
+  var imgPath = '', imgEntry = null;
+  if (imgFile) {
+    var ext = (imgFile.name.split('.').pop() || 'jpg').toLowerCase();
+    if (['jpg','jpeg','png','webp','gif'].indexOf(ext) < 0) ext = 'jpg';
+    imgPath = '/img/' + slug + '.' + ext;
   }
 
-  /* лента */
-  const feed = doc.querySelector('.section-feed');
-  if(feed){
-    const card = doc.createElement('article');
-    card.className = 'news-card news-card--row';
-    card.innerHTML = '<a href="/news/' + slug + '/" class="news-card__link">'
-      + (imgName ? '<figure class="news-card__media"><img src="' + imgName + '" alt="' + esc(title) + '" width="320" height="180" loading="lazy"></figure>' : '')
-      + '<div class="news-card__body">'
-      + '<h3 class="news-card__title">' + esc(title) + '</h3>'
-      + '<p class="news-card__excerpt">' + esc(excerpt) + '</p>'
-      + '<footer class="news-card__meta"><time datetime="' + iso + '">' + esc(dateRu) + '</time>'
-      + '<span class="news-card__category">' + esc(cat) + '</span></footer>'
-      + '</div></a>';
-    const first = feed.querySelector('.news-card');
-    feed.insertBefore(card, first ? first : feed.querySelector('.button-more'));
-  }
+  var esc = escapeHtml(title), escEx = escapeHtml(excerpt);
 
-  /* читают сейчас */
-  const wl = doc.querySelector('.widget-list');
-  if(wl){
-    const li = doc.createElement('li');
-    li.innerHTML = '<a href="/news/' + slug + '/">' + esc(title) + '</a>';
-    wl.insertBefore(li, wl.firstElementChild);
-  }
+  var result = siteHTML;
+  var report = [];
 
-  /* бегущая строка: добавить заголовок статьи, если отмечено */
-  if(inTicker){
-    const tol = doc.querySelector('.ticker-list');
-    if(tol){
-      const li = doc.createElement('li');
-      li.innerHTML = '<a href="/news/' + slug + '/">' + esc(title) + '</a>';
-      tol.insertBefore(li, tol.firstElementChild);
-      const lines = Array.from(tol.querySelectorAll('li')).map(li => li.textContent.trim());
-      $('ticker-lines').value = lines.join('\n');
+  var leadCard =
+    '<article class="news-card news-card--lead">' +
+    '<a href="/news/' + slug + '/" class="news-card__link">' +
+    '<figure class="news-card__media">' +
+    (imgPath ? '<img src="' + imgPath + '" alt="' + esc + '" width="1280" height="720" loading="eager" fetchpriority="high">' : '') +
+    '</figure>' +
+    '<div class="news-card__body">' +
+    '<span class="news-card__badge news-card__badge--urgent">Срочно</span>' +
+    '<h2 class="news-card__title">' + esc + '</h2>' +
+    '<p class="news-card__excerpt">' + escEx + '</p>' +
+    '<footer class="news-card__meta">' +
+    '<time datetime="' + iso + '">' + dstr + '</time>' +
+    '<span class="news-card__category">' + escapeHtml(category) + '</span>' +
+    '</footer></div></a></article>';
+  var r = replaceRegion(result, '<article class="news-card news-card--lead">', '</article>', leadCard);
+  report.push((r.ok ? '✓' : '✗') + ' Главная новость'); result = r.html;
+
+  var rowCard =
+    '<article class="news-card news-card--row">' +
+    '<a href="/news/' + slug + '/" class="news-card__link">' +
+    '<figure class="news-card__media">' +
+    (imgPath ? '<img src="' + imgPath + '" alt="' + esc + '" width="320" height="180" loading="lazy">' : '') +
+    '</figure>' +
+    '<div class="news-card__body">' +
+    '<h3 class="news-card__title">' + esc + '</h3>' +
+    '<p class="news-card__excerpt">' + escEx + '</p>' +
+    '<footer class="news-card__meta">' +
+    '<time datetime="' + iso + '">' + dstr + '</time>' +
+    '<span class="news-card__category">' + escapeHtml(category) + '</span>' +
+    '</footer></div></a></article>';
+  var iFeed = result.indexOf('<section class="section-feed"');
+  var inserted = false;
+  if (iFeed >= 0) {
+    var iRow = result.indexOf('<article class="news-card news-card--row">', iFeed);
+    if (iRow >= 0) {
+      result = result.slice(0, iRow) + rowCard + '\n\n                ' + result.slice(iRow);
+      inserted = true;
     }
   }
+  report.push((inserted ? '✓' : '✗') + ' Лента новостей');
 
-  /* JSON-LD */
-  try{
-    const ld = doc.querySelector('script[type="application/ld+json"]');
-    if(ld){
-      const data = JSON.parse(ld.textContent);
-      for(const node of (data['@graph'] || [])){
-        if(node['@type'] === 'ItemList' && Array.isArray(node.itemListElement)){
-          node.itemListElement.unshift({
-            '@type':'ListItem', position:1,
-            url:'https://gradusnews.github.io/news/' + slug + '/', name:title
-          });
-          node.itemListElement.slice(0,8).forEach((it,i)=>{ it.position = i+1; });
-          node.itemListElement = node.itemListElement.slice(0,8);
-          node.numberOfItems = node.itemListElement.length;
-          break;
-        }
-      }
-      ld.textContent = JSON.stringify(data, null, 2);
+  var popularOk = false;
+  var iPop = result.indexOf('id="widget-popular"');
+  if (iPop >= 0) {
+    var iOl = result.indexOf('<ol class="widget-list">', iPop);
+    if (iOl >= 0 && result.indexOf('/news/' + slug + '/', iPop) < 0) {
+      var insertAt = iOl + '<ol class="widget-list">'.length;
+      result = result.slice(0, insertAt) + '\n<li><a href="/news/' + slug + '/">' + esc + '</a></li>' + result.slice(insertAt);
+      popularOk = true;
     }
-  }catch(e){ /* структурированные данные не критичны */ }
+  }
+  report.push((popularOk ? '✓' : '✗') + ' Блок «Читают сейчас»');
 
-  injectTickerAssets(doc);
+  result = fixSearchForm(result);
+  report.push('✓ Поиск (Яндекс по вашему сайту)');
 
-  /* собираем архив */
-  const enc = new TextEncoder();
-  const files = [
-    { name:'index.html', data: enc.encode(serialize(doc)) },
-    { name:'news/' + slug + '/index.html', data: enc.encode(articlePage({
-        title, cat, dateRu, excerpt, paras,
-        imgPage: imgName ? '../../' + imgName : null
-      })) },
-    { name:'ИНСТРУКЦИЯ.txt', data: enc.encode(
-        'ЧТО ДЕЛАТЬ С ЭТИМ АРХИВОМ\n\n'
-      + '1. Распакуйте архив в папку D:\\САЙТ — с заменой файлов.\n'
-      + '2. Откройте VS Code: слева нажмите плюсик (Stage), напишите «новая статья», поставьте галочку, нажмите Sync Changes.\n'
-      + '3. Обновите сайт в браузере: Ctrl+F5.\n\n'
-      + 'Статья: ' + title + '\nАдрес: https://gradusnews.github.io/news/' + slug + '/\n'
-      + 'Дата: ' + dateRu + '\n') }
+  var parasHtml = paras.map(function(p){ return '<p>' + escapeHtml(p) + '</p>'; }).join('\n  ');
+  var articlePage =
+'<!DOCTYPE html>\n<html lang="ru">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>' + esc + ' — ГРАДУС</title>\n<meta name="description" content="' + escEx + '">\n<style>\nbody{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;background:#f7f7f8;}\n.top{background:#c8102e;height:4px;}\nheader{background:#141414;color:#fff;padding:16px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}\nheader .logo-text{font-weight:bold;letter-spacing:2px;font-size:20px;color:#fff;text-decoration:none;}\nheader time{margin-left:auto;font-size:13px;color:#bbb;}\nmain{max-width:760px;margin:0 auto;background:#fff;padding:28px 24px 10px;}\nh1{font-size:28px;line-height:1.25;margin:0 0 10px;}\n.meta{color:#777;font-size:13px;margin-bottom:18px;}\n.meta .cat{color:#c8102e;font-weight:bold;}\nmain img{max-width:100%;height:auto;border-radius:6px;margin:0 0 20px;}\nmain p{font-size:17px;line-height:1.65;margin:0 0 16px;}\n.more{display:inline-block;margin:8px 0 28px;color:#c8102e;text-decoration:none;font-weight:bold;}\nfooter{background:#141414;color:#999;font-size:13px;padding:18px 20px;text-align:center;}\n</style>\n</head>\n<body>\n<div class="top"></div>\n<header><a class="logo-text" href="/">ГРАДУС</a><time>' + dfull + '</time></header>\n<main>\n<h1>' + esc + '</h1>\n<div class="meta"><span class="cat">' + escapeHtml(category) + '</span> · ' + dfull + '</div>\n' + (imgPath ? '<img src="' + imgPath + '" alt="' + esc + '">\n' : '') + '  ' + parasHtml + '\n<a class="more" href="/">&#8592; Все новости</a>\n</main>\n<footer>&copy; 2024&#8211;2026 ГРАДУС. Новостное издание о происшествиях и криминале.</footer>\n</body>\n</html>';
+
+  var enc = new TextEncoder();
+  var files = [
+    {name: 'index.html', data: enc.encode(result)},
+    {name: 'news/' + slug + '/index.html', data: enc.encode(articlePage)},
+    {name: 'README.txt', data: enc.encode('1. Распакуйте архив в папку сайта с заменой файлов.\n2. VS Code: плюсик -> комментарий -> галочка -> Sync Changes.\n3. На сайте нажмите Ctrl+F5.\n\nЗаписано: index.html, news/' + slug + '/index.html' + (imgPath ? ', ' + imgPath.replace(/^\//,'') : '') + '.')}
   ];
-  if(imgFile){
-    const buf = new Uint8Array(await imgFile.arrayBuffer());
-    files.push({ name: imgName, data: buf });
+  if (imgFile) {
+    var that = this;
+    var fr = new FileReader();
+    fr.onload = function(){
+      files.push({name: imgPath.replace(/^\//,''), data: new Uint8Array(fr.result)});
+      download('gradus-site.zip', makeZip(files));
+      log('Публикация готова.\n' + report.join('\n') + '\n\nАрхив gradus-site.zip скачан:\n- index.html (обновлённая главная)\n- news/' + slug + '/index.html (статья)' + (imgPath ? '\n- ' + imgPath.replace(/^\//,'') + ' (фото)' : '') + '\n\n1. Распакуйте архив в папку сайта с заменой.\n2. VS Code: плюсик, галочка, Sync Changes.\n3. На сайте Ctrl+F5.');
+    };
+    fr.readAsArrayBuffer(imgFile);
+  } else {
+    download('gradus-site.zip', makeZip(files));
+    log('Публикация готова.\n' + report.join('\n') + '\n\nАрхив gradus-site.zip скачан:\n- index.html (обновлённая главная)\n- news/' + slug + '/index.html (статья)\n\n1. Распакуйте архив в папку сайта с заменой.\n2. VS Code: плюсик, галочка, Sync Changes.\n3. На сайте Ctrl+F5.');
   }
-  download('gradus-site.zip', makeZip(files));
-
-  /* сброс формы */
-  $('a-title').value = ''; $('a-body').value = ''; $('a-img').value = '';
-  showResult('pub-result',
-    'Архив скачан. Дальше: 1) распакуйте в D:\\САЙТ с заменой, '
-    + '2) VS Code → плюсик → «новая статья» → галочка → Sync Changes, 3) Ctrl+F5 на сайте. '
-    + 'Адрес статьи: /news/' + slug + '/');
 });
 </script>
 </body>

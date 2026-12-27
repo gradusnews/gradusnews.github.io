@@ -200,14 +200,12 @@
                     <li><a href="/category/kriminal/">Криминал</a></li>
                     <li><a href="/category/dtp/">ДТП</a></li>
                     <li><a href="/category/pozhary/">Пожары</a></li>
-                    <li><a href="/about/">О нас</a></li>
-                    <li><a href="/contacts/">Контакты</a></li>
                 </ul>
             </nav>
 
-            <form class="search-form" role="search" action="/search/" method="get">
+            <form class="search-form" role="search" action="https://yandex.ru/search/" method="get" onsubmit="var q=document.getElementById('site-search');q.name='text';q.value='site:gradusnews.github.io '+q.value;return true;">
                 <label class="visually-hidden" for="site-search">Поиск по сайту</label>
-                <input type="search" id="site-search" name="q" placeholder="Поиск по сайту…">
+                <input type="search" id="site-search" name="q"  placeholder="Поиск по сайту…">
                 <button type="submit" aria-label="Найти">Поиск</button>
             </form>
         </div>
@@ -226,21 +224,7 @@
         <section class="section-hero" aria-labelledby="hero-title">
             <h1 id="hero-title" class="visually-hidden">ГРАДУС — новости происшествий и криминала</h1>
 
-            <article class="news-card news-card--lead">
-                <a href="/news/sobaka-izranila-lico-materi-na-kamchatke/" class="news-card__link">
-                    <figure class="news-card__media">
-                        <img src="img/sobaka-izranila-lico-materi-na-kamchatke.jpg" alt="Собака изранила лицо матери на Камчатке" width="1200" height="630" loading="eager" fetchpriority="high">
-                    </figure>
-                    <div class="news-card__body">
-                        <h2 class="news-card__title">Собака изранила лицо матери на Камчатке</h2>
-                        <p class="news-card__excerpt">В Вилючинске боевая собака без намордника атаковала женщину с ребёнком у детсада. Следователи начали проверку по факту травм. В Вилючинске на улице Мира 25 дека…</p>
-                        <footer class="news-card__meta">
-                            <time datetime="2026-12-27T18:17:59+00:00">27 декабря, 21:17</time>
-                            <span class="news-card__category">Криминал</span>
-                        </footer>
-                    </div>
-                </a>
-            </article>
+            <article class="news-card news-card--lead"><a href="/news/sobaka-izranila-lico-materi-na-kamchatke/" class="news-card__link"><figure class="news-card__media"><img src="/img/sobaka-izranila-lico-materi-na-kamchatke.jpg" alt="Собака изранила лицо матери на Камчатке" width="1280" height="720" loading="eager" fetchpriority="high"></figure><div class="news-card__body"><span class="news-card__badge news-card__badge--urgent">Срочно</span><h2 class="news-card__title">Собака изранила лицо матери на Камчатке</h2><p class="news-card__excerpt">В Вилючинске боевая собака без намордника атаковала женщину с ребёнком у детсада. Следователи начали проверку по факту травм.</p><footer class="news-card__meta"><time datetime="2026-12-27T18:36:28.958Z">27 декабря, 21:36</time><span class="news-card__category">Криминал</span></footer></div></a></article>
 
             <div class="hero-grid" aria-label="Свежие новости">
             </div>
@@ -264,6 +248,8 @@
         <div class="layout-main">
             <section class="section-feed" aria-labelledby="feed-title">
                 <h2 id="feed-title" class="section-title">Последние новости</h2>
+
+                <article class="news-card news-card--row"><a href="/news/sobaka-izranila-lico-materi-na-kamchatke/" class="news-card__link"><figure class="news-card__media"><img src="/img/sobaka-izranila-lico-materi-na-kamchatke.jpg" alt="Собака изранила лицо матери на Камчатке" width="320" height="180" loading="lazy"></figure><div class="news-card__body"><h3 class="news-card__title">Собака изранила лицо матери на Камчатке</h3><p class="news-card__excerpt">В Вилючинске боевая собака без намордника атаковала женщину с ребёнком у детсада. Следователи начали проверку по факту травм.</p><footer class="news-card__meta"><time datetime="2026-12-27T18:36:28.958Z">27 декабря, 21:36</time><span class="news-card__category">Криминал</span></footer></div></a></article>
 
                 <article class="news-card news-card--row"><a href="/news/sobaka-izranila-lico-materi-na-kamchatke/" class="news-card__link"><figure class="news-card__media"><img src="img/sobaka-izranila-lico-materi-na-kamchatke.jpg" alt="Собака изранила лицо матери на Камчатке" width="320" height="180" loading="lazy"></figure><div class="news-card__body"><h3 class="news-card__title">Собака изранила лицо матери на Камчатке</h3><p class="news-card__excerpt">В Вилючинске боевая собака без намордника атаковала женщину с ребёнком у детсада. Следователи начали проверку по факту травм. В Вилючинске на улице Мира 25 дека…</p><footer class="news-card__meta"><time datetime="2026-12-27T18:17:59+00:00">27 декабря, 21:17</time><span class="news-card__category">Криминал</span></footer></div></a></article><article class="news-card news-card--row">
                     <a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/" class="news-card__link">
