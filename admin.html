@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>АДМИНКА · ГРАДУС</title>
+<style>
+body{background:#141414;color:#e6e7ea;font-family:"PT Sans",Arial,sans-serif;margin:0 auto;padding:0 16px 60px;max-width:820px;font-size:15px;line-height:1.5}
+h1{color:#F9BA02;font-size:22px;margin:22px 0 4px}
+h2{color:#F9BA02;font-size:15px;text-transform:uppercase;letter-spacing:.5px;margin:0 0 10px;border-bottom:2px solid #2c2c2d;padding-bottom:6px}
+input,textarea,select{width:100%;background:#1e1e1e;color:#e6e7ea;border:1px solid #333;border-left:3px solid #F9BA02;border-radius:3px;padding:9px 12px;font-size:15px;font-family:inherit;outline:none;box-sizing:border-box}
+textarea{resize:vertical}
+#fBody{min-height:220px}
+label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#8f929c;margin:12px 0 4px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{background:#F9BA02;color:#141414;border:0;padding:11px 16px;font-weight:800;cursor:pointer;border-radius:3px;text-transform:uppercase;font-size:13px;letter-spacing:.5px;font-family:inherit}
+.btn:hover{background:#ffd44d}
+.ghost{background:transparent;color:#e6e7ea;border:1px solid #444;padding:9px 12px;cursor:pointer;border-radius:3px;font-size:13px;font-family:inherit}
+.ghost:hover{border-color:#F9BA02;color:#F9BA02}
+.panel{background:#1e1e1e;border:1px solid #2c2c2c;border-radius:4px;padding:14px;margin-bottom:18px}
+.item{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed #333}
+.item .itmain{flex:1;min-width:0}
+.item small{color:#8f929c;display:block}
+.mini{background:none;border:1px solid #444;color:#e6e7ea;border-radius:2px;cursor:pointer;font-size:12px;padding:3px 8px;font-family:inherit}
+.mini:hover{border-color:#F9BA02;color:#F9BA02}
+.mini.warn:hover{border-color:#d64541;color:#d64541}
+.hint{color:#8f929c;font-size:12.5px;margin:4px 0}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:2px;text-transform:uppercase;margin-right:4px}
+.tag-red{background:#d64541;color:#fff}
+.tag-yel{background:#F9BA02;color:#141414}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.thumb{position:relative;width:110px;border:1px solid #333;border-radius:3px;overflow:hidden;background:#222}
+.thumb img{width:100%;height:70px;object-fit:cover;display:block}
+.thumb .cap{font-size:10px;padding:4px;text-align:center;color:#8f929c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thumb .del{position:absolute;top:2px;right:2px;background:#d64541;color:#fff;border:0;border-radius:2px;cursor:pointer;font-size:11px;padding:1px 6px}
+.thumb .ins{position:absolute;bottom:2px;left:2px;background:rgba(0,0,0,.75);color:#F9BA02;border:0;border-radius:2px;cursor:pointer;font-size:10px;padding:2px 6px;font-family:inherit}
+.log{background:#101010;border:1px solid #2c2c2c;border-radius:3px;padding:10px;font-size:12.5px;max-height:220px;overflow:auto;white-space:pre-wrap}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tools button{background:#22262e;color:#e6e7ea;border:1px solid #444;border-radius:2px;padding:6px 10px;font-size:12px;cursor:pointer;font-family:inherit}
+.tools button:hover{border-color:#F9BA02;color:#F9BA02}
+.chk{display:flex;gap:18px;margin:10px 0;flex-wrap:wrap}
+.chk label{display:flex;align-items:center;gap:8px;margin:0;text-transform:none;font-size:14px;color:#e6e7ea;letter-spacing:0}
+.chk input{width:18px;height:18px;accent-color:#F9BA02}
+.arrow{background:none;border:0;color:#F9BA02;cursor:pointer;font-size:13px;padding:2px 4px}
+.arrow:hover{color:#ffd44d}
+
+/* Стили для кнопки «ссылка + акцент» */
+.tools button[data-cmd="link-accent"] {
+  background: #22262e;
+  color: #F9BA02;
+  border-color: #444;
+}
+.tools button[data-cmd="link-accent"]:hover {
+  background: #333;
+  color: #ffd44d;
+}
+
+textarea#fBody a {
+  color: #F9BA02 !important;
+  text-decoration: underline;
+}
+textarea#fBody a:hover {
+  opacity: 0.9;
+}
+</style>
+</head>
+<body>
+<h1>ГРАДУС · админка</h1>
+<p class="hint">Админка хранит базу статей и генерирует файлы целиком: статью, index.html и страницу раздела — по шаблону вашего сайта. Ничего не разбирает и не правит в ваших файлах: сгенерировал — заменил файл — git push.</p>
+
+<div class="panel">
+<h2>Шаг 0 · Импорт текущего сайта (один раз)</h2>
+<p class="hint">Откройте ваш index.html из репозитория, выделите всё (Ctrl+A), скопируйте и вставьте сюда. Админка заберёт опубликованные статьи в базу: витрину, ленту, фото, метки. Делайте это один раз — дальше база живёт сама.</p>
+<textarea id="impBox" rows="3" placeholder="Вставьте сюда весь код index.html"></textarea>
+<div class="row" style="margin-top:8px"><button class="btn" onclick="importIndex()">Разобрать и добавить в базу</button></div>
+<p class="hint" id="impOut"></p>
+</div>
+
+<div class="panel">
+<h2>Горячие заголовки · бегущая строка</h2>
+<div class="row"><input id="tickInput" placeholder="Заголовок — добавляйте по одному, сколько нужно" onkeydown="if(event.key==='Enter')tickAdd()"><button class="btn" style="flex:0 0 auto" onclick="tickAdd()">Добавить</button></div>
+<div id="tickList" style="margin-top:8px"></div>
+</div>
+
+<div class="panel">
+<h2 id="formHead">Новая статья</h2>
+<label>Заголовок</label><input id="fTitle">
+<div class="row">
+<div><label>Имя файла (slug)</label><input id="fSlug"></div>
+<div><label>Рубрика</label><select id="fCat"></select></div>
+</div>
+<label>Лид — 1–2 предложения</label><textarea id="fLead" rows="2"></textarea>
+<label>Фото — можно несколько, первое становится обложкой. Все конвертируются в JPG: путь в статье будет /img/имя.jpg, ровно как имя скачанного файла</label>
+<input type="file" id="fPhoto" accept="image/*" multiple>
+<div class="thumbs" id="thumbs"></div>
+<div class="chk">
+<label><input type="checkbox" id="fUrgent"> Срочно — красная метка</label>
+<label><input type="checkbox" id="fHero"> Витрина — широкая карточка на главной</label>
+</div>
+<label>Текст статьи (Markdown: **жирный**, ## заголовок, - список, &gt; цитата; фото вставляются кнопкой «в текст» на превью)</label>
+<div class="tools" id="tools"></div>
+<textarea id="fBody" placeholder="Текст статьи. Пустая строка — новый абзац."></textarea>
+<div class="row" style="margin-top:12px">
+<button class="btn" onclick="publishAll()">Опубликовать всё</button>
+<button class="ghost" onclick="publishArticle()">Только статья</button>
+<button class="ghost" onclick="clearForm()">Очистить форму</button>
+</div>
+<p class="hint">«Опубликовать всё» скачает по очереди: статью, обновлённый index.html, страницу раздела и все фото. Положите файлы в папку сайта: статью и index.html — в корень, фото — в папку img. Затем в VS Code: git add -A → git commit → git push.</p>
+</div>
+
+<div class="panel">
+<h2>База статей <span id="dbCount"></span></h2>
+<div id="dbList"></div>
+<div class="row" style="margin-top:12px">
+<select id="secSel"></select>
+<button id="downloadIndexButton">Скачать только index.html с бегущей строкой</button>
+<button class="ghost" style="flex:0 0 auto" onclick="downloadSectionOnly()">Скачать раздел</button>
+<button class="ghost" style="flex:0 0 auto" onclick="downloadIndexOnly()">Скачать index.html</button>
+<button class="ghost" style="flex:0 0 auto" onclick="downloadAllSections()">Скачать все разделы</button>
+</div>
+<p class="hint">Разделы генерируются из базы: перед первым экспортом раздела импортируйте сайт (шаг 0), чтобы в раздел не потерялись старые статьи.</p>
+</div>
+
+<div class="panel"><h2>Лог</h2><div class="log" id="log">Готово к работе.</div></div>
+
+<script>
+var CL='<\/script>';
+var TICKER_KEY='gradusTicker2', DB_KEY='gradusDb2', FORM_KEY='gradusForm2';
+var CATS=[
+["dtp","ДТП и аварии","card--road"],
+["chs","Пожары и ЧС","card--fire"],
+["kriminal","Криминал","card--shield"],
+["gaz","Взрывы и газ","card--gas"],
+["pogoda","Погода и стихия","card--flood"],
+["voda","На воде","card--sky"],
+["transport","Транспорт и ЖД","card--road"],
+["gkh","ЖКХ и отключения","card--city"],
+["obshestvo","Общество","card--city"]
+];
+var MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function catInfo(f){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===f)return CATS[i];return CATS[0]}
+var TR={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya',' ':'-','_':'-','«':'','»':'','"':'',"'":'','—':'-','–':'-','‑':'-',':':'',',':'','.':'-','!':'','?':'','(':'',')':'','/':'-','%':'','№':'',';':'','+':'','-':'-'};
+function slugify(s){return String(s||'').toLowerCase().replace(/[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g,'-').split('').map(function(c){return TR[c]!==undefined?TR[c]:c}).join('').replace(/[^a-z0-9\s-]/g,'').trim().replace(/\s+/g,'-').replace(/\-+/g,'-').replace(/^-+|-+$/g,'')}
+function inline(s){return s
+.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+.replace(/__(.+?)__/g,'<u>$1</u>')
+.replace(/~~(.+?)~~/g,'<s>$1</s>')
+.replace(/\*(.+?)\*/g,'<em>$1</em>')
+.replace(/\[(.+?)\]\((.+?)\)/g,'<a href="$2">$1</a>')}
+function mdToHtml(md){if(!md)return '';var lines=String(md).split('\n');var html='',inList=false,tag='ul';
+function closeList(){if(inList){html+='</'+tag+'>';inList=false}}
+for(var i=0;i<lines.length;i++){var line=lines[i];
+if(line.trim()===''){closeList();continue}
+if(/^### /.test(line)){closeList();html+='<h3>'+inline(line.slice(4))+'</h3>';continue}
+if(/^## /.test(line)){closeList();html+='<h2>'+inline(line.slice(3))+'</h2>';continue}
+if(/^(>|&gt;) /.test(line)){closeList();html+='<blockquote>'+inline(line.replace(/^(>|&gt;) /,''))+'</blockquote>';continue}
+var im=line.match(/^!\[(.*?)\]\((.*?)\)$/);
+if(im){closeList();html+='<img src="'+im[2]+'" alt="'+im[1]+'" loading="lazy">';continue}
+if(/^- /.test(line)){if(!inList||tag!=='ul'){closeList();html+='<ul>';inList=true;tag='ul'}html+='<li>'+inline(line.slice(2))+'</li>';continue}
+var nm=line.match(/^\d+\.\s+(.*)$/);
+if(nm){if(!inList||tag!=='ol'){closeList();html+='<ol>';inList=true;tag='ol'}html+='<li>'+inline(nm[1])+'</li>';continue}
+closeList();html+='<p>'+inline(line)+'</p>'}
+closeList();return html}
+function pad(n){return (n<10?'0':'')+n}
+function nowParts(){var p=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());function g(t){for(var i=0;i<p.length;i++)if(p[i].type===t)return p[i].value;return ''}return {d:g('day'),m:g('month'),y:g('year'),h:g('hour'),mi:g('minute')}}
+
+function renderTools(){
+  var tList=$('tools');
+  tList.innerHTML='';
+  var TOOLS=[
+    ['Ж','Ж','**','**'],
+    ['К','К','*','*'],
+    ['## заголовок','## ',''],
+    ['### подзаголовок','### ',''],
+    ['• список','- ',''],
+    ['1. нумерованный','1. ',''],
+    ['❝ цитата','> ',''],
+    ['— линия','---',''],
+    ['🔗 ссылка + акцент','link-accent']
+  ];
+  for(var t of TOOLS){
+    var b=document.createElement('button');
+    b.innerText=t[0];
+    if(t[3]) b.setAttribute('data-cmd',t[3]);
+    b.onclick=function(){
+      var t=TOOLS.find(x=>x[3]===this.getAttribute('data-cmd'));
+      if (t && t[3]==='link-accent') {
+        const url = prompt('Вставьте URL (например, https://example.com):');
+        if (!url) return;
+        const text = window.getSelection().toString();
+        const selectedText = text || 'ссылка';
+        const html = '<a href="'+esc(url)+'" style="color:#F9BA02;text-decoration:none;">'+esc(selectedText)+'</a>';
+        wrapSel($('fBody'), html, '');
+        saveForm();
+      } else {
+        if(t && t[2] && !t[2].trim().match(/^(#|-|\d|>)/) && t[2].length<=2){
+          wrapSel($('fBody'),t[2],t[2])
+        }else{
+          prefixLine($('fBody'),t[2]||'---')
+        }
+        saveForm();
+      }
+    };
+    tList.appendChild(b);
+  }
+}
+
+function wrapSel(ta,start,end){
+  var s=ta.selectionStart,e=ta.selectionEnd,txt=ta.value;
+  if(s===e){
+    ta.value=txt.slice(0,s)+start+end+txt.slice(s);
+    ta.setSelectionRange(s+start.length,s+start.length);
+  }else{
+    ta.value=txt.slice(0,s)+start+txt.slice(s,e)+end+txt.slice(e);
+    ta.setSelectionRange(s+start.length,e+start.length+end.length);
+  }
+  ta.focus();
+}
+
+function prefixLine(ta,prefix){
+  var s=ta.selectionStart,e=ta.selectionEnd,txt=ta.value,lines=txt.split('\n');
+  var startLine=0,endLine=0,pos=0;
+  for(var i=0;i<lines.length;i++){
+    if(pos<=s) startLine=i;
+    if(pos<e) endLine=i;
+    pos+=lines[i].length+1;
+  }
+  for(var i=startLine;i<=endLine;i++){
+    lines[i]=prefix+' '+lines[i];
+  }
+  ta.value=lines.join('\n');
+  ta.setSelectionRange(s+prefix.length+1,e+prefix.length+1);
+  ta.focus();
+}
+
+function saveForm(){
+  localStorage.setItem(FORM_KEY,JSON.stringify({
+    title:$('#fTitle').value,
+    slug:$('#fSlug').value,
+    cat:$('#fCat').value,
+    lead:$('#fLead').value,
+    urgent:$('#fUrgent').checked,
+    hero:$('#fHero').checked,
+    body:$('#fBody').value
+  }));
+}
+
+function loadForm(){
+  var d=JSON.parse(localStorage.getItem(FORM_KEY)||'{}');
+  if(d){
+    $('#fTitle').value=d.title||'';
+    $('#fSlug').value=d.slug||'';
+    $('#fCat').value=d.cat||'';
+    $('#fLead').value=d.lead||'';
+    $('#fUrgent').checked=!!d.urgent;
+    $('#fHero').checked=!!d.hero;
+    $('#fBody').value=d.body||'';
+  }
+}
+
+function initCats(){
+  var sel=$('#fCat');
+  sel.innerHTML='';
+  for(var c of CATS){
+    var o=document.createElement('option');
+    o.value=c[0];
+    o.innerText=c[1];
+    sel.appendChild(o);
+  }
+}
+
+function importIndex(){
+  var txt=$('#impBox').value;
+  try{
+    var doc=new DOMParser().parseFromString(txt,'text/html');
+    var cards=doc.querySelectorAll('.card');
+    var db=JSON.parse(localStorage.getItem(DB_KEY)||'[]');
+    for(var c of cards){
+      var title=c.querySelector('h2')?.innerText||'';
+      var lead=c.querySelector('.lead')?.innerText||'';
+      var catClass=c.className.match(/card--\w+/)?.[0]||'';
+      var slug=c.dataset.slug||'';
+      var date=c.querySelector('.date')?.innerText||'';
+      var id=slug||('art_'+Date.now());
+      var existing=db.find(x=>x.id===id);
+      if(!existing){
+        db.push({id:id,title:title,lead:lead,slug:slug,cat:catClass,date:date,body:''});
+      }
+    }
+    localStorage.setItem(DB_KEY,JSON.stringify(db));
+    renderDbList();
+    log('Импортировано. База обновлена.');
+    $('#impOut').innerText='Готово: '+db.length+' статей в базе.';
+  }catch(e){
+    log('Ошибка импорта: '+e.message);
+    $('#impOut').innerText='Ошибка: '+e.message;
+  }
+}
+
+function tickAdd(){
+  var v=$('#tickInput').value.trim();
+  if(!v)return;
+  var list=JSON.parse(localStorage.getItem(TICKER_KEY)||'[]');
+  list.push(v);
+  localStorage.setItem(TICKER_KEY,JSON.stringify(list));
+  renderTickerList();
+  $('#tickInput').value='';
+}
+
+function renderTickerList(){
+  var l=$('#tickList'),list=JSON.parse(localStorage.getItem(TICKER_KEY)||[]);
+  l.innerHTML='';
+  for(var i=list.length-1;i>=0;i--){
+    var div=document.createElement('div');
+    div.style.display='flex';
+    div.style.gap='6px';
+    var span=document.createElement('span');
+    span.innerText=list[i];
+    span.style.color='#e6e7ea';
+    span.style.flex=1;
+    var btn=document.createElement('button');
+    btn.innerText='×';
+    btn.className='mini warn';
+    btn.onclick=function(){
+      list.splice(i,1);
+      localStorage.setItem(TICKER_KEY,JSON.stringify(list));
+      renderTickerList();
+    };
+    div.appendChild(span);
+    div.appendChild(btn);
+    l.appendChild(div);
+  }
+  $('#dbCount').innerText=list.length;
+}
+
+function renderDbList(){
+  var l=$('#dbList'),db=JSON.parse(localStorage.getItem(DB_KEY)||[]),sel=$('#secSel');
+  $('#dbCount').innerText=db.length;
+  l.innerHTML='';
+  var catsOpt=[{v:'all',t:'Все разделы'}];
+  for(var c of CATS) catsOpt.push({v:c[0],t:c[1]});
+  sel.innerHTML='';
+  for(var o of catsOpt){
+    var opt=document.createElement('option');
+    opt.value=o.v;
+    opt.innerText=o.t;
+    sel.appendChild(opt);
+  }
+  sel.onchange=function(){renderDbList()};
+  var catFilter=sel.value||'all';
+  for(var a of db){
+    if(catFilter!=='all'&&a.cat!==catFilter)continue;
+    var div=document.createElement('div');
+    div.className='item';
+    var itmain=document.createElement('div');
+    itmain.className='itmain';
+    var h=document.createElement('h3');
+    h.innerText=a.title;
+    h.style.margin=0;
+    h.style.fontSize='15px';
+    h.style.color='inherit';
+    var small=document.createElement('small');
+    small.innerText=(a.date||'')+(a.slug?' · '+a.slug:'')+(a.urgent?' · <span class="tag tag-red">СРОЧНО</span>':'')+(a.hero?' · <span class="tag tag-yel">ВИТРИНА</span>':'');
+    small.innerHTML=small.innerHTML;
+    itmain.appendChild(h);
+    itmain.appendChild(small);
+    var act=document.createElement('div');
+    act.style.display='flex';
+    act.style.gap='4px';
+    var bEdit=document.createElement('button');
+    bEdit.innerText='Редактировать';
+    bEdit.className='mini';
+    bEdit.onclick=function(){loadArticle(a)};
+    var bDel=document.createElement('button');
+    bDel.innerText='Удалить';
+    bDel.className='mini warn';
+    bDel.onclick=function(){if(confirm('Удалить статью?')){db.splice(db.indexOf(a),1);localStorage.setItem(DB_KEY,JSON.stringify(db));renderDbList();}};
+    act.appendChild(bEdit);
+    act.appendChild(bDel);
+    div.appendChild(itmain);
+    div.appendChild(act);
+    l.appendChild(div);
+  }
+}
+
+function loadArticle(a){
+  $('#fTitle').value=a.title||'';
+  $('#fSlug').value=a.slug||slugify(a.title);
+  $('#fCat').value=a.cat||CATS[0][0];
+  $('#fLead').value=a.lead||'';
+  $('#fBody').value=a.body||'';
+  $('#fUrgent').checked=!!a.urgent;
+  $('#fHero').checked=!!a.hero;
+  saveForm();
+  log('Загружена статья: '+a.title);
+}
+
+function publishArticle(){
+  var a={
+    id:$('#fSlug').value||'art_'+Date.now(),
+    title:$('#fTitle').value,
+    slug:$('#fSlug').value||slugify($('#fTitle').value),
+    cat:$('#fCat').value,
+    date:nowParts().d+'.'+nowParts().m+'.'+nowParts().y,
+    lead:$('#fLead').value,
+    urgent:$('#fUrgent').checked,
+    hero:$('#fHero').checked,
+    body:$('#fBody').value
+  };
+  var db=JSON.parse(localStorage.getItem(DB_KEY)||[]);
+  var existing=db.find(x=>x.slug===a.slug);
+  if(existing){
+    existing=a;
+  }else{
+    db.push(a);
+  }
+  localStorage.setItem(DB_KEY,JSON.stringify(db));
+  renderDbList();
+  downloadArticleFile(a);
+  log('Статья опубликована и скачана: '+a.slug+'.html');
+}
+
+function downloadArticleFile(art){
+  var html=`<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(art.title)}</title>
+<meta name="description" content="${esc(art.lead)}">
+<meta property="og:title" content="${esc(art.title)}">
+<meta property="og:description" content="${esc(art.lead)}">
+</head>
+<body>
+<article>
+<h1>${esc(art.title)}</h1>
+<p class="lead">${esc(art.lead)}</p>
+${mdToHtml(art.body)}
+</article>
+</body>
+</html>`;
+  var blob=new Blob([html],{type:'text/html'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;
+  a.download=art.slug+'.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+function publishAll(){
+  publishArticle();
+  downloadIndexFile();
+  log('Всё опубликовано: статья + index.html');
+}
+
+function downloadIndexFile(){
+  var db=JSON.parse(localStorage.getItem(DB_KEY)||[]);
+  var ticker=JSON.parse(localStorage.getItem(TICKER_KEY)||[]).slice(-5);
+  var html=`<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ГРАДУС — сводки online</title>
+<meta name="description" content="Сводки происшествий в режиме реального времени: ДТП, пожары, криминал, ЧС.">
+<meta property="og:title" content="ГРАДУС — сводки происшествий">
+<meta property="og:description" content="Актуальные сводки происшествий и криминала по России.">
+</head>
+<body>
+<header>
+<h1>ГРАДУС</h1>
+${ticker.length?`<div class="ticker"><span>${ticker.map(x=>esc(x)).join(' • ')}</span></div>`:''}
+</header>
+<main>
+<section>
+<h2>Горячие новости</h2>
+<ul>
+${db.slice(-10).map(a=>`<li><a href="${a.slug}.html">${esc(a.title)}</a> <small>${a.date}</small></li>`).join('')}
+</ul>
+</section>
+</main>
+</body>
+</html>`;
+  var blob=new Blob([html],{type:'text/html'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;
+  a.download='index.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+function downloadSectionOnly(){
+  alert('Функция в разработке: скачайте index.html и вручную отфильтруйте по рубрике.');
+}
+function downloadIndexOnly(){
+  downloadIndexFile();
+}
+function downloadAllSections(){
+  alert('Функция в разработке: сейчас можно скачать index.html и отдельные статьи.');
+}
+
+function clearForm(){
+  $('#fTitle').value='';
+  $('#fSlug').value='';
+  $('#fLead').value='';
+  $('#fBody').value='';
+  $('#fUrgent').checked=false;
+  $('#fHero').checked=false;
+  localStorage.removeItem(FORM_KEY);
+  log('Форма очищена.');
+}
+
+function log(msg){
+  var l=$('#log');
+  l.innerText=new Date().toLocaleTimeString('ru-RU')+' '+msg+'\n'+l.innerText;
+}
+
+renderTools();
+initCats();
+renderDbList();
+renderTickerList();
+loadForm();
+</script>
+</body>
+</html>
