@@ -1,3 +1,2 @@
-﻿Copy-Item "$env:USERPROFILE\Downloads\article.html" "D:\САЙТ\news\sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge\index.html" -Force; (Get-Content "D:\САЙТ\news\sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge\index.html" -Raw -Encoding UTF8) -match '<p>Квартиру'
+﻿$dest = "D:\САЙТ\news\sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge\index.html"; Set-Content $dest -Value (Get-Clipboard -Raw) -Encoding UTF8; (Get-Content $dest -Raw -Encoding UTF8) -match '<p>Мотивы'
 
-VM181:1 Uncaught SyntaxError: Unexpected string (at VM181:1:11)
