@@ -60,6 +60,8 @@
   header.site{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
   .header-inner{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
   .logo{font-size:28px;font-weight:900;letter-spacing:1px;color:var(--dark);text-decoration:none}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo-img{width:48px;height:48px;display:block;border-radius:8px}
   .logo span{color:var(--red)}
   .header-date{font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}
   nav.main-nav{max-width:1100px;margin:0 auto;padding:0 16px 8px;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -190,6 +192,7 @@
   }
   @media(max-width:480px){
     .logo{font-size:22px}
+    .logo-img{width:40px;height:40px}
     .header-date{display:none}
     main{padding:16px 12px}
     .news-grid{gap:14px}
@@ -209,7 +212,7 @@
 
 <header class="site">
   <div class="header-inner">
-    <a class="logo" href="/">ГРАД<span>УС</span></a>
+    <a class="logo" href="/"><img src="/img/logo.svg" alt="Логотип ГРАДУС" width="48" height="48" class="logo-img">ГРАД<span>УС</span></a>
     <div class="header-date" id="today"></div>
   </div>
   <nav class="main-nav" aria-label="Категории">
@@ -302,6 +305,27 @@
 
   function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
   function fmt(d){ try{ return new Date(d).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}) + ', ' + new Date(d).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}); }catch(e){ return d; } }
+
+  /* ===== SVG-заглушки по разделам (если у статьи нет фото) ===== */
+  window.buildPlaceholder = function(category){
+    var themes = {
+      'ДТП':      {grad:['#c62828','#7f1212'], icon:'<rect x="16" y="28" width="52" height="17" rx="4"/><path d="M26 28 L33 17 H50 L56 28 Z"/><circle cx="30" cy="47" r="6"/><circle cx="60" cy="47" r="6"/>'},
+      'Пожары':   {grad:['#ef6c00','#bf360c'], icon:'<path d="M40 10 C44 22 57 26 57 42 C57 54 49 60 40 60 C31 60 23 54 23 42 C23 33 28 29 30 22 C32 29 36 31 36 24 C36 17 38 14 40 10 Z"/>'},
+      'Криминал': {grad:['#283593','#141a5e'], icon:'<circle cx="34" cy="52" r="11"/><circle cx="66" cy="52" r="11"/><rect x="42" y="48" width="16" height="8" rx="4"/><circle cx="34" cy="38" r="5"/><circle cx="66" cy="38" r="5"/>'},
+      'ЧС':       {grad:['#f9a825','#e65100'], icon:'<path d="M50 14 L84 72 H16 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><rect x="46" y="34" width="8" height="17" rx="4"/><circle cx="50" cy="59" r="4.5"/>'},
+      'Общество': {grad:['#455a64','#1c262b'], icon:'<circle cx="30" cy="36" r="7"/><path d="M17 60 C17 48 43 48 43 60 Z"/><circle cx="50" cy="30" r="8"/><path d="M35 58 C35 44 65 44 65 58 Z"/><circle cx="70" cy="36" r="7"/><path d="M57 60 C57 48 83 48 83 60 Z"/>'}
+    };
+    var t = themes[category] || {grad:['#546e7a','#263238'], icon:'<rect x="20" y="22" width="60" height="7" rx="3.5"/><rect x="20" y="36" width="60" height="7" rx="3.5"/><rect x="20" y="50" width="42" height="7" rx="3.5"/>'};
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 100 75">'
+      + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+      + '<stop offset="0" stop-color="' + t.grad[0] + '"/><stop offset="1" stop-color="' + t.grad[1] + '"/>'
+      + '</linearGradient></defs>'
+      + '<rect width="100" height="75" fill="url(#g)"/>'
+      + '<g transform="translate(10,3) scale(0.8)" fill="#fff" fill-opacity="0.92">' + t.icon + '</g>'
+      + '<text x="50" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="bold" fill="#fff" fill-opacity="0.85" letter-spacing="1">' + (category||'ГРАДУС').toUpperCase() + '</text>'
+      + '</svg>';
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+  };
 
   function filtered(){
     return NEWS.filter(function(n, idx){
