@@ -46,53 +46,85 @@
 <style>
   :root{
     --red:#c62828; --red-dark:#9a1f1f; --dark:#1a1a1a; --grey:#f5f5f5;
-    --text:#222; --muted:#777; --radius:10px;
+    --text:#222; --muted:#777; --radius:12px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.6}
   a{color:var(--red);text-decoration:underline;text-underline-offset:2px}
   a:hover{color:var(--red-dark)}
   img{max-width:100%;display:block}
+  section{scroll-margin-top:80px}
 
   /* ===== Шапка ===== */
   header.site{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
   .header-inner{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
   .logo{font-size:28px;font-weight:900;letter-spacing:1px;color:var(--dark);text-decoration:none}
   .logo span{color:var(--red)}
-  .header-date{font-size:13px;color:var(--muted);white-space:nowrap}
-  nav.main-nav{max-width:1100px;margin:0 auto;padding:0 16px 8px;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .header-date{font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}
+  nav.main-nav{max-width:1100px;margin:0 auto;padding:0 16px 8px;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav.main-nav::-webkit-scrollbar{display:none}
   nav.main-nav a{white-space:nowrap;font-size:14px;font-weight:600;color:var(--dark);text-decoration:none;padding:6px 12px;border-radius:20px;background:var(--grey)}
   nav.main-nav a.active,nav.main-nav a:hover{background:var(--red);color:#fff;text-decoration:none}
 
-  /* ===== Бегущая строка ===== */
-  .ticker{background:var(--dark);color:#fff;overflow:hidden;white-space:nowrap}
-  .ticker-label{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:8px 14px;margin-right:16px;text-transform:uppercase}
-  .ticker-track{display:inline-block;padding:8px 0;animation:ticker 40s linear infinite}
-  .ticker-track span{font-size:14px;margin-right:48px}
+  /* ===== Бегущая строка: заходит справа, без дёргания ===== */
+  .ticker{position:relative;background:var(--dark);color:#fff;overflow:hidden;white-space:nowrap}
+  .ticker-track{display:inline-block;padding:8px 0;transform:translateZ(0);backface-visibility:hidden;will-change:transform;animation:ticker 60s linear infinite}
+  .ticker-track::before,.ticker-track::after{content:'';display:inline-block;width:100vw}
+  .ticker-track span{display:inline-block;font-size:14px;margin-right:48px;vertical-align:middle}
   .ticker-track span a{color:#ffd54f;text-decoration:none}
-  @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .ticker-track span a:hover{text-decoration:underline}
+  @keyframes ticker{
+    0%{transform:translate3d(0,0,0)}
+    100%{transform:translate3d(calc(-100% + 100vw),0,0)}
+  }
   .ticker:hover .ticker-track{animation-play-state:paused}
+  /* Плашка «Сейчас» — полностью непрозрачная, поверх размытия */
+  .ticker-label{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:0 16px;text-transform:uppercase;z-index:3}
+  /* Зона лёгкого размытия под плашкой */
+  .ticker-blur{position:absolute;left:0;top:0;bottom:0;width:170px;z-index:2;pointer-events:none;
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    -webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 55%,transparent 100%);
+  }
+  @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 
   /* ===== Поиск ===== */
   .search-wrap{max-width:1100px;margin:16px auto 0;padding:0 16px}
-  .search-wrap input{width:100%;padding:12px 16px;border:2px solid #e0e0e0;border-radius:var(--radius);font-size:16px;outline:none}
+  .search-wrap input{width:100%;padding:12px 16px;border:2px solid #e0e0e0;border-radius:var(--radius);font-size:16px;outline:none;font-family:inherit}
   .search-wrap input:focus{border-color:var(--red)}
 
   /* ===== Категории ===== */
-  .cats{max-width:1100px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px;overflow-x:auto}
-  .cat-btn{white-space:nowrap;padding:7px 16px;border-radius:20px;border:1px solid #e0e0e0;background:#fff;font-size:14px;font-weight:600;cursor:pointer}
+  .cats{max-width:1100px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat-btn{white-space:nowrap;padding:7px 16px;border-radius:20px;border:1px solid #e0e0e0;background:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
   .cat-btn.active{background:var(--red);border-color:var(--red);color:#fff}
 
-  /* ===== Сетка новостей ===== */
   main{max-width:1100px;margin:0 auto;padding:20px 16px}
-  h1.page-title{font-size:24px;font-weight:800;margin-bottom:6px}
+  h1.page-title{font-size:26px;font-weight:800;margin-bottom:6px}
   .page-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .section-title{font-size:20px;font-weight:800;margin:34px 0 14px;padding-left:12px;border-left:4px solid var(--red)}
+
+  /* ===== Главное ===== */
+  .hero-card{display:grid;grid-template-columns:1.2fr 1fr;background:#fff;border:1px solid #eee;border-radius:var(--radius);overflow:hidden;transition:box-shadow .2s}
+  .hero-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.12)}
+  .hero-img{aspect-ratio:16/10;background:var(--grey);overflow:hidden}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .hero-body{padding:20px 22px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+  .hero-label{color:var(--red);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+  .hero-body h2{font-size:24px;line-height:1.3;font-weight:900}
+  .hero-body h2 a{color:var(--dark);text-decoration:none}
+  .hero-body h2 a:hover{color:var(--red);text-decoration:underline}
+  .hero-body p{color:#555;font-size:15px}
+  .hero-meta{font-size:12px;color:var(--muted)}
+
+  /* ===== Лента ===== */
   .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
   article.card{background:#fff;border:1px solid #eee;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
   article.card:hover{box-shadow:0 6px 20px rgba(0,0,0,.12);transform:translateY(-2px)}
   .card-img-wrap{aspect-ratio:16/9;background:var(--grey);overflow:hidden}
-  .card-img-wrap img{width:100%;height:100%;object-fit:cover}
+  .card-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+  article.card:hover .card-img-wrap img{transform:scale(1.04)}
   .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
   .card-meta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
   .badge{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;text-transform:uppercase;letter-spacing:.5px}
@@ -103,12 +135,37 @@
   .card-date{font-size:12px;color:var(--muted)}
   .empty{padding:40px 16px;text-align:center;color:var(--muted)}
 
-  .more-wrap{text-align:center;margin:24px 0}
-  .btn-more{background:var(--dark);color:#fff;border:none;padding:12px 32px;border-radius:var(--radius);font-size:15px;font-weight:700;cursor:pointer}
-  .btn-more:hover{background:var(--red)}
+  /* ===== Статистика ===== */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .stat{background:linear-gradient(135deg,#1a1a1a,#333);color:#fff;border-radius:var(--radius);padding:18px 14px;text-align:center}
+  .stat b{display:block;font-size:28px;font-weight:900;color:#ffd54f}
+  .stat span{font-size:13px;color:#ccc}
 
-  /* ===== Блоки SEO ===== */
-  .seo-block{background:var(--grey);border-radius:var(--radius);padding:20px;margin-top:32px}
+  /* ===== Разделы ===== */
+  .cat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .cat-card{background:var(--grey);border:1px solid #eee;border-radius:var(--radius);padding:16px;cursor:pointer;transition:all .2s;font-family:inherit;text-align:left;font-size:inherit;color:inherit}
+  .cat-card:hover{background:var(--red);color:#fff;transform:translateY(-2px)}
+  .cat-card b{display:block;font-size:17px;font-weight:800}
+  .cat-card span{font-size:13px;opacity:.75}
+
+  /* ===== Коротко ===== */
+  .brief{background:var(--grey);border-radius:var(--radius);padding:6px 18px}
+  .brief-item{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid #e6e6e6}
+  .brief-item:last-child{border-bottom:none}
+  .brief-time{font-size:12px;color:var(--red);font-weight:700;white-space:nowrap}
+  .brief-item a{color:var(--dark);font-size:15px;font-weight:600;text-decoration:none}
+  .brief-item a:hover{color:var(--red);text-decoration:underline}
+
+  /* ===== Пагинация ===== */
+  .pagination{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:26px 0 6px}
+  .page-btn{min-width:40px;height:40px;padding:0 12px;border:1.5px solid #e0e0e0;border-radius:8px;background:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  .page-btn:hover:not(:disabled){border-color:var(--red);color:var(--red)}
+  .page-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+  .page-btn:disabled{opacity:.4;cursor:default}
+  .page-info{text-align:center;font-size:13px;color:var(--muted);margin-bottom:10px}
+
+  /* ===== SEO-блок ===== */
+  .seo-block{background:var(--grey);border-radius:var(--radius);padding:20px;margin-top:34px}
   .seo-block h2{font-size:18px;margin-bottom:10px}
   .seo-block p{font-size:14px;color:#444;margin-bottom:8px}
 
@@ -118,6 +175,30 @@
   footer.site a{color:#ffd54f}
   .footer-copy{margin-top:12px;font-size:12px;color:#888}
 
+  /* ===== Кнопка наверх ===== */
+  .to-top{position:fixed;bottom:20px;right:20px;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;border:none;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:99}
+  .to-top.show{opacity:1;pointer-events:auto}
+
+  /* ===== Адаптив ===== */
+  @media(max-width:760px){
+    .hero-card{grid-template-columns:1fr}
+    .hero-body h2{font-size:20px}
+    h1.page-title{font-size:22px}
+    .stat b{font-size:22px}
+    .section-title{font-size:18px}
+    .ticker-blur{width:130px}
+  }
+  @media(max-width:480px){
+    .logo{font-size:22px}
+    .header-date{display:none}
+    main{padding:16px 12px}
+    .news-grid{gap:14px}
+    .ticker-label{font-size:11px;padding:0 12px}
+    .ticker-blur{width:110px}
+    .stat{padding:14px 8px}
+    .to-top{bottom:14px;right:14px}
+    .page-btn{min-width:36px;height:36px}
+  }
   @media(min-width:700px){
     h1.page-title{font-size:30px}
     .header-date{font-size:14px}
@@ -142,8 +223,9 @@
 </header>
 
 <div class="ticker" aria-label="Лента заголовков">
-  <span class="ticker-label">Сейчас</span>
-  <span class="ticker-track" id="ticker-track"><span>Загрузка новостей…</span></span>
+  <div class="ticker-blur"></div>
+  <div class="ticker-track" id="ticker-track"><span>Загрузка новостей…</span></div>
+  <div class="ticker-label">Сейчас</div>
 </div>
 
 <div class="search-wrap">
@@ -163,9 +245,25 @@
     <button class="cat-btn" data-cat="Общество">Общество</button>
   </div>
 
+  <section id="hero">
+    <div class="hero-card" id="hero-card" hidden></div>
+  </section>
+
+  <h2 class="section-title" id="grid-title">Все новости</h2>
   <section id="news-grid" class="news-grid" aria-label="Лента новостей"></section>
-  <p class="empty" id="empty" hidden>Новостей пока нет. Загрузите data.js через админ-панель.</p>
-  <div class="more-wrap"><button class="btn-more" id="more" hidden>Показать ещё</button></div>
+  <p class="empty" id="empty" hidden>Новостей пока нет. Опубликуйте первую через админ-панель.</p>
+
+  <nav class="pagination" id="pagination" aria-label="Страницы новостей" hidden></nav>
+  <p class="page-info" id="page-info" hidden></p>
+
+  <h2 class="section-title" id="stats-title" hidden>Сайт в цифрах</h2>
+  <section class="stats" id="stats" hidden></section>
+
+  <h2 class="section-title" id="catcards-title" hidden>Разделы</h2>
+  <section class="cat-cards" id="cat-cards" hidden></section>
+
+  <h2 class="section-title" id="brief-title" hidden>Коротко</h2>
+  <section class="brief" id="brief" hidden></section>
 
   <section class="seo-block">
     <h2>О сайте «ГРАДУС»</h2>
@@ -177,20 +275,24 @@
 <footer class="site">
   <div class="footer-inner">
     <div><strong style="color:#fff">ГРАДУС</strong> — новости происшествий</div>
+    <div><a href="#hero">Главное</a> · <a href="#grid-title">Все новости</a> · <a href="#brief">Коротко</a></div>
     <div>Контакты: <a href="mailto:info@gradus.news">info@gradus.news</a></div>
     <div class="footer-copy">© <span id="year"></span> ГРАДУС. Все права защищены. Копирование материалов только с активной ссылкой на источник.</div>
   </div>
 </footer>
+
+<button class="to-top" id="to-top" aria-label="Наверх">↑</button>
 
 <noscript><p style="text-align:center;padding:20px">Включите JavaScript, чтобы видеть ленту новостей ГРАДУС.</p></noscript>
 
 <script src="data.js"></script>
 <script>
 (function(){
-  var PAGE = 9, shown = 0;
+  var PAGE = 9, page = 1;
   var grid = document.getElementById('news-grid');
   var empty = document.getElementById('empty');
-  var moreBtn = document.getElementById('more');
+  var pagin = document.getElementById('pagination');
+  var pageInfo = document.getElementById('page-info');
   var cat = '', query = '';
   var NEWS = (typeof window.NEWS !== 'undefined') ? window.NEWS : [];
   NEWS.sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
@@ -209,15 +311,37 @@
     });
   }
 
+  /* ===== Бегущая строка: один проход, плавный вход справа, без дёргания ===== */
   function ticker(){
     var t = document.getElementById('ticker-track');
-    var items = NEWS.slice(0,8).map(function(n){
+    var items = NEWS.slice(0,10).map(function(n){
       return '<span><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a></span>';
     });
     if(!items.length) items = ['<span>Новости появятся скоро</span>'];
-    t.innerHTML = items.join('') + items.join('');
+    t.innerHTML = items.join('');
+    // скорость 60 пикселей в секунду, дистанция = ширина ленты минус ширина экрана
+    var dist = t.scrollWidth - window.innerWidth;
+    if(dist > 0){ t.style.animationDuration = Math.max(20, Math.round(dist/60)) + 's'; }
+    else { t.style.animationDuration = '40s'; }
   }
 
+  /* ===== Главное ===== */
+  function hero(){
+    var card = document.getElementById('hero-card');
+    if(!NEWS.length){ card.hidden = true; return; }
+    var n = NEWS[0];
+    var img = n.image ? '<div class="hero-img"><img src="'+esc(n.image)+'" alt="'+esc(n.title)+'" loading="lazy"></div>' : '<div class="hero-img"></div>';
+    card.innerHTML = img
+      + '<div class="hero-body">'
+      + '<div class="hero-label">Главное сейчас</div>'
+      + '<h2><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a></h2>'
+      + (n.excerpt ? '<p>'+esc(n.excerpt)+'</p>' : '')
+      + '<div class="hero-meta"><span class="badge">'+esc(n.category)+'</span> &nbsp;'+fmt(n.date)+'</div>'
+      + '</div>';
+    card.hidden = false;
+  }
+
+  /* ===== Карточка ===== */
   function card(n){
     var img = n.image ? '<img src="'+esc(n.image)+'" alt="'+esc(n.title)+'" loading="lazy">' : '';
     var url = esc(n.url||'#');
@@ -230,42 +354,126 @@
       + '</div></article>';
   }
 
-  function render(reset){
-    if(reset){ grid.innerHTML=''; shown=0; }
-    var list = filtered();
-    var slice = list.slice(shown, shown + PAGE);
-    grid.insertAdjacentHTML('beforeend', slice.map(card).join(''));
-    shown += slice.length;
-    empty.hidden = list.length > 0;
-    moreBtn.hidden = shown >= list.length;
+  /* ===== Пагинация ===== */
+  function totalPages(list){ return Math.max(1, Math.ceil(list.length / PAGE)); }
+
+  function renderPagination(tp, total){
+    if(tp <= 1){ pagin.hidden = true; pageInfo.hidden = true; return; }
+    var html = '<button class="page-btn" data-page="prev" '+(page===1?'disabled':'')+'>‹</button>';
+    for(var i=1;i<=tp;i++){
+      html += '<button class="page-btn'+(i===page?' active':'')+'" data-page="'+i+'">'+i+'</button>';
+    }
+    html += '<button class="page-btn" data-page="next" '+(page===tp?'disabled':'')+'>›</button>';
+    pagin.innerHTML = html;
+    pagin.hidden = false;
+    pageInfo.textContent = 'Показаны ' + ((page-1)*PAGE+1) + '–' + Math.min(page*PAGE, total) + ' из ' + total + ' новостей';
+    pageInfo.hidden = false;
   }
 
+  pagin.addEventListener('click', function(e){
+    var b = e.target.closest('.page-btn'); if(!b) return;
+    var tp = totalPages(filtered());
+    var p = b.dataset.page;
+    if(p === 'prev'){ page = Math.max(1, page-1); }
+    else if(p === 'next'){ page = Math.min(tp, page+1); }
+    else { page = parseInt(p, 10); }
+    renderPage();
+    document.getElementById('grid-title').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  function renderPage(){
+    var list = filtered();
+    var tp = totalPages(list);
+    if(page > tp) page = tp;
+    grid.innerHTML = list.slice((page-1)*PAGE, page*PAGE).map(card).join('');
+    empty.hidden = list.length > 0;
+    renderPagination(tp, list.length);
+  }
+
+  /* ===== Статистика ===== */
+  function stats(){
+    if(!NEWS.length) return;
+    var cats = {}; NEWS.forEach(function(n){ cats[n.category] = (cats[n.category]||0)+1; });
+    var sec = document.getElementById('stats');
+    sec.innerHTML =
+      '<div class="stat"><b>'+NEWS.length+'</b><span>новостей на сайте</span></div>'
+      + '<div class="stat"><b>'+Object.keys(cats).length+'</b><span>рубрик</span></div>'
+      + '<div class="stat"><b>'+fmt(NEWS[0].date).split(',')[0]+'</b><span>последнее обновление</span></div>';
+    document.getElementById('stats-title').hidden = false;
+    sec.hidden = false;
+  }
+
+  /* ===== Разделы ===== */
+  function catCards(){
+    if(!NEWS.length) return;
+    var cats = {}; NEWS.forEach(function(n){ cats[n.category] = (cats[n.category]||0)+1; });
+    var sec = document.getElementById('cat-cards');
+    sec.innerHTML = Object.keys(cats).map(function(c){
+      return '<button class="cat-card" data-cat="'+esc(c)+'"><b>'+esc(c)+'</b><span>'+cats[c]+' материал(ов)</span></button>';
+    }).join('');
+    document.getElementById('catcards-title').hidden = false;
+    sec.hidden = false;
+  }
+
+  function applyCat(c){
+    cat = c; page = 1;
+    document.querySelectorAll('.cat-btn').forEach(function(x){ x.classList.toggle('active', x.dataset.cat === c); });
+    document.querySelectorAll('nav.main-nav a').forEach(function(a){ a.classList.toggle('active', a.dataset.cat === c); });
+    document.getElementById('grid-title').textContent = c ? c : 'Все новости';
+    renderPage();
+    document.getElementById('grid-title').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  document.getElementById('cat-cards').addEventListener('click', function(e){
+    var b = e.target.closest('.cat-card'); if(!b) return;
+    applyCat(b.dataset.cat);
+  });
+
+  /* ===== Коротко ===== */
+  function brief(){
+    if(NEWS.length < 2) return;
+    var sec = document.getElementById('brief');
+    sec.innerHTML = NEWS.slice(0,6).map(function(n){
+      var d = new Date(n.date);
+      var t = ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+      return '<div class="brief-item"><span class="brief-time">'+t+'</span><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a></div>';
+    }).join('');
+    document.getElementById('brief-title').hidden = false;
+    sec.hidden = false;
+  }
+
+  /* ===== Фильтры ===== */
   document.getElementById('cats').addEventListener('click', function(e){
     var b = e.target.closest('.cat-btn'); if(!b) return;
-    document.querySelectorAll('.cat-btn').forEach(function(x){ x.classList.remove('active'); });
-    b.classList.add('active'); cat = b.dataset.cat; render(true);
-    document.querySelectorAll('nav.main-nav a').forEach(function(a){ a.classList.toggle('active', a.dataset.cat === cat); });
+    applyCat(b.dataset.cat);
   });
 
   document.querySelectorAll('nav.main-nav a[data-cat]').forEach(function(a){
     a.addEventListener('click', function(e){
       e.preventDefault();
-      var c = a.dataset.cat;
-      document.querySelectorAll('.cat-btn').forEach(function(x){ x.classList.toggle('active', x.dataset.cat === c); });
-      cat = c; render(true);
-      document.querySelectorAll('nav.main-nav a').forEach(function(x){ x.classList.toggle('active', x === a); });
-      window.scrollTo({top:0, behavior:'smooth'});
+      applyCat(a.dataset.cat);
     });
   });
 
   document.getElementById('search').addEventListener('input', function(e){
-    query = e.target.value.trim().toLowerCase(); render(true);
+    query = e.target.value.trim().toLowerCase(); page = 1; renderPage();
   });
 
-  moreBtn.addEventListener('click', function(){ render(false); });
+  /* ===== Наверх ===== */
+  var topBtn = document.getElementById('to-top');
+  window.addEventListener('scroll', function(){
+    topBtn.classList.toggle('show', window.scrollY > 600);
+  });
+  topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
 
-  if(NEWS.length){ render(true); ticker(); }
-  else { empty.hidden = false; ticker(); }
+  /* ===== Старт ===== */
+  hero();
+  stats();
+  catCards();
+  brief();
+  renderPage();
+  ticker();
+  window.addEventListener('resize', ticker);
 })();
 </script>
 
