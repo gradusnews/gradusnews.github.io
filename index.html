@@ -22,8 +22,7 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="manifest" href="manifest.json">
-
+    
     <!-- ===================== OPEN GRAPH (соцсети) ===================== -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ГРАДУС">
@@ -139,55 +138,13 @@
           "@id": "https://gradusnews.github.io/#newslist",
           "name": "Главные новости происшествий",
           "itemListOrder": "https://schema.org/ItemListOrderDescending",
-          "numberOfItems": 8,
+          "numberOfItems": 1,
           "itemListElement": [
             {
               "@type": "ListItem",
               "position": 1,
-              "url": "https://gradusnews.github.io/demo-1/",
-              "name": "Демо-заголовок первой новости"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "url": "https://gradusnews.github.io/news/demo-2/",
-              "name": "Демо-заголовок второй новости"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "url": "https://gradusnews.github.io/news/demo-3/",
-              "name": "Демо-заголовок третьей новости"
-            },
-            {
-              "@type": "ListItem",
-              "position": 4,
-              "url": "https://gradusnews.github.io/news/demo-4/",
-              "name": "Демо-заголовок четвёртой новости"
-            },
-            {
-              "@type": "ListItem",
-              "position": 5,
               "url": "https://gradusnews.github.io/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/",
               "name": "Сибиряк вскрыл сейф и поджёг квартиру в Петербурге"
-            },
-            {
-              "@type": "ListItem",
-              "position": 6,
-              "url": "https://gradusnews.github.io/news/demo-6/",
-              "name": "Демо-заголовок шестой новости"
-            },
-            {
-              "@type": "ListItem",
-              "position": 7,
-              "url": "https://gradusnews.github.io/news/demo-7/",
-              "name": "Демо-заголовок седьмой новости"
-            },
-            {
-              "@type": "ListItem",
-              "position": 8,
-              "url": "https://gradusnews.github.io/news/demo-8/",
-              "name": "Демо-заголовок восьмой новости"
             }
           ]
         }
@@ -239,11 +196,7 @@
     <!-- ===================== БЕГУЩАЯ СТРОКА ===================== -->
     <div class="ticker" role="region" aria-label="Экстренные новости">
         <span class="ticker-label">Экстренно</span>
-        <ol class="ticker-list">
-            <li><a href="/news/demo-1/">Демо-текст срочной новости № 1</a></li>
-            <li><a href="/news/demo-2/">Демо-текст срочной новости № 2</a></li>
-            <li><a href="/news/demo-3/">Демо-текст срочной новости № 3</a></li>
-        </ol>
+        <ol class="ticker-list"><li><a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</a></li></ol>
     </div>
 
     <!-- ===================== ОСНОВНОЙ КОНТЕНТ ===================== -->
@@ -254,70 +207,22 @@
             <h1 id="hero-title" class="visually-hidden">ГРАДУС — новости происшествий и криминала</h1>
 
             <article class="news-card news-card--lead">
-                <a href="/news/demo-1/" class="news-card__link">
+                <a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/" class="news-card__link">
                     <figure class="news-card__media">
-                        <img src="img/news/demo-1.webp"
-                             srcset="img/news/demo-1-480.webp 480w, img/news/demo-1-960.webp 960w, img/news/demo-1.webp 1280w"
-                             sizes="(max-width: 768px) 100vw, 60vw"
-                             alt="Демо-иллюстрация главной новости" width="1280" height="720" loading="eager" fetchpriority="high">
+                        <img src="img/og-cover.jpg" alt="Обложка главной новости" width="1200" height="630" loading="eager" fetchpriority="high">
                     </figure>
                     <div class="news-card__body">
-                        <span class="news-card__badge news-card__badge--urgent">Срочно</span>
-                        <h2 class="news-card__title">Демо-заголовок первой новости</h2>
-                        <p class="news-card__excerpt">Краткий анонс главной новости — один-два абзаца с описанием события.</p>
+                        <h2 class="news-card__title">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</h2>
+                        <p class="news-card__excerpt">19-летний житель Новокузнецка вскрыл сейф болгаркой, забрал 38 тысяч рублей и устроил пожар в квартире на юге Петербурга. Задержан в тот же день.</p>
                         <footer class="news-card__meta">
-                            <time datetime="2026-12-27T09:30:00+03:00">27 декабря 2026, 09:30</time>
-                            <span class="news-card__category">ЧП</span>
+                            <time datetime="2026-12-27T18:33:00+03:00">27 декабря, 18:33</time>
+                            <span class="news-card__category">Криминал</span>
                         </footer>
                     </div>
                 </a>
             </article>
 
             <div class="hero-grid" aria-label="Свежие новости">
-                <article class="news-card">
-                    <a href="/news/demo-2/" class="news-card__link">
-                        <figure class="news-card__media">
-                            <img src="img/news/demo-2.webp" alt="Демо-иллюстрация новости 2" width="640" height="360" loading="lazy">
-                        </figure>
-                        <div class="news-card__body">
-                            <h2 class="news-card__title">Демо-заголовок второй новости</h2>
-                            <footer class="news-card__meta">
-                                <time datetime="2026-12-27T08:15:00+03:00">27 декабря, 08:15</time>
-                                <span class="news-card__category">Криминал</span>
-                            </footer>
-                        </div>
-                    </a>
-                </article>
-
-                <article class="news-card">
-                    <a href="/news/demo-3/" class="news-card__link">
-                        <figure class="news-card__media">
-                            <img src="img/news/demo-3.webp" alt="Демо-иллюстрация новости 3" width="640" height="360" loading="lazy">
-                        </figure>
-                        <div class="news-card__body">
-                            <h2 class="news-card__title">Демо-заголовок третьей новости</h2>
-                            <footer class="news-card__meta">
-                                <time datetime="2026-12-27T07:40:00+03:00">27 декабря, 07:40</time>
-                                <span class="news-card__category">ДТП</span>
-                            </footer>
-                        </div>
-                    </a>
-                </article>
-
-                <article class="news-card">
-                    <a href="/news/demo-4/" class="news-card__link">
-                        <figure class="news-card__media">
-                            <img src="img/news/demo-4.webp" alt="Демо-иллюстрация новости 4" width="640" height="360" loading="lazy">
-                        </figure>
-                        <div class="news-card__body">
-                            <h2 class="news-card__title">Демо-заголовок четвёртой новости</h2>
-                            <footer class="news-card__meta">
-                                <time datetime="2026-12-27T06:50:00+03:00">27 декабря, 06:50</time>
-                                <span class="news-card__category">Пожары</span>
-                            </footer>
-                        </div>
-                    </a>
-                </article>
             </div>
         </section>
 
@@ -356,66 +261,14 @@
                     </a>
                 </article>
 
-                <article class="news-card news-card--row">
-                    <a href="/news/demo-6/" class="news-card__link">
-                        <figure class="news-card__media">
-                            <img src="img/news/demo-6.webp" alt="Демо-иллюстрация новости 6" width="320" height="180" loading="lazy">
-                        </figure>
-                        <div class="news-card__body">
-                            <h3 class="news-card__title">Демо-заголовок шестой новости</h3>
-                            <p class="news-card__excerpt">Короткий анонс новости в ленте — до двух строк.</p>
-                            <footer class="news-card__meta">
-                                <time datetime="2026-12-27T05:35:00+03:00">27 декабря, 05:35</time>
-                                <span class="news-card__category">Криминал</span>
-                            </footer>
-                        </div>
-                    </a>
-                </article>
-
-                <article class="news-card news-card--row">
-                    <a href="/news/demo-7/" class="news-card__link">
-                        <figure class="news-card__media">
-                            <img src="img/news/demo-7.webp" alt="Демо-иллюстрация новости 7" width="320" height="180" loading="lazy">
-                        </figure>
-                        <div class="news-card__body">
-                            <h3 class="news-card__title">Демо-заголовок седьмой новости</h3>
-                            <p class="news-card__excerpt">Короткий анонс новости в ленте — до двух строк.</p>
-                            <footer class="news-card__meta">
-                                <time datetime="2026-12-26T23:20:00+03:00">26 декабря, 23:20</time>
-                                <span class="news-card__category">ДТП</span>
-                            </footer>
-                        </div>
-                    </a>
-                </article>
-
-                <article class="news-card news-card--row">
-                    <a href="/news/demo-8/" class="news-card__link">
-                        <figure class="news-card__media">
-                            <img src="img/news/demo-8.webp" alt="Демо-иллюстрация новости 8" width="320" height="180" loading="lazy">
-                        </figure>
-                        <div class="news-card__body">
-                            <h3 class="news-card__title">Демо-заголовок восьмой новости</h3>
-                            <p class="news-card__excerpt">Короткий анонс новости в ленте — до двух строк.</p>
-                            <footer class="news-card__meta">
-                                <time datetime="2026-12-26T21:05:00+03:00">26 декабря, 21:05</time>
-                                <span class="news-card__category">Пожары</span>
-                            </footer>
-                        </div>
-                    </a>
-                </article>
-
-                <a href="/news/all/" class="button-more">Все новости</a>
+                <a href="/" class="button-more">Все новости</a>
             </section>
 
             <aside class="sidebar" aria-label="Боковая колонка">
                 <section class="widget" aria-labelledby="widget-popular">
                     <h2 id="widget-popular" class="widget-title">Читают сейчас</h2>
                     <ol class="widget-list">
-                        <li><a href="/news/demo-2/">Демо-заголовок второй новости</a></li>
                         <li><a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</a></li>
-                        <li><a href="/news/demo-3/">Демо-заголовок третьей новости</a></li>
-                        <li><a href="/news/demo-8/">Демо-заголовок восьмой новости</a></li>
-                        <li><a href="/news/demo-6/">Демо-заголовок шестой новости</a></li>
                     </ol>
                 </section>
 
