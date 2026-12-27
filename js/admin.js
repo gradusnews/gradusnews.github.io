@@ -590,6 +590,7 @@ ${cards}
     <link rel="canonical" href="${url}">
     <link rel="icon" href="/favicon.ico" sizes="any">
     ${cssTag()}
+    ${ARTICLE_CSS}
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="ГРАДУС">
