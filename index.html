@@ -1,357 +1,273 @@
 <!DOCTYPE html>
-<html lang="ru"><head>
-    <!-- ===================== БАЗОВЫЕ МЕТА ===================== -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
-    <title>ГРАДУС — новости происшествий и криминала</title>
-    <meta name="description" content="ГРАДУС — оперативные новости происшествий: ДТП, пожары, криминал, ЧП. Актуальные сводки и репортажи с мест событий.">
-    <meta name="keywords" content="новости, происшествия, криминал, ДТП, пожары, ЧП, сводки">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-    <meta name="author" content="ГРАДУС">
-    <meta name="theme-color" content="#c8102e">
-    <meta name="color-scheme" content="light dark">
-
-    <!-- Canonical и альтернативы -->
-    <link rel="canonical" href="https://gradusnews.github.io">
-    <link rel="alternate" hreflang="ru" href="https://gradusnews.github.io/index.html">
-
-    <!-- ===================== ИКОНКИ И PWA ===================== -->
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    
-    <!-- ===================== OPEN GRAPH (соцсети) ===================== -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="ГРАДУС">
-    <meta property="og:locale" content="ru_RU">
-    <meta property="og:url" content="https://gradusnews.github.io">
-    <meta property="og:title" content="ГРАДУС — новости происшествий и криминала">
-    <meta property="og:description" content="Оперативные новости происшествий: ДТП, пожары, криминал, ЧП. Актуальные сводки с мест событий.">
-    <meta property="og:image" content="https://gradusnews.github.io/img/og-cover.jpg">
-    <meta property="og:image:secure_url" content="https://gradusnews.github.io/img/og-cover.jpg">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="ГРАДУС — новости происшествий">
-
-    <!-- ===================== TWITTER CARDS ===================== -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@gradus_news">
-    <meta name="twitter:creator" content="@gradus_news">
-    <meta name="twitter:title" content="ГРАДУС — новости происшествий и криминала">
-    <meta name="twitter:description" content="Оперативные новости происшествий: ДТП, пожары, криминал, ЧП.">
-    <meta name="twitter:image" content="https://gradusnews.github.io/img/og-cover.jpg">
-    <meta name="twitter:image:alt" content="ГРАДУС — новости происшествий">
-
-    <!-- Гео-теги (регион издания) -->
-    <meta name="geo.region" content="RU">
-    <meta name="geo.placename" content="Донецк">
-
-    <!-- ===================== ПРОИЗВОДИТЕЛЬНОСТЬ ===================== -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link rel="dns-prefetch" href="https://gradusnews.github.io">
-    <link rel="preload" href="css/style.css" as="style">
-    <link rel="preload" href="img/logo.svg" as="image" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- ===================== JSON-LD (структурированные данные) ===================== -->
-    <script type="application/ld+json">{
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ГРАДУС — новости происшествий: ДТП, пожары, криминал. Свежие ЧП каждый день</title>
+<meta name="description" content="ГРАДУС — круглосуточная лента происшествий: ДТП, пожары, криминал, ЧС в России и мире. Только проверенные новости, обновление в реальном времени.">
+<meta name="keywords" content="происшествия, новости, ЧП, ДТП, пожары, криминал, аварии, чрезвычайные ситуации, ГРАДУС">
+<meta name="robots" content="index, follow">
+<meta name="author" content="ГРАДУС">
+<meta name="theme-color" content="#c62828">
+<link rel="canonical" href="https://gradusnews.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ГРАДУС">
+<meta property="og:title" content="ГРАДУС — новости происшествий">
+<meta property="og:description" content="ДТП, пожары, криминал, ЧС — свежие новости происшествий каждый день.">
+<meta property="og:url" content="https://gradusnews.github.io/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://gradusnews.github.io/img/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23c62828'/><text x='50' y='72' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>Г</text></svg>">
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "NewsMediaOrganization",
-      "@id": "https://gradusnews.github.io/#organization",
-      "name": "ГРАДУС",
-      "url": "https://gradusnews.github.io/",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://gradusnews.github.io/#logo",
-        "url": "https://gradusnews.github.io/img/logo.svg",
-        "width": 512,
-        "height": 512
-      },
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://gradusnews.github.io/img/og-cover.jpg",
-        "width": 1200,
-        "height": 630
-      },
-      "sameAs": [
-        "https://t.me/gradus_news",
-        "https://vk.ru/gradus_chp"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "newsroom",
-        "email": "gradusnews@inbox.ru",
-        "availableLanguage": [
-          "Russian"
-        ]
-      },
-      "foundingDate": "2024-01-01"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://gradusnews.github.io/#website",
-      "url": "https://gradusnews.github.io/",
-      "name": "ГРАДУС",
-      "description": "Новости происшествий и криминала",
-      "publisher": {
-        "@id": "https://gradusnews.github.io/#organization"
-      },
-      "inLanguage": "ru-RU",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://gradusnews.github.io/search/?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://gradusnews.github.io/#webpage",
-      "url": "https://gradusnews.github.io/",
-      "name": "ГРАДУС — новости происшествий и криминала",
-      "isPartOf": {
-        "@id": "https://gradusnews.github.io/#website"
-      },
-      "about": {
-        "@id": "https://gradusnews.github.io/#organization"
-      },
-      "inLanguage": "ru-RU",
-      "datePublished": "2024-01-01T00:00:00+03:00",
-      "dateModified": "2026-12-27T10:00:00+03:00"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://gradusnews.github.io/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Главная",
-          "item": "https://gradusnews.github.io/"
-        }
-      ]
-    },
-    {
-      "@type": "ItemList",
-      "@id": "https://gradusnews.github.io/#newslist",
-      "name": "Главные новости происшествий",
-      "itemListOrder": "https://schema.org/ItemListOrderDescending",
-      "numberOfItems": 2,
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "url": "https://gradusnews.github.io/news/sobaka-izranila-lico-materi-na-kamchatke/",
-          "name": "Собака изранила лицо матери на Камчатке"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "url": "https://gradusnews.github.io/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/",
-          "name": "Сибиряк вскрыл сейф и поджёг квартиру в Петербурге"
-        }
-      ]
-    }
-  ]
-}</script>
-<style id="gradus-ticker-css">/* === Бегущая строка ГРАДУС (управляется админкой) === */
-.ticker{display:flex;align-items:center;}
-.ticker .gtn-viewport{overflow:hidden;flex:1;min-width:0;}
-.ticker .gtn-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:gtn-move 30s linear infinite;}
-.ticker .gtn-viewport:hover .gtn-track{animation-play-state:paused;}
-.gtn-track .ticker-list{display:inline-flex;align-items:center;margin:0;padding:0;list-style:none;}
-.gtn-track .ticker-list li{display:inline-flex;align-items:center;}
-.gtn-track .ticker-list li::after{content:"\2022";color:#c8102e;margin:0 18px;font-size:1.2em;font-weight:700;}
-.gtn-track .ticker-list li a{white-space:nowrap;}
-@keyframes gtn-move{from{transform:translateX(0);}to{transform:translateX(-50%);}}</style></head>
+  "@type": "WebSite",
+  "name": "ГРАДУС",
+  "url": "https://gradusnews.github.io/",
+  "description": "Новости происшествий: ДТП, пожары, криминал, ЧС",
+  "inLanguage": "ru-RU",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://gradusnews.github.io/?search={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ГРАДУС",
+  "url": "https://gradusnews.github.io/",
+  "logo": "https://gradusnews.github.io/img/logo.png"
+}
+</script>
+<style>
+  :root{
+    --red:#c62828; --red-dark:#9a1f1f; --dark:#1a1a1a; --grey:#f5f5f5;
+    --text:#222; --muted:#777; --radius:10px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.6}
+  a{color:var(--red);text-decoration:underline;text-underline-offset:2px}
+  a:hover{color:var(--red-dark)}
+  img{max-width:100%;display:block}
 
+  /* ===== Шапка ===== */
+  header.site{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .header-inner{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{font-size:28px;font-weight:900;letter-spacing:1px;color:var(--dark);text-decoration:none}
+  .logo span{color:var(--red)}
+  .header-date{font-size:13px;color:var(--muted);white-space:nowrap}
+  nav.main-nav{max-width:1100px;margin:0 auto;padding:0 16px 8px;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  nav.main-nav a{white-space:nowrap;font-size:14px;font-weight:600;color:var(--dark);text-decoration:none;padding:6px 12px;border-radius:20px;background:var(--grey)}
+  nav.main-nav a.active,nav.main-nav a:hover{background:var(--red);color:#fff;text-decoration:none}
+
+  /* ===== Бегущая строка ===== */
+  .ticker{background:var(--dark);color:#fff;overflow:hidden;white-space:nowrap}
+  .ticker-label{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:8px 14px;margin-right:16px;text-transform:uppercase}
+  .ticker-track{display:inline-block;padding:8px 0;animation:ticker 40s linear infinite}
+  .ticker-track span{font-size:14px;margin-right:48px}
+  .ticker-track span a{color:#ffd54f;text-decoration:none}
+  @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+
+  /* ===== Поиск ===== */
+  .search-wrap{max-width:1100px;margin:16px auto 0;padding:0 16px}
+  .search-wrap input{width:100%;padding:12px 16px;border:2px solid #e0e0e0;border-radius:var(--radius);font-size:16px;outline:none}
+  .search-wrap input:focus{border-color:var(--red)}
+
+  /* ===== Категории ===== */
+  .cats{max-width:1100px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px;overflow-x:auto}
+  .cat-btn{white-space:nowrap;padding:7px 16px;border-radius:20px;border:1px solid #e0e0e0;background:#fff;font-size:14px;font-weight:600;cursor:pointer}
+  .cat-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+
+  /* ===== Сетка новостей ===== */
+  main{max-width:1100px;margin:0 auto;padding:20px 16px}
+  h1.page-title{font-size:24px;font-weight:800;margin-bottom:6px}
+  .page-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+  article.card{background:#fff;border:1px solid #eee;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+  article.card:hover{box-shadow:0 6px 20px rgba(0,0,0,.12);transform:translateY(-2px)}
+  .card-img-wrap{aspect-ratio:16/9;background:var(--grey);overflow:hidden}
+  .card-img-wrap img{width:100%;height:100%;object-fit:cover}
+  .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card-meta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+  .badge{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;text-transform:uppercase;letter-spacing:.5px}
+  article.card h2{font-size:18px;line-height:1.35}
+  article.card h2 a{color:var(--dark);text-decoration:none}
+  article.card h2 a:hover{color:var(--red);text-decoration:underline}
+  .card-excerpt{font-size:14px;color:#555;flex:1}
+  .card-date{font-size:12px;color:var(--muted)}
+  .empty{padding:40px 16px;text-align:center;color:var(--muted)}
+
+  .more-wrap{text-align:center;margin:24px 0}
+  .btn-more{background:var(--dark);color:#fff;border:none;padding:12px 32px;border-radius:var(--radius);font-size:15px;font-weight:700;cursor:pointer}
+  .btn-more:hover{background:var(--red)}
+
+  /* ===== Блоки SEO ===== */
+  .seo-block{background:var(--grey);border-radius:var(--radius);padding:20px;margin-top:32px}
+  .seo-block h2{font-size:18px;margin-bottom:10px}
+  .seo-block p{font-size:14px;color:#444;margin-bottom:8px}
+
+  /* ===== Подвал ===== */
+  footer.site{background:var(--dark);color:#bbb;margin-top:40px;padding:32px 16px}
+  .footer-inner{max-width:1100px;margin:0 auto;display:grid;gap:8px;font-size:14px}
+  footer.site a{color:#ffd54f}
+  .footer-copy{margin-top:12px;font-size:12px;color:#888}
+
+  @media(min-width:700px){
+    h1.page-title{font-size:30px}
+    .header-date{font-size:14px}
+  }
+</style>
+</head>
 <body>
-    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
-    <!-- ===================== ШАПКА ===================== -->
-    <header class="site-header" role="banner">
-        <div class="header-top container">
-            <a href="/" class="logo" aria-label="ГРАДУС — на главную">
-                <img src="img/logo.svg" alt="Логотип ГРАДУС" width="48" height="48">
-                <span class="logo-text">ГРАДУС</span>
-            </a>
+<header class="site">
+  <div class="header-inner">
+    <a class="logo" href="/">ГРАД<span>УС</span></a>
+    <div class="header-date" id="today"></div>
+  </div>
+  <nav class="main-nav" aria-label="Категории">
+    <a href="/" class="active">Главная</a>
+    <a href="#" data-cat="ДТП">ДТП</a>
+    <a href="#" data-cat="Пожары">Пожары</a>
+    <a href="#" data-cat="Криминал">Криминал</a>
+    <a href="#" data-cat="ЧС">ЧС</a>
+    <a href="#" data-cat="Общество">Общество</a>
+  </nav>
+</header>
 
-            <div class="header-date" aria-hidden="true">
-                <time datetime="2026-12-27">воскресенье, 27 декабря 2026</time>
-            </div>
+<div class="ticker" aria-label="Лента заголовков">
+  <span class="ticker-label">Сейчас</span>
+  <span class="ticker-track" id="ticker-track"><span>Загрузка новостей…</span></span>
+</div>
 
-            <nav class="main-nav" aria-label="Основная навигация">
-                <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-menu">
-                    <span class="burger-line"></span>
-                    <span class="burger-line"></span>
-                    <span class="burger-line"></span>
-                </button>
-                <ul class="nav-menu" id="nav-menu">
-                    <li><a href="/" aria-current="page">Главная</a></li>
-                    <li><a href="/category/chp/">ЧП</a></li>
-                    <li><a href="/category/kriminal/">Криминал</a></li>
-                    <li><a href="/category/dtp/">ДТП</a></li>
-                    <li><a href="/category/pozhary/">Пожары</a></li>
-                </ul>
-            </nav>
+<div class="search-wrap">
+  <input type="search" id="search" placeholder="Поиск по новостям…" aria-label="Поиск по новостям">
+</div>
 
-            <form class="search-form" role="search" action="https://yandex.ru/search/" method="get" onsubmit="var q=document.getElementById('site-search');q.name='text';q.value='site:gradusnews.github.io '+q.value;return true;">
-                <label class="visually-hidden" for="site-search">Поиск по сайту</label>
-                <input type="search" id="site-search" name="q"  placeholder="Поиск по сайту…">
-                <button type="submit" aria-label="Найти">Поиск</button>
-            </form>
-        </div>
-    </header>
+<main>
+  <h1 class="page-title">Новости происшествий — ГРАДУС</h1>
+  <p class="page-sub">ДТП, пожары, криминал и ЧС: всё важное за сегодня</p>
 
-    <!-- ===================== БЕГУЩАЯ СТРОКА ===================== -->
-    <div class="ticker" role="region" aria-label="Экстренные новости">
-        <span class="ticker-label">Экстренно</span>
-        <ol class="ticker-list"><li><a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</a></li></ol>
-    </div>
+  <div class="cats" id="cats">
+    <button class="cat-btn active" data-cat="">Все</button>
+    <button class="cat-btn" data-cat="ДТП">ДТП</button>
+    <button class="cat-btn" data-cat="Пожары">Пожары</button>
+    <button class="cat-btn" data-cat="Криминал">Криминал</button>
+    <button class="cat-btn" data-cat="ЧС">ЧС</button>
+    <button class="cat-btn" data-cat="Общество">Общество</button>
+  </div>
 
-    <!-- ===================== ОСНОВНОЙ КОНТЕНТ ===================== -->
-    <main id="main-content" class="container">
+  <section id="news-grid" class="news-grid" aria-label="Лента новостей"></section>
+  <p class="empty" id="empty" hidden>Новостей пока нет. Загрузите data.js через админ-панель.</p>
+  <div class="more-wrap"><button class="btn-more" id="more" hidden>Показать ещё</button></div>
 
-        <!-- Блок «Главное» -->
-        <section class="section-hero" aria-labelledby="hero-title">
-            <h1 id="hero-title" class="visually-hidden">ГРАДУС — новости происшествий и криминала</h1>
+  <section class="seo-block">
+    <h2>О сайте «ГРАДУС»</h2>
+    <p>«ГРАДУС» — независимый сайт новостей о происшествиях. Мы оперативно сообщаем о ДТП, пожарах, чрезвычайных ситуациях и преступлениях в России. Каждая новость проходит проверку перед публикацией.</p>
+    <p>Материалы обновляются круглосуточно. Чтобы ничего не пропустить, добавьте сайт в закладки и поделитесь ссылкой с друзьями.</p>
+  </section>
+</main>
 
-            <article class="news-card news-card--lead"><a href="/news/sobaka-izranila-lico-materi-na-kamchatke/" class="news-card__link"><figure class="news-card__media"><img src="/img/sobaka-izranila-lico-materi-na-kamchatke.jpg" alt="Собака изранила лицо матери на Камчатке" width="1280" height="720" loading="eager" fetchpriority="high"></figure><div class="news-card__body"><span class="news-card__badge news-card__badge--urgent">Срочно</span><h2 class="news-card__title">Собака изранила лицо матери на Камчатке</h2><p class="news-card__excerpt">В Вилючинске боевая собака без намордника атаковала женщину с ребёнком у детсада. Следователи начали проверку по факту травм.</p><footer class="news-card__meta"><time datetime="2026-12-27T18:36:28.958Z">27 декабря, 21:36</time><span class="news-card__category">Криминал</span></footer></div></a></article>
+<footer class="site">
+  <div class="footer-inner">
+    <div><strong style="color:#fff">ГРАДУС</strong> — новости происшествий</div>
+    <div>Контакты: <a href="mailto:info@gradus.news">info@gradus.news</a></div>
+    <div class="footer-copy">© <span id="year"></span> ГРАДУС. Все права защищены. Копирование материалов только с активной ссылкой на источник.</div>
+  </div>
+</footer>
 
-            <div class="hero-grid" aria-label="Свежие новости">
-            </div>
-        </section>
+<noscript><p style="text-align:center;padding:20px">Включите JavaScript, чтобы видеть ленту новостей ГРАДУС.</p></noscript>
 
-        <!-- Категории -->
-        <section class="section-categories" aria-labelledby="categories-title">
-            <h2 id="categories-title" class="section-title">Рубрики</h2>
-            <nav aria-label="Рубрики новостей">
-                <ul class="categories-list">
-                    <li><a href="/category/chp/">ЧП</a></li>
-                    <li><a href="/category/kriminal/">Криминал</a></li>
-                    <li><a href="/category/dtp/">ДТП</a></li>
-                    <li><a href="/category/pozhary/">Пожары</a></li>
-                    <li><a href="/category/katastrofy/">Катастрофы</a></li>
-                </ul>
-            </nav>
-        </section>
-
-        <!-- Лента новостей + сайдбар -->
-        <div class="layout-main">
-            <section class="section-feed" aria-labelledby="feed-title">
-                <h2 id="feed-title" class="section-title">Последние новости</h2>
-
-                <article class="news-card news-card--row"><a href="/news/sobaka-izranila-lico-materi-na-kamchatke/" class="news-card__link"><figure class="news-card__media"><img src="/img/sobaka-izranila-lico-materi-na-kamchatke.jpg" alt="Собака изранила лицо матери на Камчатке" width="320" height="180" loading="lazy"></figure><div class="news-card__body"><h3 class="news-card__title">Собака изранила лицо матери на Камчатке</h3><p class="news-card__excerpt">В Вилючинске боевая собака без намордника атаковала женщину с ребёнком у детсада. Следователи начали проверку по факту травм.</p><footer class="news-card__meta"><time datetime="2026-12-27T18:36:28.958Z">27 декабря, 21:36</time><span class="news-card__category">Криминал</span></footer></div></a></article>
-
-                <article class="news-card news-card--row"><a href="/news/sobaka-izranila-lico-materi-na-kamchatke/" class="news-card__link"><figure class="news-card__media"><img src="img/sobaka-izranila-lico-materi-na-kamchatke.jpg" alt="Собака изранила лицо матери на Камчатке" width="320" height="180" loading="lazy"></figure><div class="news-card__body"><h3 class="news-card__title">Собака изранила лицо матери на Камчатке</h3><p class="news-card__excerpt">В Вилючинске боевая собака без намордника атаковала женщину с ребёнком у детсада. Следователи начали проверку по факту травм. В Вилючинске на улице Мира 25 дека…</p><footer class="news-card__meta"><time datetime="2026-12-27T18:17:59+00:00">27 декабря, 21:17</time><span class="news-card__category">Криминал</span></footer></div></a></article><article class="news-card news-card--row">
-                    <a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/" class="news-card__link">
-                        <figure class="news-card__media">
-                            <img src="img/Градус_криминал.png" alt="Следственные действия в квартире на 5-м Предпортовом проезде" width="320" height="180" loading="lazy">
-                        </figure>
-                        <div class="news-card__body">
-                            <h3 class="news-card__title">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</h3>
-                            <p class="news-card__excerpt">19-летний житель Новокузнецка вскрыл сейф болгаркой, забрал 38 тысяч рублей и устроил пожар в квартире на юге Петербурга. Задержан в тот же день.</p>
-                            <footer class="news-card__meta">
-                                <time datetime="2026-12-27T18:33:00+03:00">27 декабря, 18:33</time>
-                                <span class="news-card__category">Криминал</span>
-                            </footer>
-                        </div>
-                    </a>
-                </article>
-
-                <a href="/" class="button-more">Все новости</a>
-            </section>
-
-            <aside class="sidebar" aria-label="Боковая колонка">
-                <section class="widget" aria-labelledby="widget-popular">
-                    <h2 id="widget-popular" class="widget-title">Читают сейчас</h2>
-                    <ol class="widget-list">
-                        <li><a href="/news/sobaka-izranila-lico-materi-na-kamchatke/">Собака изранила лицо матери на Камчатке</a></li><li><a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</a></li>
-                    </ol>
-                </section>
-
-                <section class="widget" aria-labelledby="widget-subscribe">
-                    <h2 id="widget-subscribe" class="widget-title">Подписка на сводки</h2>
-                    <form class="subscribe-form" action="/subscribe/" method="post">
-                        <label class="visually-hidden" for="email">Электронная почта</label>
-                        <input type="email" id="email" name="email" placeholder="Ваш e-mail" required="">
-                        <button type="submit">Подписаться</button>
-                        <p class="subscribe-note">Нажимая кнопку, вы соглашаетесь с <a href="/privacy/">политикой конфиденциальности</a>.</p>
-                    </form>
-                </section>
-
-                <section class="widget" aria-labelledby="widget-social">
-                    <h2 id="widget-social" class="widget-title">Мы в соцсетях</h2>
-                    <ul class="social-list">
-                        <li><a href="https://t.me/gradus_news" rel="noopener nofollow" target="_blank">Telegram</a></li>
-                        <li><a href="https://vk.com/gradus_news" rel="noopener nofollow" target="_blank">ВКонтакте</a></li>
-                    </ul>
-                </section>
-            </aside>
-        </div>
-    </main>
-
-    <!-- ===================== ПОДВАЛ ===================== -->
-    <footer class="site-footer" role="contentinfo">
-        <div class="container footer-grid">
-            <div class="footer-col">
-                <p class="footer-logo">ГРАДУС</p>
-                <p>Новостное издание о происшествиях и криминале. Работаем круглосуточно.</p>
-            </div>
-            <nav class="footer-col" aria-label="Разделы сайта">
-                <h3 class="footer-title">Разделы</h3>
-                <ul>
-                    <li><a href="/category/chp/">ЧП</a></li>
-                    <li><a href="/category/kriminal/">Криминал</a></li>
-                    <li><a href="/category/dtp/">ДТП</a></li>
-                    <li><a href="/category/pozhary/">Пожары</a></li>
-                </ul>
-            </nav>
-            <nav class="footer-col" aria-label="Информация">
-                <h3 class="footer-title">Информация</h3>
-                <ul>
-                    <li><a href="/about/">О редакции</a></li>
-                    <li><a href="/contacts/">Контакты</a></li>
-                    <li><a href="/privacy/">Политика конфиденциальности</a></li>
-                    <li><a href="/rss.xml">RSS</a></li>
-                </ul>
-            </nav>
-            <div class="footer-col">
-                <h3 class="footer-title">Редакция</h3>
-                <address>
-                    <p>Прислать новость: <a href="mailto:gradusnews@inbox.ru">gradusnews@inbox.ru</a></p>
-                </address>
-            </div>
-        </div>
-        <div class="footer-bottom container">
-            <p>© 2024–2026 ГРАДУС. Все права защищены. При копировании материалов обязательна ссылка на источник.</p>
-            <p>18+ Материалы сайта могут содержать информацию, не предназначенную для несовершеннолетних.</p>
-        </div>
-    </footer>
-
-    <script src="js/main.js" defer=""></script>
-
-<script id="gradus-ticker-js">/* === Бегущая строка ГРАДУС: цикл и движение === */
+<script src="data.js"></script>
+<script>
 (function(){
- function init(){
-  document.querySelectorAll(".ticker").forEach(function(tk){
-   var ol = tk.querySelector(".ticker-list");
-   if(!ol || tk.querySelector(".gtn-track")) return;
-   var vp = document.createElement("div"); vp.className = "gtn-viewport";
-   var tr = document.createElement("div"); tr.className = "gtn-track";
-   tk.appendChild(vp); vp.appendChild(tr); tr.appendChild(ol);
-   var copy = ol.cloneNode(true); copy.setAttribute("aria-hidden","true"); tr.appendChild(copy);
-   var w = ol.scrollWidth + 40;
-   tr.style.animationDuration = Math.max(15, Math.round(w/60)) + "s";
+  var PAGE = 9, shown = 0;
+  var grid = document.getElementById('news-grid');
+  var empty = document.getElementById('empty');
+  var moreBtn = document.getElementById('more');
+  var cat = '', query = '';
+  var NEWS = (typeof window.NEWS !== 'undefined') ? window.NEWS : [];
+  NEWS.sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
+
+  document.getElementById('today').textContent = new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+  function fmt(d){ try{ return new Date(d).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}) + ', ' + new Date(d).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}); }catch(e){ return d; } }
+
+  function filtered(){
+    return NEWS.filter(function(n){
+      var okCat = !cat || n.category === cat;
+      var okQ = !query || (n.title+' '+(n.excerpt||'')).toLowerCase().indexOf(query) !== -1;
+      return okCat && okQ;
+    });
+  }
+
+  function ticker(){
+    var t = document.getElementById('ticker-track');
+    var items = NEWS.slice(0,8).map(function(n){
+      return '<span><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a></span>';
+    });
+    if(!items.length) items = ['<span>Новости появятся скоро</span>'];
+    t.innerHTML = items.join('') + items.join('');
+  }
+
+  function card(n){
+    var img = n.image ? '<img src="'+esc(n.image)+'" alt="'+esc(n.title)+'" loading="lazy">' : '';
+    var url = esc(n.url||'#');
+    return '<article class="card" itemscope itemtype="https://schema.org/NewsArticle">'
+      + '<div class="card-img-wrap">'+img+'</div>'
+      + '<div class="card-body">'
+      + '<div class="card-meta"><span class="badge">'+esc(n.category)+'</span><span class="card-date">'+fmt(n.date)+'</span></div>'
+      + '<h2 itemprop="headline"><a href="'+url+'" itemprop="url">'+esc(n.title)+'</a></h2>'
+      + (n.excerpt ? '<p class="card-excerpt" itemprop="description">'+esc(n.excerpt)+'</p>' : '')
+      + '</div></article>';
+  }
+
+  function render(reset){
+    if(reset){ grid.innerHTML=''; shown=0; }
+    var list = filtered();
+    var slice = list.slice(shown, shown + PAGE);
+    grid.insertAdjacentHTML('beforeend', slice.map(card).join(''));
+    shown += slice.length;
+    empty.hidden = list.length > 0;
+    moreBtn.hidden = shown >= list.length;
+  }
+
+  document.getElementById('cats').addEventListener('click', function(e){
+    var b = e.target.closest('.cat-btn'); if(!b) return;
+    document.querySelectorAll('.cat-btn').forEach(function(x){ x.classList.remove('active'); });
+    b.classList.add('active'); cat = b.dataset.cat; render(true);
+    document.querySelectorAll('nav.main-nav a').forEach(function(a){ a.classList.toggle('active', a.dataset.cat === cat); });
   });
- }
- if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-})();</script></body></html>
+
+  document.querySelectorAll('nav.main-nav a[data-cat]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var c = a.dataset.cat;
+      document.querySelectorAll('.cat-btn').forEach(function(x){ x.classList.toggle('active', x.dataset.cat === c); });
+      cat = c; render(true);
+      document.querySelectorAll('nav.main-nav a').forEach(function(x){ x.classList.toggle('active', x === a); });
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+
+  document.getElementById('search').addEventListener('input', function(e){
+    query = e.target.value.trim().toLowerCase(); render(true);
+  });
+
+  moreBtn.addEventListener('click', function(){ render(false); });
+
+  if(NEWS.length){ render(true); ticker(); }
+  else { empty.hidden = false; ticker(); }
+})();
+</script>
+
+</body>
+</html>
