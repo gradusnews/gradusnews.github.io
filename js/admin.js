@@ -28,6 +28,20 @@
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
     }
+function cleanArticleHtml(raw) {
+    let s = String(raw || '').replace(/\r/g, '');
+    s = s.replace(/<br\s*\/?>/gi, '\n');
+    s = s.replace(/<\/(?:div|p|h[1-6]|li)>/gi, '\n');
+    s = s.replace(/<[^>]*>/g, '');
+    const ta = document.createElement('textarea');
+    ta.innerHTML = s;
+    s = ta.value;
+    return s.split('\n')
+        .map(p => p.trim())
+        .filter(Boolean)
+        .map(p => '<p>' + esc(p) + '</p>')
+        .join('\n');
+}
 
     function uid() {
         return 'art-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
@@ -693,7 +707,7 @@ ${cards}
             </figure>` : ''}
 
             <div class="article-body">
-${body}
+${cleanArticleHtml(body)}
             </div>
 
             <footer class="article-footer">
@@ -714,6 +728,7 @@ ${body}
     ${jsTag()}
 </body>
 </html>`;
+
     }
 
 
