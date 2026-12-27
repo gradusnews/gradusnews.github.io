@@ -1,290 +1,82 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <!-- ===================== БАЗОВЫЕ МЕТА ===================== -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
-    <title>ГРАДУС — новости происшествий и криминала</title>
-    <meta name="description" content="ГРАДУС — оперативные новости происшествий: ДТП, пожары, криминал, ЧП. Актуальные сводки и репортажи с мест событий.">
-    <meta name="keywords" content="новости, происшествия, криминал, ДТП, пожары, ЧП, сводки">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-    <meta name="author" content="ГРАДУС">
-    <meta name="theme-color" content="#c8102e">
-    <meta name="color-scheme" content="light dark">
-
-    <!-- Canonical и альтернативы -->
-    <link rel="canonical" href="https://gradusnews.github.io">
-    <link rel="alternate" hreflang="ru" href="https://gradusnews.github.io/index.html">
-
-    <!-- ===================== ИКОНКИ И PWA ===================== -->
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-
-    <!-- ===================== OPEN GRAPH (соцсети) ===================== -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="ГРАДУС">
-    <meta property="og:locale" content="ru_RU">
-    <meta property="og:url" content="https://gradusnews.github.io">
-    <meta property="og:title" content="ГРАДУС — новости происшествий и криминала">
-    <meta property="og:description" content="Оперативные новости происшествий: ДТП, пожары, криминал, ЧП. Актуальные сводки с мест событий.">
-    <meta property="og:image" content="https://gradusnews.github.io/img/Градус_криминал.png">
-    <meta property="og:image:secure_url" content="https://gradusnews.github.io/img/Градус_криминал.png">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="ГРАДУС — новости происшествий">
-
-    <!-- ===================== TWITTER CARDS ===================== -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@gradus_news">
-    <meta name="twitter:creator" content="@gradus_news">
-    <meta name="twitter:title" content="ГРАДУС — новости происшествий и криминала">
-    <meta name="twitter:description" content="Оперативные новости происшествий: ДТП, пожары, криминал, ЧП.">
-    <meta name="twitter:image" content="https://gradusnews.github.io/img/Градус_криминал.png">
-    <meta name="twitter:image:alt" content="ГРАДУС — новости происшествий">
-
-    <!-- Гео-теги (регион издания) -->
-    <meta name="geo.region" content="RU">
-    <meta name="geo.placename" content="Донецк">
-
-    <!-- ===================== ПРОИЗВОДИТЕЛЬНОСТЬ ===================== -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://gradusnews.github.io">
-    <link rel="preload" href="css/style.css" as="style">
-    <link rel="preload" href="img/logo.svg" as="image" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- ===================== JSON-LD (структурированные данные) ===================== -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "NewsMediaOrganization",
-          "@id": "https://gradusnews.github.io/#organization",
-          "name": "ГРАДУС",
-          "url": "https://gradusnews.github.io/",
-          "logo": {
-            "@type": "ImageObject",
-            "@id": "https://gradusnews.github.io/#logo",
-            "url": "https://gradusnews.github.io/img/logo.svg",
-            "width": 512,
-            "height": 512
-          },
-          "image": {
-            "@type": "ImageObject",
-            "url": "https://gradusnews.github.io/img/Градус_криминал.png",
-            "width": 1200,
-            "height": 630
-          },
-          "sameAs": [
-            "https://t.me/gradus_news",
-            "https://vk.ru/gradus_chp"
-          ],
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "newsroom",
-            "email": "gradusnews@inbox.ru",
-            "availableLanguage": ["Russian"]
-          },
-          "foundingDate": "2024-01-01"
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://gradusnews.github.io/#website",
-          "url": "https://gradusnews.github.io/",
-          "name": "ГРАДУС",
-          "description": "Новости происшествий и криминала",
-          "publisher": { "@id": "https://gradusnews.github.io/#organization" },
-          "inLanguage": "ru-RU"
-          
-            "query-input": "required name=search_term_string"
-          }
-        },
-        {
-          "@type": "WebPage",
-          "@id": "https://gradusnews.github.io/#webpage",
-          "url": "https://gradusnews.github.io/",
-          "name": "ГРАДУС — новости происшествий и криминала",
-          "isPartOf": { "@id": "https://gradusnews.github.io/#website" },
-          "about": { "@id": "https://gradusnews.github.io/#organization" },
-          "inLanguage": "ru-RU",
-          "datePublished": "2024-01-01T00:00:00+03:00",
-          "dateModified": "2026-12-27T10:00:00+03:00"
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": "https://gradusnews.github.io/#breadcrumb",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Главная",
-              "item": "https://gradusnews.github.io/"
-            }
-          ]
-        },
-        {
-          {
-          "@type": "ItemList",
-          "@id": "https://gradusnews.github.io/#newslist",
-          "name": "Главные новости происшествий",
-          "itemListOrder": "https://schema.org/ItemListOrderDescending",
-          "numberOfItems": 1,
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "url": "https://gradusnews.github.io/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/",
-              "name": "Сибиряк вскрыл сейф и поджёг квартиру в Петербурге"
-            }
-          ]
-        }
-        }
-      ]
-    }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ГРАДУС — новости происшествий и криминала</title>
+<meta name="description" content="ГРАДУС — оперативные новости происшествий: ДТП, пожары, криминал, ЧП.">
+<meta name="theme-color" content="#c8102e">
+<link rel="canonical" href="https://gradusnews.github.io">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ГРАДУС">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://gradusnews.github.io">
+<meta property="og:title" content="ГРАДУС — новости происшествий и криминала">
+<meta property="og:description" content="ГРАДУС — оперативные новости происшествий: ДТП, пожары, криминал, ЧП.">
+<meta property="og:image" content="https://gradusnews.github.io/img/Градус_криминал.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1a1c20;background:#f5f6f8}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+ul,ol{margin:0;padding:0;list-style:none}
+.container{max-width:1080px;margin:0 auto;padding:0 16px}
+.site-header{background:#fff;border-bottom:3px solid #c8102e}
+.header-top{display:flex;align-items:center;gap:20px;padding:12px 16px;flex-wrap:wrap}
+.logo{font-weight:bold;font-size:22px;color:#c8102e}
+.header-date{color:#5b6270;font-size:14px}
+.main-nav a{font-weight:bold;font-size:14px}
+.main-nav a[aria-current]{color:#c8102e}
+.nav-menu{display:flex;gap:14px}
+.ticker{display:flex;align-items:center;background:#1a1c20;overflow:hidden}
+.ticker-label{background:#c8102e;padding:8px 14px;font-weight:bold;white-space:nowrap;color:#fff;flex:0 0 auto}
+.ticker-list{display:flex;gap:28px;padding-left:20px;white-space:nowrap;animation:tickerMove 40s linear infinite}
+.ticker-list a{color:#fff}
+@keyframes tickerMove{from{transform:translateX(30%)}to{transform:translateX(-100%)}}
+.news-card{background:#fff;border:1px solid #e3e5e9;border-radius:10px;overflow:hidden;display:block}
+.news-card__media img{width:100%;height:100%;object-fit:cover}
+.news-card--lead .news-card__media img{aspect-ratio:16/9}
+.news-card__body{padding:12px 14px}
+.news-card__title{margin:0 0 6px;font-size:18px;line-height:1.3}
+.news-card--lead .news-card__title{font-size:24px}
+.news-card__meta{display:flex;gap:10px;color:#5b6270;font-size:13px}
+.news-card__badge{display:inline-block;background:#c8102e;color:#fff;font-size:12px;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.news-card__excerpt{color:#5b6270;margin:6px 0 8px}
+.section-hero{margin-top:20px}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.hero-grid .news-card__media img{aspect-ratio:16/9}
+.section-title{font-size:20px;border-left:4px solid #c8102e;padding-left:10px;margin:28px 0 14px}
+.layout-main{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-top:6px}
+@media(max-width:800px){.layout-main{grid-template-columns:1fr}}
+.news-card--row{display:flex;gap:12px;margin-bottom:14px}
+.news-card--row .news-card__media{flex:0 0 160px}
+.news-card--row .news-card__media img{width:160px;height:90px;object-fit:cover}
+.widget{background:#fff;border:1px solid #e3e5e9;border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.widget-title{margin:0 0 10px;font-size:16px}
+.widget-list li{padding:6px 0;border-bottom:1px solid #e3e5e9}
+.social-list li{padding:4px 0}
+.more-wrap{text-align:center;margin:22px 0}
+.more-btn{display:inline-block;background:#c8102e;color:#fff;font-weight:bold;padding:12px 28px;border-radius:6px}
+.site-footer{background:#1a1c20;color:#cfd2d8;margin-top:30px;padding:24px 0;font-size:14px}
+.site-footer a{color:#fff}
+.footer-bottom{border-top:1px solid #33363d;margin-top:16px;padding-top:12px;color:#8a8f99;font-size:12px}
+</style>
 </head>
-
 <body>
-    <a class="skip-link" href="#main-content">Перейти к содержимому</a>
-
-    <!-- ===================== ШАПКА ===================== -->
-    <header class="site-header" role="banner">
-        <div class="header-top container">
-            <a href="/" class="logo" aria-label="ГРАДУС — на главную">
-                <img src="img/logo.svg" alt="Логотип ГРАДУС" width="48" height="48">
-                <span class="logo-text">ГРАДУС</span>
-            </a>
-
-            <div class="header-date" aria-hidden="true">
-                <time datetime="2026-12-27">воскресенье, 27 декабря 2026</time>
-            </div>
-
-            <nav class="main-nav" aria-label="Основная навигация">
-                <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-menu">
-                    <span class="burger-line"></span>
-                    <span class="burger-line"></span>
-                    <span class="burger-line"></span>
-                </button>
-                <ul class="nav-menu" id="nav-menu">
-                    <li><a href="/" aria-current="page">Главная</a></li>
-                </ul>
-            </nav>
-
-        </div>
-    </header>
-
-    <!-- ===================== БЕГУЩАЯ СТРОКА ===================== -->
-    <div class="ticker" role="region" aria-label="Экстренные новости">
-        <span class="ticker-label">Экстренно</span>
-        <ol class="ticker-list">
-            <li><a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</a></li>
-        </ol>
-    </div>
-
-    <!-- ===================== ОСНОВНОЙ КОНТЕНТ ===================== -->
-    <main id="main-content" class="container">
-
-        <!-- Блок «Главное» -->
-        <section class="section-hero" aria-labelledby="hero-title">
-            <h1 id="hero-title" class="visually-hidden">ГРАДУС — новости происшествий и криминала</h1>
-
-            <article class="news-card news-card--lead">
-                <a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/" class="news-card__link">
-                    <figure class="news-card__media">
-                        <img src="/img/Градус_криминал.png"
-                             alt="Следственные действия в квартире на 5-м Предпортовом проезде" width="1280" height="720" loading="eager" fetchpriority="high">
-                    </figure>
-                    <div class="news-card__body">
-                        <h2 class="news-card__title">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</h2>
-                        <p class="news-card__excerpt">19-летний житель Новокузнецка вскрыл сейф болгаркой, забрал 38 тысяч рублей и устроил пожар в квартире на юге Петербурга. Задержан в тот же день.</p>
-                        <footer class="news-card__meta">
-                            <time datetime="2026-12-27T18:33:00+03:00">27 декабря 2026, 18:33</time>
-                            <span class="news-card__category">Криминал</span>
-                        </footer>
-                    </div>
-                </a>
-            </article>
-
-            
-
-        <!-- Лента новостей + сайдбар -->
-        <div class="layout-main">
-            <section class="section-feed" aria-labelledby="feed-title">
-                <h2 id="feed-title" class="section-title">Последние новости</h2>
-
-                <article class="news-card news-card--row">
-                    <a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/" class="news-card__link">
-                        <figure class="news-card__media">
-                            <img src="img/Градус_криминал.png" alt="Следственные действия в квартире на 5-м Предпортовом проезде" width="320" height="180" loading="lazy">
-                        </figure>
-                        <div class="news-card__body">
-                            <h3 class="news-card__title">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</h3>
-                            <p class="news-card__excerpt">19-летний житель Новокузнецка вскрыл сейф болгаркой, забрал 38 тысяч рублей и устроил пожар в квартире на юге Петербурга. Задержан в тот же день.</p>
-                            <footer class="news-card__meta">
-                                <time datetime="2026-12-27T18:33:00+03:00">27 декабря, 18:33</time>
-                                <span class="news-card__category">Криминал</span>
-                            </footer>
-                        </div>
-                    </a>
-                </article>
-
-                
-
-                
-
-                
-
-                
-            </section>
-
-            <aside class="sidebar" aria-label="Боковая колонка">
-                <section class="widget" aria-labelledby="widget-popular">
-                    <h2 id="widget-popular" class="widget-title">Читают сейчас</h2>
-                    <ol class="widget-list">
-                        <li><a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</a></li>
-                    </ol>
-                </section>
-
-
-
-                <section class="widget" aria-labelledby="widget-social">
-                    <h2 id="widget-social" class="widget-title">Мы в соцсетях</h2>
-                    <ul class="social-list">
-                        <li><a href="https://t.me/gradus_news" rel="noopener nofollow" target="_blank">Telegram</a></li>
-                        <li><a href="https://vk.com/gradus_news" rel="noopener nofollow" target="_blank">ВКонтакте</a></li>
-                    </ul>
-                </section>
-            </aside>
-        </div>
-    </main>
-
-    <!-- ===================== ПОДВАЛ ===================== -->
-    <footer class="site-footer" role="contentinfo">
-        <div class="container footer-grid">
-            <div class="footer-col">
-                <p class="footer-logo">ГРАДУС</p>
-                <p>Новостное издание о происшествиях и криминале. Работаем круглосуточно.</p>
-            </div>
-
-            <div class="footer-col">
-                <h3 class="footer-title">Редакция</h3>
-                <address>
-                    <p>Прислать новость: <a href="mailto:gradusnews@inbox.ru">gradusnews@inbox.ru</a></p>
-                </address>
-            </div>
-        </div>
-        <div class="footer-bottom container">
-            <p>&copy; 2024–2026 ГРАДУС. Все права защищены. При копировании материалов обязательна ссылка на источник.</p>
-            <p>18+ Материалы сайта могут содержать информацию, не предназначенную для несовершеннолетних.</p>
-        </div>
-    </footer>
-
-    <script src="js/main.js" defer></script>
+<header class="site-header" role="banner"><div class="header-top container"><a href="/" class="logo" aria-label="ГРАДУС — на главную">ГРАДУС</a><div class="header-date">воскресенье, 27 декабря 2026</div><nav class="main-nav" aria-label="Основная навигация"><ul class="nav-menu"><li><a href="/" aria-current="page">Главная</a></li><li><a href="/news/all/">Все новости</a></li></ul></nav></div></header>
+<div class="ticker" role="region" aria-label="Экстренные новости"><span class="ticker-label">Экстренно</span><ol class="ticker-list">
+<li><a href="/">Умерла заслуженный тренер СССР по фигурному катанию Татьяна Тарасова</a></li>
+<li><a href="/">Десятилетняя девочка погибла из-за обстрела ВСУ в Запорожской области, ее мать ранена</a></li>
+<li><a href="/">Более 160 частных домов повреждено в брянском Карачеве после атаки ВСУ</a></li>
+</ol>
+</div>
+<main id="main-content" class="container">
+<section class="section-hero" aria-labelledby="hero-title"><h1 id="hero-title" style="position:absolute;left:-9999px">ГРАДУС — новости происшествий</h1><article class="news-card news-card--lead"><a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/" class="news-card__link"><figure class="news-card__media"><img src="/img/Градус_криминал.png" alt="Сибиряк вскрыл сейф и поджёг квартиру в Петербурге" loading="eager" fetchpriority="high"></figure><div class="news-card__body"><span class="news-card__badge">Срочно</span><h2 class="news-card__title">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</h2><p class="news-card__excerpt">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге. Он задержан</p><footer class="news-card__meta"><time datetime="2026-12-27T20:17:00+03:00">27 декабря, 20:17</time><span class="news-card__category">Криминал</span></footer></div></a></article></section>
+<div class="layout-main">
+<section class="section-feed" aria-labelledby="feed-title"><h2 id="feed-title" class="section-title">Последние новости</h2><p style="color:#5b6270">Новых заметок пока нет — они появятся здесь автоматически.</p></section>
+<aside class="sidebar" aria-label="Боковая колонка"><section class="widget" aria-labelledby="widget-popular"><h2 id="widget-popular" class="widget-title">Читают сейчас</h2><ol class="widget-list"><li><a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</a></li></ol></section><section class="widget" aria-labelledby="widget-social"><h2 id="widget-social" class="widget-title">Мы в соцсетях</h2><ul class="social-list"><li><a href="https://t.me/gradus_news" rel="noopener nofollow" target="_blank">Telegram</a></li><li><a href="https://vk.ru/gradus_chp" rel="noopener nofollow" target="_blank">ВКонтакте</a></li></ul></section></aside>
+</div>
+</main>
+<footer class="site-footer" role="contentinfo"><div class="container"><p><strong>ГРАДУС</strong> — новостное издание о происшествиях и криминале. Работаем круглосуточно.</p><p>Прислать новость: <a href="mailto:gradusnews@inbox.ru">gradusnews@inbox.ru</a></p><div class="footer-bottom">&copy; 2024–2026 ГРАДУС. Все права защищены. При копировании обязательна ссылка на источник.</div></div></footer>
 </body>
 </html>

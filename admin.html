@@ -9,6 +9,9 @@
   *{box-sizing:border-box}
   body{font-family:Arial,Helvetica,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
   header.top{background:var(--red);color:#fff;padding:14px 20px;font-weight:bold;font-size:20px}
+  .dirbar{background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .dirbar .btn{margin:0}
+  #dir-label{font-size:14px;color:var(--gray)}
   main{max-width:920px;margin:20px auto;padding:0 16px 40px;display:grid;gap:20px}
   section.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
   h2{margin:0 0 12px;font-size:18px}
@@ -25,32 +28,36 @@
   .ticker-item input{flex:2}
   .ticker-item select{flex:1;min-width:120px}
   .hint{font-size:13px;color:var(--gray);line-height:1.5}
-  .addr{color:var(--red);font-weight:bold}
+  .url-preview{margin-top:6px;padding:10px 12px;border:1px dashed var(--line);border-radius:6px;font-size:14px;color:var(--gray)}
+  .url-preview.ok{border-color:var(--red);color:var(--ink);font-size:15px}
+  .url-preview.ok b{color:var(--red)}
   #articles-list{list-style:none;margin:0;padding:0}
-  #articles-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  #articles-list li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:center}
   #articles-list li:hover{background:#fafafa}
-  #articles-list .path{color:var(--gray);font-size:12px}
+  .li-main{min-width:0}
+  .li-title{font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .li-path{font-size:12px;color:var(--gray)}
   .del{color:var(--red);background:none;border:none;cursor:pointer;font-size:14px;flex:0 0 auto}
+  .status{margin-top:12px;padding:10px 12px;border-radius:6px;font-size:14px;display:none}
+  .status.ok{display:block;background:#eef8ee;border:1px solid #bfe3bf;color:#1e6b1e}
+  .status.err{display:block;background:#fdeeee;border:1px solid #eeb4b4;color:#8a1f1f}
 </style>
 </head>
 <body>
 <header class="top">ГРАДУС · Админка</header>
+<div class="dirbar">
+  <button class="btn secondary" id="pick-dir">Выбрать папку сайта</button>
+  <span id="dir-label">Папка сайта не выбрана</span>
+</div>
 <main>
-
-  <section class="card">
-    <h2>Папка сайта</h2>
-    <p class="hint" id="dir-status">Проверяю…</p>
-    <button class="btn secondary" id="dir-connect">Выбрать папку сайта</button>
-    <p class="hint">Выберите один раз папку D:\САЙТ — дальше админка сама создаёт папки статей, кладёт картинки и перезаписывает главную. Разрешение запрашивается только для этой папки.</p>
-  </section>
 
   <section class="card">
     <h2>Статья</h2>
     <label>Заголовок</label>
     <input type="text" id="a-title" placeholder="Заголовок статьи">
-    <label>Ссылка статьи (латиница, без цифр — можно менять)</label>
+    <label>Ссылка статьи (slug) — можно менять</label>
     <input type="text" id="a-slug" placeholder="заполнится из заголовка автоматически">
-    <p class="hint addr" id="a-addr"></p>
+    <div id="a-url" class="url-preview">Впиши заголовок — адрес статьи появится здесь</div>
     <div class="row">
       <div><label>Рубрика</label>
         <select id="a-cat">
@@ -63,44 +70,42 @@
       </div>
       <div><label>Дата и время</label><input type="datetime-local" id="a-date"></div>
     </div>
-    <label>Картинка статьи: выберите файл — уйдёт в папку img сама</label>
+    <label>Картинка статьи — выбери файл с компьютера</label>
     <input type="file" id="a-imgfile" accept="image/*">
-    <label>…или укажите путь / ссылку (пусто — будет картинка рубрики)</label>
-    <input type="text" id="a-img" placeholder="/img/Градус_криминал.png">
+    <label>…или укажи путь вручную (если файл уже лежит на сайте)</label>
+    <input type="text" id="a-img" placeholder="/img/Градус_криминал.png — можно оставить пустым">
     <label>Короткое описание (для карточки и соцсетей)</label>
     <textarea id="a-desc" class="small"></textarea>
     <label>Текст статьи (пустая строка между абзацами)</label>
     <textarea id="a-text" placeholder="Первый абзац…"></textarea>
     <button class="btn" id="a-publish">Опубликовать статью (на сайт)</button>
     <button class="btn ghost" id="a-clear">Очистить форму</button>
-    <p class="hint">Опубликовать = создать news/ссылка/index.html, обновить главную и страницу «Все новости», положить картинку в img. После публикации остаётся один шаг: VS Code → плюсик → галочка → Sync Changes.</p>
+    <div class="status" id="a-status"></div>
+    <p class="hint">Админка сама создаёт папку статьи, кладёт файл по адресу news/ссылка/index.html, записывает картинку в img и пересобирает главную и страницу «Все новости». После публикации остаётся один шаг: VS Code → плюсик → комментарий → галочка → Sync Changes.</p>
   </section>
 
   <section class="card">
     <h2>Опубликованные статьи</h2>
     <ul id="articles-list"></ul>
-    <p class="hint">Клик по статье — откроется в форме для правки. Список хранится в браузере; кнопка «Резервная копия» ниже переносит его на другой компьютер.</p>
+    <p class="hint">Клик по статье — откроется в форме для правки. Список хранится в этом браузере: публиковать статьи лучше на одном компьютере. Кнопки «Резервная копия» и «Загрузить» переносят список куда угодно.</p>
+    <button class="btn ghost" id="b-backup">Резервная копия (скачать)</button>
+    <input type="file" id="b-restore" accept=".json" style="display:none">
+    <button class="btn ghost" id="b-restore-btn">Загрузить из файла</button>
   </section>
 
   <section class="card">
     <h2>Бегущая строка на главной</h2>
     <div id="ticker-items"></div>
     <button class="btn secondary" id="t-add">+ Добавить заголовок</button>
-    <p class="hint">Столько заголовков, сколько нужно. Рядом — выбор статьи, на которую ведёт клик (или «без ссылки»). Применится при следующем обновлении сайта.</p>
-  </section>
-
-  <section class="card">
-    <h2>Сайт целиком</h2>
-    <button class="btn" id="a-gen">Обновить сайт (главная + все новости + бегущая строка)</button>
-    <button class="btn ghost" id="bk-export">Резервная копия (скачать)</button>
-    <label style="display:inline-block;margin:12px 0 0" class="btn ghost">Загрузить из файла<input type="file" id="bk-import" accept=".json" style="display:none"></label>
-    <p class="hint">Обновляет главную, страницу «Все новости» и бегущую строку. Если статей больше семи, на главной появится кнопка «Ещё новости».</p>
+    <button class="btn" id="t-gen">Обновить сайт (главная + все новости)</button>
+    <p class="hint">Заголовков можно добавлять сколько угодно; у каждого в списке справа выбирается статья, на которую ведёт клик. Кнопка «Обновить сайт» пересобирает главную и страницу «Все новости» без новой статьи.</p>
   </section>
 
 </main>
 
 <script>
-(async function(){
+(function(){
+  var SITE = 'https://gradusnews.github.io';
   var LS_ART = 'gradus_articles_v3';
   var LS_TICK = 'gradus_ticker_v3';
   function $(id){ return document.getElementById(id); }
@@ -109,101 +114,68 @@
   function esc(s){
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
+  var enc = new TextEncoder();
 
-  /* ---------- резервное хранилище для доступа к папке ---------- */
+  /* ---------- индексдб для папки ---------- */
   function idbOpen(){
     return new Promise(function(res, rej){
-      var r = indexedDB.open('gradus_db', 1);
+      var r = indexedDB.open('gradus-admin', 1);
       r.onupgradeneeded = function(e){ e.target.result.createObjectStore('kv'); };
       r.onsuccess = function(e){ res(e.target.result); };
-      r.onerror = function(){ rej(r.error); };
+      r.onerror = rej;
     });
   }
-  async function idbSet(key, val){
-    var db = await idbOpen();
-    return new Promise(function(res, rej){
-      var tx = db.transaction('kv','readwrite');
-      tx.objectStore('kv').put(val, key);
-      tx.oncomplete = res; tx.onerror = function(){ rej(tx.error); };
-    });
-  }
-  async function idbGet(key){
-    try{
-      var db = await idbOpen();
-      return await new Promise(function(res){
-        var tx = db.transaction('kv','readonly');
-        var rq = tx.objectStore('kv').get(key);
-        rq.onsuccess = function(){ res(rq.result); };
-        rq.onerror = function(){ res(null); };
+  function idbSet(k, v){
+    return idbOpen().then(function(db){
+      return new Promise(function(res, rej){
+        var t = db.transaction('kv','readwrite');
+        t.objectStore('kv').put(v, k);
+        t.oncomplete = res; t.onerror = rej;
       });
-    }catch(e){ return null; }
+    });
+  }
+  function idbGet(k){
+    return idbOpen().then(function(db){
+      return new Promise(function(res, rej){
+        var t = db.transaction('kv','readonly');
+        var rq = t.objectStore('kv').get(k);
+        rq.onsuccess = function(){ res(rq.result); };
+        rq.onerror = rej;
+      });
+    });
   }
 
-  /* ---------- запись файлов на диск ---------- */
-  var siteDir = null;
-  function hasFS(){ return !!window.showDirectoryPicker; }
-
-  async function mkdirPath(root, parts){
-    var d = root;
-    for (var i = 0; i < parts.length; i++){
-      if (!parts[i]) continue;
-      d = await d.getDirectoryHandle(parts[i], {create: true});
+  var dirHandle = null;
+  function setDirLabel(){
+    if (dirHandle) $('dir-label').textContent = 'Папка сайта: ' + dirHandle.name + ' — файлы пишутся прямо на диск';
+    else $('dir-label').textContent = 'Папка не выбрана: файлы будут скачиваться архивом gradus-site.zip';
+  }
+  $('pick-dir').onclick = function(){
+    if (!window.showDirectoryPicker){
+      alert('Этот браузер не умеет писать на диск. Открой админку в Chrome или Edge — тогда файлы будут попадать в папку сайта сами. А пока всё будет скачиваться архивом: распакуй его в D:\\САЙТ с заменой.');
+      return;
     }
-    return d;
-  }
-  async function writePath(root, path, content){
-    var parts = path.split('/');
-    var name = parts.pop();
-    var dir = await mkdirPath(root, parts);
-    var fh = await dir.getFileHandle(name, {create: true});
-    var w = await fh.createWritable();
-    await w.write(content);
-    await w.close();
-  }
-  async function readBlobAsU8(blob){
-    var buf = await blob.arrayBuffer();
-    return new Uint8Array(buf);
-  }
-
-  function updateDirStatus(){
-    var st = $('dir-status'), btn = $('dir-connect');
-    if (siteDir){
-      st.textContent = 'Папка подключена: ' + siteDir.name + '. Публикация пишет файлы прямо на диск.';
-      btn.textContent = 'Сменить папку';
-    } else if (!hasFS()){
-      st.textContent = 'Этот браузер не умеет писать на диск напрямую. Кнопки публикации будут скачивать zip-архив — откройте админку в Chrome или Edge.';
-      btn.style.display = 'none';
-    } else {
-      st.textContent = 'Папка не подключена. Выберите D:\\САЙТ один раз — дальше всё запишется само.';
-      btn.textContent = 'Выбрать папку сайта';
-    }
-  }
-
-  $('dir-connect').onclick = async function(){
-    if (!hasFS()) return;
-    try{
-      if (siteDir){
-        siteDir = await window.showDirectoryPicker({mode:'readwrite'});
-        await idbSet('siteDir', siteDir);
-      } else {
-        var stored = await idbGet('siteDir');
-        if (stored){
-          var p = await stored.requestPermission({mode:'readwrite'});
-          if (p === 'granted'){ siteDir = stored; }
-          else {
-            siteDir = await window.showDirectoryPicker({mode:'readwrite'});
-            await idbSet('siteDir', siteDir);
-          }
-        } else {
-          siteDir = await window.showDirectoryPicker({mode:'readwrite'});
-          await idbSet('siteDir', siteDir);
-        }
-      }
-    }catch(e){
-      if (e && e.name !== 'AbortError') alert('Не удалось подключить папку: ' + e.message);
-    }
-    updateDirStatus();
+    window.showDirectoryPicker({mode:'readwrite'}).then(function(h){
+      dirHandle = h;
+      return idbSet('siteDir', h).then(function(){
+        setDirLabel();
+        showStatus('a-status', 'ok', 'Папка подключена: ' + h.name + '. Можно публиковать.');
+      });
+    }).catch(function(e){ if (e && e.name !== 'AbortError') console.log(e); });
   };
+  (function(){
+    idbGet('siteDir').then(function(h){
+      if (!h) return;
+      return h.queryPermission({mode:'readwrite'}).then(function(p){
+        if (p === 'granted'){ dirHandle = h; setDirLabel(); }
+        else {
+          dirLabelPending = h;
+          $('dir-label').textContent = 'Папка ' + h.name + ' найдена — нажми «Выбрать папку сайта» и укажи её же';
+        }
+      });
+    }).catch(function(){});
+  })();
+  var dirLabelPending = null;
 
   /* ---------- слаг ---------- */
   var TRANSLIT = {'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'c','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};
@@ -219,54 +191,58 @@
     return s.replace(/-+/g,'-').replace(/^-+|-+$/g,'');
   }
   var slugTouched = false;
-  function updateAddr(){
-    var slug = $('a-slug').value.trim();
-    $('a-addr').textContent = slug ? ('Адрес статьи: gradusnews.github.io/news/' + slug + '/') : 'Адрес статьи появится, когда будет заголовок или ссылка.';
-  }
   $('a-title').addEventListener('input', function(){
     if (!slugTouched) $('a-slug').value = slugify(this.value);
-    updateAddr();
+    updateUrlPreview();
   });
   $('a-slug').addEventListener('input', function(){
     slugTouched = true;
-    this.value = slugify(this.value);
-    updateAddr();
+    var v = this.value.toLowerCase().replace(/[^a-z-]/g,'-');
+    if (v !== this.value) this.value = v;
+    updateUrlPreview();
   });
+  $('a-slug').addEventListener('blur', function(){
+    this.value = this.value.replace(/-+/g,'-').replace(/^-+|-+$/g,'');
+    updateUrlPreview();
+  });
+  function updateUrlPreview(){
+    var s = ($('a-slug').value || '').replace(/-+/g,'-').replace(/^-+|-+$/g,'');
+    var el = $('a-url');
+    if (s){
+      el.innerHTML = 'Адрес статьи: <b>' + SITE + '/news/' + esc(s) + '/</b>';
+      el.className = 'url-preview ok';
+    } else {
+      el.textContent = 'Впиши заголовок — адрес статьи появится здесь';
+      el.className = 'url-preview';
+    }
+  }
 
-  /* ---------- даты и картинки ---------- */
+  /* ---------- утилиты ---------- */
   var CAT_IMG = {'ЧП':'Градус_чп.png','Криминал':'Градус_криминал.png','ДТП':'Градус_дтп.png','Пожары':'Градус_пожар.png','Катастрофы':'Градус_катастрофа.png'};
   function normImg(v, cat){
     v = (v || '').trim();
     if (!v) return '/img/' + (CAT_IMG[cat] || CAT_IMG['Криминал']);
     if (/^https?:\/\//i.test(v)) return v;
-    v = v.replace(/^[.\/]+/, '');
-    return '/' + v;
+    return '/' + String(v).replace(/^[.\/]+/, '');
   }
-  function sanitizeFileName(n){
-    return n.replace(/[\\/:*?"<>|]/g,'_').replace(/\s+/g,'_');
-  }
-
   var MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   function fmtShort(iso){
     var d = new Date(iso);
     if (isNaN(d)) return '';
-    return d.getDate() + ' ' + MONTHS[d.getMonth()] + ', ' +
-      ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    return d.getDate() + ' ' + MONTHS[d.getMonth()] + ', ' + ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
   }
   function fmtFull(iso){
     var d = new Date(iso);
     if (isNaN(d)) return '';
-    return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() + ', ' +
-      ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() + ', ' + ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
   }
-  function nowISO(){
-    var d = new Date();
-    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-    return d.toISOString().slice(0, 16);
+  function showStatus(id, cls, msg){
+    var el = $(id);
+    el.className = 'status ' + cls;
+    el.textContent = msg;
   }
-  function setNow(){ $('a-date').value = nowISO(); }
-
-  function downloadBlob(name, blob){
+  function download(name, content){
+    var blob = new Blob(['\ufeff' + content], {type:'text/html;charset=utf-8'});
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = name;
@@ -274,73 +250,102 @@
     a.click();
     document.body.removeChild(a);
   }
-  function download(name, content){
-    downloadBlob(name, new Blob(['\ufeff' + content], {type: 'text/html;charset=utf-8'}));
-  }
 
-  /* ---------- zip без библиотек (запасной путь) ---------- */
-  var CRC_TABLE = (function(){
-    var t = [], c, n, k;
-    for (n = 0; n < 256; n++){
+  /* ---------- запись на диск или zip ---------- */
+  async function writeFile(path, data){
+    var parts = path.split('/');
+    var name = parts.pop();
+    var dir = dirHandle;
+    for (var i = 0; i < parts.length; i++){
+      if (parts[i]) dir = await dir.getDirectoryHandle(parts[i], {create:true});
+    }
+    var fh = await dir.getFileHandle(name, {create:true});
+    var w = await fh.createWritable();
+    await w.write(data);
+    await w.close();
+  }
+  var CRCT = (function(){
+    var t = [], c;
+    for (var n = 0; n < 256; n++){
       c = n;
-      for (k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-      t[n] = c;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
     }
     return t;
   })();
   function crc32(u8){
     var c = 0xFFFFFFFF;
-    for (var i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+    for (var i = 0; i < u8.length; i++) c = CRCT[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
     return (c ^ 0xFFFFFFFF) >>> 0;
   }
-  function buildZip(items){
-    var enc = new TextEncoder();
+  function makeZip(files){
     var chunks = [], central = [], offset = 0;
-    items.forEach(function(f){
-      var nameBytes = enc.encode(f.name);
+    files.forEach(function(f){
+      var nameU8 = enc.encode(f.name);
       var crc = crc32(f.data);
-      var h = new DataView(new ArrayBuffer(30));
-      h.setUint32(0, 0x04034b50, true);
-      h.setUint16(4, 20, true);
-      h.setUint16(6, 0x0800, true);
-      h.setUint16(8, 0, true);
-      h.setUint16(10, 0, true); h.setUint16(12, 0, true);
-      h.setUint32(14, crc, true);
-      h.setUint32(18, f.data.length, true);
-      h.setUint32(22, f.data.length, true);
-      h.setUint16(26, nameBytes.length, true);
-      h.setUint16(28, 0, true);
-      chunks.push(new Uint8Array(h.buffer), nameBytes, f.data);
-      central.push({name: nameBytes, crc: crc, size: f.data.length, offset: offset});
-      offset += 30 + nameBytes.length + f.data.length;
+      var lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true);
+      lh.setUint16(4, 20, true); lh.setUint16(6, 0, true);
+      lh.setUint16(8, 0, true); lh.setUint16(10, 0, true); lh.setUint16(12, 0, true);
+      lh.setUint32(14, crc, true);
+      lh.setUint32(18, f.data.length, true);
+      lh.setUint32(22, f.data.length, true);
+      lh.setUint16(26, nameU8.length, true);
+      lh.setUint16(28, 0, true);
+      chunks.push(new Uint8Array(lh.buffer), nameU8, f.data);
+      var ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true);
+      ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+      ch.setUint16(8, 0, true); ch.setUint16(10, 0, true);
+      ch.setUint16(12, 0, true); ch.setUint16(14, 0, true);
+      ch.setUint32(16, crc, true);
+      ch.setUint32(20, f.data.length, true);
+      ch.setUint32(24, f.data.length, true);
+      ch.setUint16(28, nameU8.length, true);
+      ch.setUint16(30, 0, true); ch.setUint16(32, 0, true);
+      ch.setUint16(34, 0, true); ch.setUint16(36, 0, true);
+      ch.setUint32(38, 0, true);
+      ch.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch.buffer), nameU8);
+      offset += 30 + nameU8.length + f.data.length;
     });
-    var centralSize = 0, centralChunks = [];
-    central.forEach(function(c){
-      var h = new DataView(new ArrayBuffer(46));
-      h.setUint32(0, 0x02014b50, true);
-      h.setUint16(4, 20, true); h.setUint16(6, 20, true);
-      h.setUint16(8, 0x0800, true);
-      h.setUint16(12, 0, true); h.setUint16(14, 0, true);
-      h.setUint32(16, c.crc, true);
-      h.setUint32(20, c.size, true); h.setUint32(24, c.size, true);
-      h.setUint16(28, c.name.length, true);
-      h.setUint32(42, c.offset, true);
-      centralChunks.push(new Uint8Array(h.buffer), c.name);
-      centralSize += 46 + c.name.length;
-    });
-    var end = new DataView(new ArrayBuffer(22));
-    end.setUint32(0, 0x06054b50, true);
-    end.setUint16(8, central.length, true); end.setUint16(10, central.length, true);
-    end.setUint32(12, centralSize, true); end.setUint32(16, offset, true);
-    chunks.push.apply(chunks, centralChunks);
-    chunks.push(new Uint8Array(end.buffer));
-    return new Blob(chunks, {type: 'application/zip'});
+    var cdSize = central.reduce(function(s, c){ return s + c.length; }, 0);
+    var eocd = new DataView(new ArrayBuffer(22));
+    eocd.setUint32(0, 0x06054b50, true);
+    eocd.setUint16(8, files.length, true);
+    eocd.setUint16(10, files.length, true);
+    eocd.setUint32(12, cdSize, true);
+    eocd.setUint32(16, offset, true);
+    var all = chunks.concat(central, [new Uint8Array(eocd.buffer)]);
+    var total = all.reduce(function(s, c){ return s + c.length; }, 0);
+    var out = new Uint8Array(total), pos = 0;
+    all.forEach(function(c){ out.set(c, pos); pos += c.length; });
+    return out;
+  }
+  function downloadBin(name, u8){
+    var blob = new Blob([u8], {type:'application/zip'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+  async function publishFiles(files){
+    if (dirHandle){
+      for (var i = 0; i < files.length; i++){
+        await writeFile(files[i].name, files[i].data);
+      }
+      return 'dir';
+    }
+    downloadBin('gradus-site.zip', makeZip(files));
+    return 'zip';
   }
 
-  /* ---------- шаблоны страниц ---------- */
+  /* ---------- шаблон статьи ---------- */
   function buildArticle(a){
-    var canon = 'https://gradusnews.github.io/news/' + a.slug + '/';
-    var absImg = /^https?:\/\//i.test(a.image) ? a.image : 'https://gradusnews.github.io' + a.image;
+    var canon = SITE + '/news/' + a.slug + '/';
+    var absImg = /^https?:\/\//i.test(a.image) ? a.image : SITE + a.image;
     var paras = a.text.split(/\n\s*\n/).map(function(p){
       return '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>';
     }).join('\n');
@@ -384,7 +389,7 @@
       + '"datePublished":"' + a.dateISO + ':00+03:00",'
       + '"dateModified":"' + a.dateISO + ':00+03:00",'
       + '"mainEntityOfPage":"' + canon + '",'
-      + '"publisher":{"@type":"NewsMediaOrganization","name":"ГРАДУС","logo":{"@type":"ImageObject","url":"https://gradusnews.github.io/img/logo.svg"}}}'
+      + '"publisher":{"@type":"NewsMediaOrganization","name":"ГРАДУС","logo":{"@type":"ImageObject","url":"' + SITE + '/img/logo.svg"}}}'
       + '<\/script>\n'
       + '</head>\n<body>\n'
       + '<header class="site-header"><div class="container header-top">'
@@ -402,12 +407,13 @@
       + '</main>\n</body>\n</html>';
   }
 
+  /* ---------- главная ---------- */
   function cardLead(a){
     return '<article class="news-card news-card--lead">'
       + '<a href="/news/' + a.slug + '/" class="news-card__link">'
       + '<figure class="news-card__media"><img src="' + a.image + '" alt="' + esc(a.title) + '" loading="eager" fetchpriority="high"></figure>'
       + '<div class="news-card__body">'
-      + '<span class="news-card__badge news-card__badge--urgent">Срочно</span>'
+      + '<span class="news-card__badge">Срочно</span>'
       + '<h2 class="news-card__title">' + esc(a.title) + '</h2>'
       + '<p class="news-card__excerpt">' + esc(a.description) + '</p>'
       + '<footer class="news-card__meta"><time datetime="' + a.dateISO + ':00+03:00">' + fmtShort(a.dateISO) + '</time>'
@@ -435,42 +441,23 @@
       + '<span class="news-card__category">' + esc(a.category) + '</span></footer>'
       + '</div></a></article>';
   }
-
   function sortArts(arts){
     return arts.slice().sort(function(a, b){ return b.dateISO < a.dateISO ? -1 : 1; });
   }
-
-  function buildIndex(arts, ticker){
-    if (!arts.length) return null;
-    arts = sortArts(arts);
-    if (!ticker.length) ticker = [{text: arts[0].title, slug: arts[0].slug}];
-    var tickerHtml = ticker.map(function(t){
-      var href = t.slug ? '/news/' + t.slug + '/' : '/';
-      return '<li><a href="' + href + '">' + esc(t.text) + '</a></li>';
-    }).join('\n');
-
-    var lead = arts[0];
-    var grid = arts.slice(1, 4);
-    var feed = arts.slice(4, 9);
-    var more = arts.length > 9;
-    var popular = arts.slice(0, 5);
-
-    var today = new Date();
-    var dayName = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'][today.getDay()];
-
+  function pageChrome(title, desc, body, ogImg){
     return '<!DOCTYPE html>\n<html lang="ru">\n<head>\n'
       + '<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
-      + '<title>ГРАДУС — новости происшествий и криминала</title>\n'
-      + '<meta name="description" content="ГРАДУС — оперативные новости происшествий: ДТП, пожары, криминал, ЧП.">\n'
+      + '<title>' + title + '</title>\n'
+      + '<meta name="description" content="' + desc + '">\n'
       + '<meta name="theme-color" content="#c8102e">\n'
-      + '<link rel="canonical" href="https://gradusnews.github.io">\n'
+      + '<link rel="canonical" href="' + ogImg.canon + '">\n'
       + '<meta property="og:type" content="website">\n'
       + '<meta property="og:site_name" content="ГРАДУС">\n'
       + '<meta property="og:locale" content="ru_RU">\n'
-      + '<meta property="og:url" content="https://gradusnews.github.io">\n'
-      + '<meta property="og:title" content="ГРАДУС — новости происшествий и криминала">\n'
-      + '<meta property="og:description" content="Оперативные новости происшествий: ДТП, пожары, криминал, ЧП.">\n'
-      + '<meta property="og:image" content="https://gradusnews.github.io' + lead.image + '">\n'
+      + '<meta property="og:url" content="' + ogImg.canon + '">\n'
+      + '<meta property="og:title" content="' + title + '">\n'
+      + '<meta property="og:description" content="' + desc + '">\n'
+      + '<meta property="og:image" content="' + ogImg.img + '">\n'
       + '<style>\n'
       + '*{box-sizing:border-box}\n'
       + 'body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1a1c20;background:#f5f6f8}\n'
@@ -480,11 +467,11 @@
       + '.container{max-width:1080px;margin:0 auto;padding:0 16px}\n'
       + '.site-header{background:#fff;border-bottom:3px solid #c8102e}\n'
       + '.header-top{display:flex;align-items:center;gap:20px;padding:12px 16px;flex-wrap:wrap}\n'
-      + '.logo{display:flex;align-items:center;gap:10px;font-weight:bold;font-size:22px;color:#c8102e}\n'
+      + '.logo{font-weight:bold;font-size:22px;color:#c8102e}\n'
       + '.header-date{color:#5b6270;font-size:14px}\n'
-      + '.nav-menu{display:flex;gap:14px}\n'
-      + '.main-nav a{font-weight:bold}\n'
+      + '.main-nav a{font-weight:bold;font-size:14px}\n'
       + '.main-nav a[aria-current]{color:#c8102e}\n'
+      + '.nav-menu{display:flex;gap:14px}\n'
       + '.ticker{display:flex;align-items:center;background:#1a1c20;overflow:hidden}\n'
       + '.ticker-label{background:#c8102e;padding:8px 14px;font-weight:bold;white-space:nowrap;color:#fff;flex:0 0 auto}\n'
       + '.ticker-list{display:flex;gap:28px;padding-left:20px;white-space:nowrap;animation:tickerMove 40s linear infinite}\n'
@@ -512,25 +499,45 @@
       + '.widget-title{margin:0 0 10px;font-size:16px}\n'
       + '.widget-list li{padding:6px 0;border-bottom:1px solid #e3e5e9}\n'
       + '.social-list li{padding:4px 0}\n'
-      + '.more-wrap{text-align:center;margin-top:18px}\n'
-      + '.btn-more{display:inline-block;background:#c8102e;color:#fff;font-weight:bold;padding:10px 26px;border-radius:6px}\n'
+      + '.more-wrap{text-align:center;margin:22px 0}\n'
+      + '.more-btn{display:inline-block;background:#c8102e;color:#fff;font-weight:bold;padding:12px 28px;border-radius:6px}\n'
       + '.site-footer{background:#1a1c20;color:#cfd2d8;margin-top:30px;padding:24px 0;font-size:14px}\n'
       + '.site-footer a{color:#fff}\n'
       + '.footer-bottom{border-top:1px solid #33363d;margin-top:16px;padding-top:12px;color:#8a8f99;font-size:12px}\n'
       + '</style>\n</head>\n<body>\n'
       + '<header class="site-header" role="banner"><div class="header-top container">'
       + '<a href="/" class="logo" aria-label="ГРАДУС — на главную">ГРАДУС</a>'
-      + '<div class="header-date">' + dayName + ', ' + today.getDate() + ' ' + MONTHS[today.getMonth()] + ' ' + today.getFullYear() + '</div>'
+      + '<div class="header-date">' + ogImg.dateStr + '</div>'
       + '<nav class="main-nav" aria-label="Основная навигация"><ul class="nav-menu">'
       + '<li><a href="/" aria-current="page">Главная</a></li>'
       + '<li><a href="/news/all/">Все новости</a></li>'
       + '</ul></nav></div></header>\n'
       + '<div class="ticker" role="region" aria-label="Экстренные новости">'
       + '<span class="ticker-label">Экстренно</span>'
-      + '<ol class="ticker-list">\n' + tickerHtml + '\n</ol>\n</div>\n'
-      + '<main id="main-content" class="container">\n'
+      + '<ol class="ticker-list">\n' + ogImg.tickerHtml + '\n</ol>\n</div>\n'
+      + body
+      + '<footer class="site-footer" role="contentinfo"><div class="container">'
+      + '<p><strong>ГРАДУС</strong> — новостное издание о происшествиях и криминале. Работаем круглосуточно.</p>'
+      + '<p>Прислать новость: <a href="mailto:gradusnews@inbox.ru">gradusnews@inbox.ru</a></p>'
+      + '<div class="footer-bottom">&copy; 2024–2026 ГРАДУС. Все права защищены. При копировании обязательна ссылка на источник.</div>'
+      + '</div></footer>\n</body>\n</html>';
+  }
+  function tickerHtmlOf(arts, ticker){
+    if (!ticker.length && arts.length) ticker = [{text: arts[0].title, slug: arts[0].slug}];
+    return ticker.map(function(t){
+      var href = t.slug ? '/news/' + t.slug + '/' : '/';
+      return '<li><a href="' + href + '">' + esc(t.text) + '</a></li>';
+    }).join('\n');
+  }
+  function buildIndexPage(arts, ticker){
+    if (!arts.length) return null;
+    var s = sortArts(arts);
+    var lead = s[0], grid = s.slice(1, 4), feed = s.slice(4), popular = s.slice(0, 5);
+    var today = new Date();
+    var dayName = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'][today.getDay()];
+    var body = '<main id="main-content" class="container">\n'
       + '<section class="section-hero" aria-labelledby="hero-title">'
-      + '<h1 id="hero-title" class="visually-hidden" style="position:absolute;left:-9999px">ГРАДУС — новости происшествий</h1>'
+      + '<h1 id="hero-title" style="position:absolute;left:-9999px">ГРАДУС — новости происшествий</h1>'
       + cardLead(lead)
       + (grid.length ? '<div class="hero-grid" aria-label="Свежие новости">' + grid.map(cardSmall).join('\n') + '</div>' : '')
       + '</section>\n'
@@ -538,7 +545,7 @@
       + '<section class="section-feed" aria-labelledby="feed-title">'
       + '<h2 id="feed-title" class="section-title">Последние новости</h2>'
       + (feed.length ? feed.map(cardRow).join('\n') : '<p style="color:#5b6270">Новых заметок пока нет — они появятся здесь автоматически.</p>')
-      + (more ? '<div class="more-wrap"><a class="btn-more" href="/news/all/">Ещё новости</a></div>' : '')
+      + (s.length > 6 ? '<div class="more-wrap"><a class="more-btn" href="/news/all/">Ещё новости</a></div>' : '')
       + '</section>\n'
       + '<aside class="sidebar" aria-label="Боковая колонка">'
       + '<section class="widget" aria-labelledby="widget-popular">'
@@ -553,53 +560,102 @@
       + '<li><a href="https://t.me/gradus_news" rel="noopener nofollow" target="_blank">Telegram</a></li>'
       + '<li><a href="https://vk.ru/gradus_chp" rel="noopener nofollow" target="_blank">ВКонтакте</a></li>'
       + '</ul></section>'
-      + '</aside>\n</div>\n</main>\n'
-      + '<footer class="site-footer" role="contentinfo"><div class="container">'
-      + '<p><strong>ГРАДУС</strong> — новостное издание о происшествиях и криминале. Работаем круглосуточно.</p>'
-      + '<p>Прислать новость: <a href="mailto:gradusnews@inbox.ru">gradusnews@inbox.ru</a></p>'
-      + '<div class="footer-bottom">&copy; 2024–2026 ГРАДУС. Все права защищены. При копировании обязательна ссылка на источник.</div>'
-      + '</div></footer>\n</body>\n</html>';
+      + '</aside>\n</div>\n</main>\n';
+    return pageChrome('ГРАДУС — новости происшествий и криминала',
+      'ГРАДУС — оперативные новости происшествий: ДТП, пожары, криминал, ЧП.',
+      body,
+      {canon: SITE, img: SITE + lead.image, dateStr: dayName + ', ' + today.getDate() + ' ' + MONTHS[today.getMonth()] + ' ' + today.getFullYear(), tickerHtml: tickerHtmlOf(s, ticker)});
+  }
+  function buildAllPage(arts, ticker){
+    if (!arts.length) return null;
+    var s = sortArts(arts);
+    var body = '<main id="main-content" class="container">\n'
+      + '<section style="margin-top:20px">'
+      + '<h1 class="section-title">Все новости</h1>'
+      + s.map(cardRow).join('\n')
+      + '</section>\n</main>\n';
+    var today = new Date();
+    return pageChrome('Все новости — ГРАДУС',
+      'Все новости ГРАДУС: происшествия, криминал, ДТП, пожары.',
+      body,
+      {canon: SITE + '/news/all/', img: SITE + s[0].image, dateStr: today.getDate() + ' ' + MONTHS[today.getMonth()] + ' ' + today.getFullYear(), tickerHtml: tickerHtmlOf(s, ticker)});
+  }
+  function buildSiteFiles(arts, ticker, extraImage){
+    var files = [];
+    sortArts(arts).forEach(function(a){
+      files.push({name: 'news/' + a.slug + '/index.html', data: enc.encode(buildArticle(a))});
+    });
+    var idx = buildIndexPage(arts, ticker);
+    var all = buildAllPage(arts, ticker);
+    if (idx) files.push({name: 'index.html', data: enc.encode(idx)});
+    if (all) files.push({name: 'news/all/index.html', data: enc.encode(all)});
+    if (extraImage) files.push(extraImage);
+    return files;
   }
 
-  function buildAllPage(arts){
-    arts = sortArts(arts);
-    return '<!DOCTYPE html>\n<html lang="ru">\n<head>\n'
-      + '<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
-      + '<title>Все новости — ГРАДУС</title>\n'
-      + '<meta name="description" content="Все новости ГРАДУС: происшествия, ДТП, пожары, криминал.">\n'
-      + '<meta name="theme-color" content="#c8102e">\n'
-      + '<link rel="canonical" href="https://gradusnews.github.io/news/all/">\n'
-      + '<style>\n'
-      + 'body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1a1c20;background:#f5f6f8}\n'
-      + 'a{color:inherit;text-decoration:none}\n'
-      + 'img{display:block;max-width:100%}\n'
-      + 'ul{margin:0;padding:0;list-style:none}\n'
-      + '.container{max-width:1080px;margin:0 auto;padding:0 16px}\n'
-      + '.site-header{background:#fff;border-bottom:3px solid #c8102e}\n'
-      + '.header-top{display:flex;align-items:center;gap:20px;padding:12px 16px;flex-wrap:wrap}\n'
-      + '.logo{font-weight:bold;font-size:22px;color:#c8102e}\n'
-      + '.main-nav a{font-weight:bold;font-size:14px}\n'
-      + '.section-title{font-size:24px;border-left:4px solid #c8102e;padding-left:10px;margin:24px 0 16px}\n'
-      + '.news-card{background:#fff;border:1px solid #e3e5e9;border-radius:10px;overflow:hidden;display:block;margin-bottom:14px}\n'
-      + '.news-card--row{display:flex;gap:12px}\n'
-      + '.news-card__media{flex:0 0 160px}\n'
-      + '.news-card__media img{width:160px;height:90px;object-fit:cover}\n'
-      + '.news-card__body{padding:10px 14px}\n'
-      + '.news-card__title{margin:0 0 4px;font-size:17px;line-height:1.3}\n'
-      + '.news-card__excerpt{color:#5b6270;margin:0 0 6px}\n'
-      + '.news-card__meta{display:flex;gap:10px;color:#5b6270;font-size:13px}\n'
-      + '.news-card__category{color:#c8102e;font-weight:bold}\n'
-      + '.site-footer{border-top:1px solid #e3e5e9;color:#5b6270;font-size:13px;padding:16px 0;margin:24px 0}\n'
-      + '</style>\n</head>\n<body>\n'
-      + '<header class="site-header"><div class="container header-top">'
-      + '<a class="logo" href="/">ГРАДУС</a>'
-      + '<nav class="main-nav"><a href="/">Главная</a></nav>'
-      + '</div></header>\n'
-      + '<main class="container">\n'
-      + '<h1 class="section-title">Все новости</h1>\n'
-      + (arts.length ? arts.map(cardRow).join('\n') : '<p>Статей пока нет.</p>')
-      + '<footer class="site-footer">&copy; ГРАДУС. При копировании обязательна ссылка на источник.</footer>'
-      + '</main>\n</body>\n</html>';
+  /* ---------- публикация ---------- */
+  var imgFile = null;
+  $('a-imgfile').addEventListener('change', function(){
+    imgFile = this.files[0] || null;
+  });
+  $('a-publish').onclick = function(){
+    var title = $('a-title').value.trim();
+    var text = $('a-text').value.trim();
+    if (!title || !text){ showStatus('a-status','err','Заполни хотя бы заголовок и текст статьи.'); return; }
+    var slug = ($('a-slug').value || '').replace(/-+/g,'-').replace(/^-+|-+$/g,'') || slugify(title);
+    if (!slug){ showStatus('a-status','err','Из заголовка не получилось собрать ссылку — впиши её в поле «Ссылка статьи» латиницей.'); return; }
+    var cat = $('a-cat').value;
+    var a = {
+      title: title,
+      category: cat,
+      image: normImg($('a-img').value, cat),
+      description: ($('a-desc').value || '').trim() || title,
+      dateISO: $('a-date').value || new Date().toISOString().slice(0,16),
+      text: text,
+      slug: slug
+    };
+    var arts = load(LS_ART, []);
+    var idx = arts.findIndex(function(x){ return x.slug === a.slug; });
+    if (idx >= 0) arts[idx] = a; else arts.push(a);
+    save(LS_ART, arts);
+    var files = buildSiteFiles(arts, readTicker(), null);
+    var after = [];
+    publishFiles(files).then(function(mode){
+      if (imgFile){
+        return imgFile.arrayBuffer().then(function(buf){
+          var imgFiles = [{name: 'img/' + imgFile.name, data: new Uint8Array(buf)}];
+          return publishFiles(imgFiles).then(function(){ return mode; });
+        });
+      }
+      return mode;
+    }).then(function(mode){
+      refreshList();
+      if (mode === 'dir'){
+        showStatus('a-status','ok','Готово! Опубликовано: news/' + slug + '/ — папка и файлы записаны на диск, главная и «Все новости» пересобраны. Адрес статьи: ' + SITE + '/news/' + slug + '/. Теперь: VS Code → плюсик → комментарий → галочка → Sync Changes.');
+      } else {
+        showStatus('a-status','ok','Скачан архив gradus-site.zip: внутри вся структура сайта. Распакуй его целиком в D:\\САЙТ с заменой, затем VS Code → плюсик → Sync Changes. Для записи прямо на диск открой админку в Chrome или Edge.');
+      }
+    }).catch(function(e){
+      showStatus('a-status','err','Не удалось записать файлы: ' + (e && e.message ? e.message : e) + '. Проверь, что папка выбрана и браузер не блокирует запись.');
+    });
+  };
+  $('a-clear').onclick = function(){
+    slugTouched = false;
+    $('a-title').value = '';
+    $('a-slug').value = '';
+    $('a-img').value = '';
+    $('a-desc').value = '';
+    $('a-text').value = '';
+    $('a-cat').value = 'Криминал';
+    $('a-imgfile').value = '';
+    imgFile = null;
+    setNow();
+    updateUrlPreview();
+  };
+  function setNow(){
+    var d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    $('a-date').value = d.toISOString().slice(0,16);
   }
 
   /* ---------- список статей ---------- */
@@ -609,27 +665,27 @@
     ul.innerHTML = '';
     arts.forEach(function(a, i){
       var li = document.createElement('li');
-      var wrap = document.createElement('div');
-      var span = document.createElement('div');
-      span.textContent = a.title + ' (' + fmtShort(a.dateISO) + ')';
-      var path = document.createElement('div');
-      path.className = 'path';
-      path.textContent = 'news/' + a.slug + '/index.html';
-      wrap.appendChild(span);
-      wrap.appendChild(path);
+      var main = document.createElement('div');
+      main.className = 'li-main';
+      var t = document.createElement('div');
+      t.className = 'li-title';
+      t.textContent = a.title + ' (' + fmtShort(a.dateISO) + ')';
+      var p = document.createElement('div');
+      p.className = 'li-path';
+      p.textContent = SITE + '/news/' + a.slug + '/';
+      main.appendChild(t); main.appendChild(p);
       var del = document.createElement('button');
       del.className = 'del';
       del.textContent = 'Удалить';
       del.onclick = function(e){
         e.stopPropagation();
-        if (confirm('Удалить статью из списка? Главная обновится, файл на диске удалите сами.')){
+        if (confirm('Удалить статью из списка? Сам файл на сайте удалится только руками: news/' + a.slug + '/')){
           arts.splice(i, 1);
           save(LS_ART, arts);
           refreshList();
-          if (siteDir && arts.length) regenerateSite();
         }
       };
-      li.appendChild(wrap);
+      li.appendChild(main);
       li.appendChild(del);
       li.onclick = function(){
         slugTouched = true;
@@ -640,13 +696,39 @@
         $('a-desc').value = a.description;
         $('a-text').value = a.text;
         $('a-date').value = a.dateISO;
-        updateAddr();
-        window.scrollTo({top: 0, behavior: 'smooth'});
+        updateUrlPreview();
+        window.scrollTo({top:0, behavior:'smooth'});
       };
       ul.appendChild(li);
     });
     refreshTickerSelects();
   }
+
+  /* ---------- резервная копия ---------- */
+  $('b-backup').onclick = function(){
+    var data = JSON.stringify({articles: load(LS_ART, []), ticker: load(LS_TICK, [])});
+    var blob = new Blob([data], {type:'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'gradus-backup.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+  $('b-restore-btn').onclick = function(){ $('b-restore').click(); };
+  $('b-restore').addEventListener('change', function(){
+    var f = this.files[0];
+    if (!f) return;
+    f.text().then(function(txt){
+      var d = JSON.parse(txt);
+      if (d.articles) save(LS_ART, d.articles);
+      if (d.ticker) save(LS_TICK, d.ticker);
+      refreshList();
+      renderTickerRows();
+      showStatus('a-status','ok','Список статей и бегущая строка восстановлены.');
+    });
+    this.value = '';
+  });
 
   /* ---------- бегущая строка ---------- */
   function refreshTickerSelects(){
@@ -718,168 +800,28 @@
     save(LS_TICK, items);
     return items;
   }
-  $('t-add').onclick = function(){ addTickerRow(); persistTicker(); };
-
-  /* ---------- публикация ---------- */
-  function collectSiteFiles(){
+  function renderTickerRows(){
+    $('ticker-items').innerHTML = '';
+    var saved = load(LS_TICK, []);
+    if (saved.length) saved.forEach(addTickerRow); else addTickerRow();
+  }
+  $('t-add').onclick = function(){ addTickerRow(); };
+  $('t-gen').onclick = function(){
     var arts = load(LS_ART, []);
-    var ticker = readTicker();
-    var files = [];
-    arts.forEach(function(a){
-      files.push({name: 'news/' + a.slug + '/index.html', text: buildArticle(a)});
+    if (!arts.length){ showStatus('a-status','err','Сначала опубликуй хотя бы одну статью.'); return; }
+    publishFiles(buildSiteFiles(arts, readTicker(), null)).then(function(mode){
+      if (mode === 'dir') showStatus('a-status','ok','Главная и «Все новости» пересобраны и записаны на диск. VS Code → плюсик → Sync Changes.');
+      else showStatus('a-status','ok','Скачан архив gradus-site.zip — распакуй целиком в D:\\САЙТ с заменой, затем Sync Changes.');
+    }).catch(function(e){
+      showStatus('a-status','err','Не удалось записать: ' + (e && e.message ? e.message : e));
     });
-    var idx = buildIndex(arts, ticker);
-    if (idx) files.push({name: 'index.html', text: idx});
-    files.push({name: 'news/all/index.html', text: buildAllPage(arts)});
-    return files;
-  }
-
-  async function regenerateSite(){
-    if (!siteDir) return false;
-    var arts = load(LS_ART, []);
-    var ticker = readTicker();
-    var html = buildIndex(arts, ticker);
-    if (!html){
-      alert('Сначала опубликуйте хотя бы одну статью.');
-      return false;
-    }
-    await writePath(siteDir, 'index.html', html);
-    await writePath(siteDir, 'news/all/index.html', buildAllPage(arts));
-    return true;
-  }
-
-  async function downloadSiteZip(imgFile, imgName){
-    var files = collectSiteFiles();
-    var enc = new TextEncoder();
-    var items = files.map(function(f){
-      return {name: f.name, data: enc.encode('\ufeff' + f.text)};
-    });
-    if (imgFile){
-      items.push({name: 'img/' + imgName, data: await readBlobAsU8(imgFile)});
-    }
-    downloadBlob('gradus-site.zip', buildZip(items));
-  }
-
-  $('a-publish').onclick = async function(){
-    var title = $('a-title').value.trim();
-    var text = $('a-text').value.trim();
-    if (!title || !text){ alert('Заполните заголовок и текст статьи.'); return; }
-    var slug = ($('a-slug').value.trim() || slugify(title) || 'novost');
-    var cat = $('a-cat').value;
-    var imgFile = $('a-imgfile').files[0] || null;
-    var imgPath = $('a-img').value.trim();
-    var imgName = imgFile ? sanitizeFileName(imgFile.name) : null;
-
-    if (imgFile){
-      imgPath = '/img/' + imgName;
-    } else {
-      imgPath = normImg(imgPath, cat);
-    }
-
-    var a = {
-      title: title, slug: slug, category: cat, image: imgPath,
-      description: ($('a-desc').value || '').trim() || title,
-      dateISO: $('a-date').value || nowISO(), text: text
-    };
-    var arts = load(LS_ART, []);
-    var idx = arts.findIndex(function(x){ return x.slug === slug; });
-    if (idx >= 0) arts[idx] = a; else arts.push(a);
-    save(LS_ART, arts);
-
-    if (siteDir){
-      try{
-        if (imgFile) await writePath(siteDir, 'img/' + imgName, imgFile);
-        await writePath(siteDir, 'news/' + slug + '/index.html', buildArticle(a));
-        var ok = await regenerateSite();
-        if (ok){
-          alert('Готово! На диск записано:\n'
-            + (imgFile ? 'img/' + imgName + '\n' : '')
-            + 'news/' + slug + '/index.html\n'
-            + 'index.html (главная)\n'
-            + 'news/all/index.html\n\n'
-            + 'Остался один шаг: VS Code → плюсик → комментарий → галочка → Sync Changes.');
-          clearForm();
-        }
-      }catch(e){
-        alert('Ошибка записи на диск: ' + e.message);
-      }
-    } else {
-      await downloadSiteZip(imgFile, imgName);
-      alert('Архив gradus-site.zip скачан: внутри статья, главная и «Все новости».\nРаспакуйте в D:\\САЙТ с заменой файлов, затем VS Code → Sync Changes.\n\nСовет: откройте админку в Chrome или Edge — тогда файлы будут писаться прямо в папку без архива.');
-      clearForm();
-    }
-    refreshList();
-  };
-
-  $('a-gen').onclick = async function(){
-    if (siteDir){
-      try{
-        var ok = await regenerateSite();
-        if (ok) alert('Сайт обновлён: главная и «Все новости» перезаписаны на диске.\nОсталось: VS Code → Sync Changes.');
-      }catch(e){
-        alert('Ошибка записи: ' + e.message);
-      }
-    } else {
-      await downloadSiteZip(null, null);
-      alert('Архив скачан. Распакуйте в D:\\САЙТ с заменой.');
-    }
-  };
-
-  $('a-clear').onclick = clearForm;
-  function clearForm(){
-    slugTouched = false;
-    $('a-title').value = '';
-    $('a-slug').value = '';
-    $('a-img').value = '';
-    $('a-imgfile').value = '';
-    $('a-desc').value = '';
-    $('a-text').value = '';
-    $('a-cat').value = 'Криминал';
-    setNow();
-    updateAddr();
-  }
-
-  /* ---------- резервная копия ---------- */
-  $('bk-export').onclick = function(){
-    var data = {articles: load(LS_ART, []), ticker: load(LS_TICK, [])};
-    downloadBlob('gradus-backup.json', new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'}));
-  };
-  $('bk-import').onchange = function(){
-    var f = this.files[0];
-    if (!f) return;
-    var rd = new FileReader();
-    rd.onload = function(){
-      try{
-        var data = JSON.parse(rd.result);
-        if (data.articles) save(LS_ART, data.articles);
-        if (data.ticker) save(LS_TICK, data.ticker);
-        refreshList();
-        var t = load(LS_TICK, []);
-        $('ticker-items').innerHTML = '';
-        if (t.length) t.forEach(addTickerRow); else addTickerRow();
-        alert('Резервная копия загружена: ' + data.articles.length + ' статей.');
-      }catch(e){
-        alert('Файл не похож на резервную копию ГРАДУС.');
-      }
-    };
-    rd.readAsText(f);
-    this.value = '';
   };
 
   /* ---------- старт ---------- */
-  try{
-    var stored = await idbGet('siteDir');
-    if (stored){
-      var q = await stored.queryPermission({mode: 'readwrite'});
-      if (q === 'granted') siteDir = stored;
-    }
-  }catch(e){}
-  updateDirStatus();
   setNow();
-  var saved = load(LS_TICK, []);
-  if (saved.length) saved.forEach(addTickerRow); else addTickerRow();
+  updateUrlPreview();
+  renderTickerRows();
   refreshList();
-  updateAddr();
 })();
 </script>
 </body>
