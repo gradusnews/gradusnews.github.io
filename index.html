@@ -30,8 +30,8 @@
     <meta property="og:url" content="https://gradusnews.github.io">
     <meta property="og:title" content="ГРАДУС — новости происшествий и криминала">
     <meta property="og:description" content="Оперативные новости происшествий: ДТП, пожары, криминал, ЧП. Актуальные сводки с мест событий.">
-    <meta property="og:image" content="https://gradusnews.github.io/img/og-cover.jpg">
-    <meta property="og:image:secure_url" content="https://gradusnews.github.io/img/og-cover.jpg">
+    <meta property="og:image" content="https://gradusnews.github.io/img/Градус_криминал.png">
+    <meta property="og:image:secure_url" content="https://gradusnews.github.io/img/Градус_криминал.png">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -43,7 +43,7 @@
     <meta name="twitter:creator" content="@gradus_news">
     <meta name="twitter:title" content="ГРАДУС — новости происшествий и криминала">
     <meta name="twitter:description" content="Оперативные новости происшествий: ДТП, пожары, криминал, ЧП.">
-    <meta name="twitter:image" content="https://gradusnews.github.io/img/og-cover.jpg">
+    <meta name="twitter:image" content="https://gradusnews.github.io/img/Градус_криминал.png">
     <meta name="twitter:image:alt" content="ГРАДУС — новости происшествий">
 
     <!-- Гео-теги (регион издания) -->
@@ -77,7 +77,7 @@
           },
           "image": {
             "@type": "ImageObject",
-            "url": "https://gradusnews.github.io/img/og-cover.jpg",
+            "url": "https://gradusnews.github.io/img/Градус_криминал.png",
             "width": 1200,
             "height": 630
           },
@@ -100,13 +100,8 @@
           "name": "ГРАДУС",
           "description": "Новости происшествий и криминала",
           "publisher": { "@id": "https://gradusnews.github.io/#organization" },
-          "inLanguage": "ru-RU",
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://gradusnews.github.io/search/?q={search_term_string}"
-            },
+          "inLanguage": "ru-RU"
+          
             "query-input": "required name=search_term_string"
           }
         },
@@ -134,11 +129,12 @@
           ]
         },
         {
+          {
           "@type": "ItemList",
           "@id": "https://gradusnews.github.io/#newslist",
           "name": "Главные новости происшествий",
           "itemListOrder": "https://schema.org/ItemListOrderDescending",
-                    "numberOfItems": 1,
+          "numberOfItems": 1,
           "itemListElement": [
             {
               "@type": "ListItem",
@@ -147,6 +143,7 @@
               "name": "Сибиряк вскрыл сейф и поджёг квартиру в Петербурге"
             }
           ]
+        }
         }
       ]
     }
@@ -176,27 +173,16 @@
                 </button>
                 <ul class="nav-menu" id="nav-menu">
                     <li><a href="/" aria-current="page">Главная</a></li>
-                    <li><a href="/category/chp/">ЧП</a></li>
-                    <li><a href="/category/kriminal/">Криминал</a></li>
-                    <li><a href="/category/dtp/">ДТП</a></li>
-                    <li><a href="/category/pozhary/">Пожары</a></li>
-                    <li><a href="/about/">О нас</a></li>
-                    <li><a href="/contacts/">Контакты</a></li>
                 </ul>
             </nav>
 
-            <form class="search-form" role="search" action="/search/" method="get">
-                <label class="visually-hidden" for="site-search">Поиск по сайту</label>
-                <input type="search" id="site-search" name="q" placeholder="Поиск по сайту…">
-                <button type="submit" aria-label="Найти">Поиск</button>
-            </form>
         </div>
     </header>
 
     <!-- ===================== БЕГУЩАЯ СТРОКА ===================== -->
     <div class="ticker" role="region" aria-label="Экстренные новости">
         <span class="ticker-label">Экстренно</span>
-                <ol class="ticker-list">
+        <ol class="ticker-list">
             <li><a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</a></li>
         </ol>
     </div>
@@ -211,10 +197,10 @@
             <article class="news-card news-card--lead">
                 <a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/" class="news-card__link">
                     <figure class="news-card__media">
-                        <img src="img/Градус_криминал.png" alt="Следственные действия в квартире на 5-м Предпортовом проезде" width="1280" height="720" loading="eager" fetchpriority="high">
+                        <img src="/img/Градус_криминал.png"
+                             alt="Следственные действия в квартире на 5-м Предпортовом проезде" width="1280" height="720" loading="eager" fetchpriority="high">
                     </figure>
                     <div class="news-card__body">
-                        <span class="news-card__badge news-card__badge--urgent">Срочно</span>
                         <h2 class="news-card__title">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</h2>
                         <p class="news-card__excerpt">19-летний житель Новокузнецка вскрыл сейф болгаркой, забрал 38 тысяч рублей и устроил пожар в квартире на юге Петербурга. Задержан в тот же день.</p>
                         <footer class="news-card__meta">
@@ -225,21 +211,7 @@
                 </a>
             </article>
 
-            </section>
-
-        <!-- Категории -->
-        <section class="section-categories" aria-labelledby="categories-title">
-            <h2 id="categories-title" class="section-title">Рубрики</h2>
-            <nav aria-label="Рубрики новостей">
-                <ul class="categories-list">
-                    <li><a href="/category/chp/">ЧП</a></li>
-                    <li><a href="/category/kriminal/">Криминал</a></li>
-                    <li><a href="/category/dtp/">ДТП</a></li>
-                    <li><a href="/category/pozhary/">Пожары</a></li>
-                    <li><a href="/category/katastrofy/">Катастрофы</a></li>
-                </ul>
-            </nav>
-        </section>
+            
 
         <!-- Лента новостей + сайдбар -->
         <div class="layout-main">
@@ -262,29 +234,24 @@
                     </a>
                 </article>
 
+                
 
+                
 
+                
 
-                <a href="/news/all/" class="button-more">Все новости</a>
+                
             </section>
 
             <aside class="sidebar" aria-label="Боковая колонка">
                 <section class="widget" aria-labelledby="widget-popular">
                     <h2 id="widget-popular" class="widget-title">Читают сейчас</h2>
-                                        <ol class="widget-list">
+                    <ol class="widget-list">
                         <li><a href="/news/sibiryak-vskryl-seyf-i-podzheg-kvartiru-v-peterburge/">Сибиряк вскрыл сейф и поджёг квартиру в Петербурге</a></li>
                     </ol>
                 </section>
 
-                <section class="widget" aria-labelledby="widget-subscribe">
-                    <h2 id="widget-subscribe" class="widget-title">Подписка на сводки</h2>
-                    <form class="subscribe-form" action="/subscribe/" method="post">
-                        <label class="visually-hidden" for="email">Электронная почта</label>
-                        <input type="email" id="email" name="email" placeholder="Ваш e-mail" required>
-                        <button type="submit">Подписаться</button>
-                        <p class="subscribe-note">Нажимая кнопку, вы соглашаетесь с <a href="/privacy/">политикой конфиденциальности</a>.</p>
-                    </form>
-                </section>
+
 
                 <section class="widget" aria-labelledby="widget-social">
                     <h2 id="widget-social" class="widget-title">Мы в соцсетях</h2>
@@ -304,24 +271,7 @@
                 <p class="footer-logo">ГРАДУС</p>
                 <p>Новостное издание о происшествиях и криминале. Работаем круглосуточно.</p>
             </div>
-            <nav class="footer-col" aria-label="Разделы сайта">
-                <h3 class="footer-title">Разделы</h3>
-                <ul>
-                    <li><a href="/category/chp/">ЧП</a></li>
-                    <li><a href="/category/kriminal/">Криминал</a></li>
-                    <li><a href="/category/dtp/">ДТП</a></li>
-                    <li><a href="/category/pozhary/">Пожары</a></li>
-                </ul>
-            </nav>
-            <nav class="footer-col" aria-label="Информация">
-                <h3 class="footer-title">Информация</h3>
-                <ul>
-                    <li><a href="/about/">О редакции</a></li>
-                    <li><a href="/contacts/">Контакты</a></li>
-                    <li><a href="/privacy/">Политика конфиденциальности</a></li>
-                    <li><a href="/rss.xml">RSS</a></li>
-                </ul>
-            </nav>
+
             <div class="footer-col">
                 <h3 class="footer-title">Редакция</h3>
                 <address>
