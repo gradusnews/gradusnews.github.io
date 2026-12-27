@@ -492,7 +492,8 @@
             const a = collectForm();
             if (!validate(a)) return;
 
-            a.draft = true;
+            const existing = db.find(x => x.id === a.id);
+            a.draft = existing ? existing.draft : false;
             upsert(a);
 
             await loadAssets();
@@ -523,8 +524,8 @@
         const dateRu = fmtRu(a.date);
 
         // Оборачиваем чистый текст в абзацы, если редактор вернул строки без тегов
-        let body = a.html;
-        if (!/<(p|h2|h3|ul|ol|blockquote|img)/i.test(body)) {
+        let body = (a.html || '').trim();
+        if (body && !/<[a-z][^>]*>/i.test(body)) {
             body = body.split(/\n{2,}/).map(p => '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>').join('\n');
         }
 
@@ -846,8 +847,8 @@ ${body}
                              alt="${esc(lead.title)}" width="1280" height="720" loading="eager" fetchpriority="high">
                     </figure>
                     <div class="news-card__body">
-                        <span class="news-card__badge news-card__badge--urgent">Срочно</span>
-                        <h2 class="news-card__title">${esc(lead.title)}</h2>
+                                            ${lead.urgent ? '<span class="news-card__badge news-card__badge--urgent">Срочно</span>' : ''}
+                    <h2 class="news-card__title">${esc(lead.title)}</h2>
                         <p class="news-card__excerpt">${esc(lead.excerpt || lead.description)}</p>
                         <footer class="news-card__meta">
                             <time datetime="${esc(lead.date)}">${esc(fmtRu(lead.date))}</time>
