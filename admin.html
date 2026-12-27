@@ -247,11 +247,19 @@ function nowHm() {
 function loadDb() { try { return JSON.parse(localStorage.getItem(DB) || '[]'); } catch (e) { return []; } }
 function saveDb(list) { localStorage.setItem(DB, JSON.stringify(list)); }
 
+function normImg(v) {
+var s = String(v || '').trim().replace(/\\/g, '/');
+if (!s) return '';
+if (/^https?:\/\//i.test(s)) return s;
+if (s.charAt(0) !== '/') s = '/' + s;
+return s;
+}
+
 function collect() {
     return {
         title: $('f-title').value.trim(),
         category: $('f-category').value,
-        img: $('f-img').value.trim(),
+        img: normImg($('f-img').value),
         desc: $('f-desc').value.trim(),
         urgent: $('f-urgent').checked,
         body: $('f-body').value
