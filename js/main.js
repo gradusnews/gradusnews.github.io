@@ -343,6 +343,60 @@
         });
     }
 
+/* ============================================================
+   9. КНОПКА «ВСЕ НОВОСТИ» — подгрузка партий на главной
+   ============================================================ */
+
+// Демо-данные. Потом сюда добавишь реальные новости.
+// timeText — как показывать, datetime — для атрибута time.
+const MORE_NEWS = [
+    { href: '/news/demo-9/',  title: 'Демо-заголовок девятой новости',   excerpt: 'Короткий анонс новости в ленте — до двух строк.', timeText: '26 декабря, 19:40', datetime: '2026-12-26T19:40:00+03:00', category: 'ЧП' },
+    { href: '/news/demo-10/', title: 'Демо-заголовок десятой новости',   excerpt: 'Короткий анонс новости в ленты — до двух строк.', timeText: '26 декабря, 18:05', datetime: '2026-12-26T18:05:00+03:00', category: 'Криминал' },
+    { href: '/news/demo-11/', title: 'Демо-заголовок одиннадцатой новости', excerpt: 'Короткий анонс новости в ленте — до двух строк.', timeText: '26 декабря, 16:30', datetime: '2026-12-26T16:30:00+03:00', category: 'ДТП' },
+    { href: '/news/demo-12/', title: 'Демо-заголовок двенадцатой новости', excerpt: 'Короткий анонс новости в ленте — до двух строк.', timeText: '26 декабря, 14:15', datetime: '2026-12-26T14:15:00+03:00', category: 'Пожары' }
+];
+
+const BATCH_SIZE = 4; // сколько карточек добавлять за один клик
+
+function renderNewsCard(news) {
+    const card = document.createElement('article');
+    card.className = 'news-card news-card--row';
+    card.innerHTML =
+        '<a href="' + news.href + '" class="news-card__link">' +
+            '<div class="news-card__body">' +
+                '<h3 class="news-card__title">' + news.title + '</h3>' +
+                '<p class="news-card__excerpt">' + news.excerpt + '</p>' +
+                '<footer class="news-card__meta">' +
+                    '<time datetime="' + news.datetime + '">' + news.timeText + '</time>' +
+                    '<span class="news-card__category">' + news.category + '</span>' +
+                '</footer>' +
+            '</div>' +
+        '</a>';
+    return card;
+}
+
+function initLoadMore() {
+    const btn = $('#load-more');
+    const feed = $('.section-feed');
+    if (!btn || !feed) return;
+
+    let cursor = 0;
+
+    btn.addEventListener('click', () => {
+        const batch = MORE_NEWS.slice(cursor, cursor + BATCH_SIZE);
+        batch.forEach((news) => {
+            const card = renderNewsCard(news);
+            card.classList.add('reveal', 'is-shown'); // без анимации ожидания
+            feed.insertBefore(card, btn);
+        });
+        cursor += batch.length;
+
+        if (cursor >= MORE_NEWS.length) {
+            btn.textContent = 'Больше новостей нет';
+            btn.disabled = true;
+        }
+    });
+}
 
     /* ============================================================
        Запуск
@@ -357,6 +411,7 @@
         initReveal();
         initSubscribe();
         initSearch();
+        initLoadMore();
     }
 
     if (document.readyState === 'loading') {
