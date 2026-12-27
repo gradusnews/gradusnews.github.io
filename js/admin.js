@@ -514,6 +514,52 @@
        ГЕНЕРАЦИЯ КОДА СТАТЬИ
        ============================================================ */
 
+           /* ----- Блок «Читайте также» для страницы статьи ----- */
+
+    const ARTICLE_CSS = `
+    <style>
+    .article-related { margin-top: 2.5rem; }
+    .article-related__grid { display: grid; gap: 1rem; }
+    @media (min-width: 1024px) {
+        .article-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 2.5rem;
+            align-items: start;
+        }
+        .article-related { margin-top: 0; position: sticky; top: 80px; }
+    }
+    </style>`;
+
+    function relatedBlock(currentId) {
+        const rel = published().filter(a => a.id !== currentId).slice(0, 5);
+        if (!rel.length) return '';
+
+        const cards = rel.map(a => `
+                <article class="news-card news-card--row">
+                    <a href="/news/${esc(a.slug)}/" class="news-card__link">
+                        <figure class="news-card__media">
+                            <img src="${esc(a.image || 'img/og-cover.jpg')}" alt="${esc(a.title)}" width="320" height="180" loading="lazy">
+                        </figure>
+                        <div class="news-card__body">
+                            <h3 class="news-card__title">${esc(a.title)}</h3>
+                            <footer class="news-card__meta">
+                                <time datetime="${esc(a.date)}">${esc(fmtRu(a.date))}</time>
+                                <span class="news-card__category">${esc((CATEGORIES[a.category] || CATEGORIES.chp).label)}</span>
+                            </footer>
+                        </div>
+                    </a>
+                </article>`).join('');
+
+        return `
+        <section class="article-related" aria-label="Читайте также">
+            <h2 class="section-title">Читайте также</h2>
+            <div class="article-related__grid">
+${cards}
+            </div>
+        </section>`;
+    }
+
     function generateArticleHtml(a) {
         const cat = CATEGORIES[a.category] || CATEGORIES.chp;
         const url = SITE_URL + '/news/' + a.slug + '/';
@@ -522,6 +568,8 @@
         const desc = a.description || a.title;
         const excerpt = a.excerpt || desc;
         const dateRu = fmtRu(a.date);
+        const relatedHtml = relatedBlock(a.id);
+
 
         // Оборачиваем чистый текст в абзацы, если редактор вернул строки без тегов
         let body = (a.html || '').trim();
@@ -626,6 +674,7 @@
             </ol>
         </nav>
 
+        <div class="article-layout">
         <article class="article-full">
             <header class="article-head">
                 <span class="news-card__category">${esc(cat.label)}</span>
@@ -650,6 +699,9 @@ ${body}
                 <p>Источник: ГРАДУС. При копировании обязательна ссылка на <a href="${url}">${url}</a>.</p>
             </footer>
         </article>
+
+        ${relatedHtml}
+        </div>
     </main>
 
     <footer class="site-footer">
@@ -971,7 +1023,8 @@ ${cards}
     <meta name="twitter:description" content="Оперативные новости происшествий и криминала.">
     <meta name="twitter:image" content="${SITE_URL}/img/og-cover.jpg">
 
-    ${cssTag()}
+     ${cssTag()}
+    ${ARTICLE_CSS}
 
     <script type="application/ld+json">
     {
