@@ -330,7 +330,7 @@
     var card = document.getElementById('hero-card');
     if(!NEWS.length){ card.hidden = true; return; }
     var n = NEWS[0];
-    var img = n.image ? '<div class="hero-img"><img src="'+esc(n.image)+'" alt="'+esc(n.title)+'" loading="lazy"></div>' : '<div class="hero-img"></div>';
+    var img = '<div class="hero-img"><img src="'+(n.image ? esc(n.image) : buildPlaceholder(n.category))+'" alt="'+esc(n.title)+'" loading="lazy"></div>';
     card.innerHTML = img
       + '<div class="hero-body">'
       + '<div class="hero-label">Главное сейчас</div>'
@@ -343,7 +343,7 @@
 
   /* ===== Карточка ===== */
   function card(n){
-    var img = n.image ? '<img src="'+esc(n.image)+'" alt="'+esc(n.title)+'" loading="lazy">' : '';
+    var img = '<img src="'+(n.image ? esc(n.image) : buildPlaceholder(n.category))+'" alt="'+esc(n.title)+'" loading="lazy">';
     var url = esc(n.url||'#');
     return '<article class="card" itemscope itemtype="https://schema.org/NewsArticle">'
       + '<div class="card-img-wrap">'+img+'</div>'
