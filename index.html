@@ -73,9 +73,10 @@
     .ticker{position:relative;background:var(--dark);color:#fff;overflow:hidden;white-space:nowrap}
     .ticker-track{display:inline-block;padding:8px 0;transform:translateZ(0);backface-visibility:hidden;will-change:transform;animation:ticker 60s linear infinite}
     .ticker-track::before,.ticker-track::after{content:'';display:inline-block;width:100vw}
-    .ticker-track span{display:inline-block;font-size:14px;margin-right:48px;vertical-align:middle}
+    .ticker-track span{display:inline-flex;align-items:center;font-size:14px;white-space:nowrap}
     .ticker-track span a{color:#ffd54f;text-decoration:none}
     .ticker-track span a:hover{text-decoration:underline}
+    .ticker-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ffd54f;margin:0 8px;flex:0 0 auto}
     @keyframes ticker{
       0%{transform:translate3d(0,0,0)}
       100%{transform:translate3d(calc(-100% + 100vw),0,0)}
@@ -375,9 +376,10 @@ window.buildPlaceholder = function(category){
   function ticker(){
     var t = document.getElementById('ticker-track');
     var src = (typeof window.TICKER !== 'undefined' && window.TICKER.length) ? window.TICKER : NEWS.slice(0,10);
-    var items = src.map(function(n){
+    var items = src.map(function(n, i){
       var href = n.url || '#';
-      return '<span><a href="'+esc(href)+'">'+esc(n.title)+'</a></span>';
+      var dot  = (i < src.length - 1) ? '<span class="ticker-dot"></span>' : '';
+      return '<span><a href="'+esc(href)+'">'+esc(n.title)+'</a>'+dot+'</span>';
     });
     if(!items.length) items = ['<span>Новости появятся скоро</span>'];
 
