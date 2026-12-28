@@ -1448,7 +1448,7 @@ window.buildPlaceholder = function(category){
     var list = document.getElementById('top5-list');
     var items = (typeof window.TOP5 !== 'undefined') ? window.TOP5.slice(0, 5) : [];
     if(!items.length){
-      list.innerHTML = '<li class="top5-empty">Подборка появится после заполнения в админ-панели</li>';
+      list.innerHTML = '<li class="top5-empty"Загрузка...</li>';
       return;
     }
     list.innerHTML = items.map(function(n){

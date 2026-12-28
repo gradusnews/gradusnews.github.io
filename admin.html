@@ -135,8 +135,7 @@
   </div>
 
   <div class="panel">
-    <h2 style="font-size:18px;margin-bottom:10px">Сохранённые новости</h2>
-    <div id="list"></div>
+    <h2 style="font-size:18px;margin-bottom:10px">Действия</h2>
     <div class="btns">
       <button class="btn btn-grey" onclick="saveDraft()">💾 Сохранить в админке</button>
       <button class="btn btn-red" onclick="publish()">🚀 Опубликовать (все статьи + data.js + sitemap)</button>
@@ -191,7 +190,21 @@
       <button class="btn btn-grey" onclick="copyCode()">📋 Копировать код</button>
     </div>
   </div>
-
+  <div class="panel">
+    <h2 style="font-size:18px;margin-bottom:6px">Архив статей</h2>
+    <p class="hint" style="margin-top:0">Первой в списке идёт последняя сохранённая статья. Выберите статью и нажмите нужную кнопку.</p>
+    <div class="row">
+      <div style="flex:1">
+        <label for="archive-select">Сохранённые статьи</label>
+        <select id="archive-select"></select>
+      </div>
+      <div style="flex:0 0 auto;display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-grey" onclick="archiveEdit()" title="Открыть в редакторе">✏️ Открыть</button>
+        <button class="btn btn-grey" onclick="archiveDownload()" title="Скачать файл статьи">⬇ Скачать</button>
+        <button class="btn btn-grey" onclick="archiveDelete()" title="Удалить">🗑</button>
+      </div>
+    </div>
+  </div>
   <input type="hidden" id="edit-id">
 </div>
 
@@ -390,17 +403,41 @@ window.buildPlaceholder = function(category){
   };
 
   window.renderList = function(){
-    var arr = loadAll(), box = document.getElementById('list');
-    if(!arr.length){ box.innerHTML = '<p class="empty-list">Пока пусто — сохраните первую новость.</p>'; return; }
-    box.innerHTML = arr.map(function(n,i){
-      return '<div class="news-item">'
-        + '<div><div class="t">'+escapeHtml(n.title)+'</div><div class="m">'+escapeHtml(n.category)+' · '+new Date(n.date).toLocaleString('ru-RU')+'</div><div class="f">'+escapeHtml(articlePath(n))+'</div></div>'
-        + '<div style="display:flex;gap:6px;flex-wrap:wrap">'
-        + '<button class="btn btn-grey btn-sm" onclick="editNews('+i+')" title="Редактировать">✏️</button>'
-        + '<button class="btn btn-grey btn-sm" onclick="downloadArticle('+i+')" title="Скачать статью">⬇</button>'
-        + '<button class="btn btn-grey btn-sm" onclick="delNews('+i+')" title="Удалить">🗑</button>'
-        + '</div></div>';
+    var arr = loadAll();
+    var sel = document.getElementById('archive-select');
+    if(!sel) return;
+    if(!arr.length){
+      sel.innerHTML = '<option value="">Пока пусто — сохраните первую новость</option>';
+      return;
+    }
+    sel.innerHTML = arr.map(function(n,i){
+      var d = new Date(n.date);
+      var dt = isNaN(d.getTime()) ? '' : ' · ' + d.toLocaleDateString('ru-RU') + ' ' + ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+      return '<option value="'+i+'">'+escapeHtml(n.title)+' — '+escapeHtml(n.category||'без раздела')+dt+'</option>';
     }).join('');
+  };
+
+  window.archiveIndex = function(){
+    var sel = document.getElementById('archive-select');
+    return (sel && sel.value !== '') ? parseInt(sel.value, 10) : -1;
+  };
+
+  window.archiveEdit = function(){
+    var i = archiveIndex();
+    if(i < 0){ say('Сначала выберите статью в архиве.', false); return; }
+    editNews(i);
+  };
+
+  window.archiveDownload = function(){
+    var i = archiveIndex();
+    if(i < 0){ say('Сначала выберите статью в архиве.', false); return; }
+    downloadArticle(i);
+  };
+
+  window.archiveDelete = function(){
+    var i = archiveIndex();
+    if(i < 0){ say('Сначала выберите статью в архиве.', false); return; }
+    delNews(i);
   };
 
   window.editNews = function(i){
