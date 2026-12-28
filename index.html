@@ -91,10 +91,19 @@
   }
   @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 
-  /* ===== Поиск ===== */
-  .search-wrap{max-width:1100px;margin:16px auto 0;padding:0 16px}
-  .search-wrap input{width:100%;padding:12px 16px;border:2px solid #e0e0e0;border-radius:var(--radius);font-size:16px;outline:none;font-family:inherit}
+/* ===== Поиск ===== */
+  .search-wrap{max-width:1100px;margin:16px auto 0;padding:0 16px;position:relative}
+  .search-wrap input{width:100%;padding:12px 16px;border:2px solid #e0e0e0;border-radius:5px;font-size:16px;outline:none;font-family:inherit}
   .search-wrap input:focus{border-color:var(--red)}
+  .search-suggest{position:absolute;left:16px;right:16px;top:100%;margin-top:4px;background:#fff;border:1px solid #e0e0e0;border-radius:5px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:50;overflow:hidden;display:none}
+  .search-suggest.open{display:block}
+  .suggest-item{display:flex;gap:10px;align-items:center;padding:10px 14px;cursor:pointer;border-bottom:1px solid #f0f0f0}
+  .suggest-item:last-child{border-bottom:none}
+  .suggest-item:hover,.suggest-item.active{background:var(--grey)}
+  .suggest-item .cat{font-size:11px;font-weight:700;color:#fff;background:var(--red);border-radius:10px;padding:2px 8px;white-space:nowrap;text-transform:uppercase}
+  .suggest-item .t{font-size:14px;font-weight:600;color:var(--dark)}
+  .suggest-item .t mark{background:#ffe082;color:inherit;padding:0 1px;border-radius:2px}
+  .suggest-empty{padding:12px 14px;font-size:14px;color:var(--muted)}
 
   /* ===== Категории ===== */
   .cats{max-width:1100px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -232,7 +241,8 @@
 </div>
 
 <div class="search-wrap">
-  <input type="search" id="search" placeholder="Поиск по новостям…" aria-label="Поиск по новостям">
+  <input type="search" id="search" placeholder="Поиск по новостям…" aria-label="Поиск по новостям" autocomplete="off">
+  <div class="search-suggest" id="suggest"></div>
 </div>
 
 <main>
@@ -480,8 +490,125 @@
     });
   });
 
-  document.getElementById('search').addEventListener('input', function(e){
-    query = e.target.value.trim().toLowerCase(); page = 1; renderPage();
+  /* ===== Умный поиск: индекс, подсказки, клавиатура ===== */
+  function plainText(html){
+    var d = document.createElement('div');
+    d.innerHTML = html || '';
+    return (d.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function norm(s){ return (s || '').toLowerCase().replace(/ё/g, 'е'); }
+
+  var INDEX = NEWS.map(function(n){
+    return {
+      url: n.url || '#',
+      title: n.title || '',
+      excerpt: n.excerpt || '',
+      category: n.category || '',
+      text: plainText(n.content)
+    };
+  });
+
+  var searchInput = document.getElementById('search');
+  var suggest = document.getElementById('suggest');
+  var sugList = [], sugActive = -1;
+
+  function scoreItem(item, words){
+    var t = norm(item.title), e = norm(item.excerpt),
+        c = norm(item.category), x = norm(item.text);
+    var hay = t + ' ' + e + ' ' + c + ' ' + x;
+    var score = 0;
+    for(var i = 0; i < words.length; i++){
+      var w = words[i];
+      if(hay.indexOf(w) === -1) return 0; /* каждое слово запроса должно найтись */
+      if(t.indexOf(w) !== -1) score += 10;
+      if(e.indexOf(w) !== -1) score += 5;
+      if(c.indexOf(w) !== -1) score += 4;
+      if(x.indexOf(w) !== -1) score += 1;
+    }
+    return score;
+  }
+
+  function hlMark(text, words){
+    var low = norm(text), pos = -1, len = 0;
+    for(var i = 0; i < words.length; i++){
+      var p = low.indexOf(words[i]);
+      if(p !== -1 && (pos === -1 || p < pos)){ pos = p; len = words[i].length; }
+    }
+    if(pos === -1) return esc(text);
+    return esc(text.slice(0, pos)) + '<mark>' + esc(text.slice(pos, pos + len)) + '</mark>' + esc(text.slice(pos + len));
+  }
+
+  function closeSuggest(){
+    suggest.classList.remove('open');
+    sugList = []; sugActive = -1;
+  }
+
+  function paintActive(){
+    var rows = suggest.querySelectorAll('.suggest-item');
+    rows.forEach(function(r, i){ r.classList.toggle('active', i === sugActive); });
+  }
+
+  function renderSuggest(words){
+    if(!words.length){ closeSuggest(); return; }
+    var hits = [];
+    for(var i = 0; i < INDEX.length; i++){
+      var s = scoreItem(INDEX[i], words);
+      if(s > 0) hits.push({ item: INDEX[i], score: s });
+    }
+    hits.sort(function(a, b){ return b.score - a.score; });
+    sugList = hits.slice(0, 8).map(function(h){ return h.item; });
+    if(!sugList.length){
+      suggest.innerHTML = '<div class="suggest-empty">По запросу ничего не найдено</div>';
+      suggest.classList.add('open');
+      sugActive = -1;
+      return;
+    }
+    suggest.innerHTML = sugList.map(function(item){
+      return '<div class="suggest-item" data-url="' + esc(item.url) + '">'
+        + '<span class="cat">' + esc(item.category) + '</span>'
+        + '<span class="t">' + hlMark(item.title, words) + '</span>'
+        + '</div>';
+    }).join('');
+    suggest.classList.add('open');
+    sugActive = -1;
+  }
+
+  searchInput.addEventListener('input', function(e){
+    query = e.target.value.trim().toLowerCase();
+    page = 1; renderPage();
+    renderSuggest(norm(query).split(/\s+/).filter(Boolean));
+  });
+
+  searchInput.addEventListener('keydown', function(e){
+    if(!suggest.classList.contains('open')) return;
+    if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+      e.preventDefault();
+      if(!sugList.length) return;
+      sugActive = e.key === 'ArrowDown'
+        ? (sugActive + 1) % sugList.length
+        : (sugActive <= 0 ? sugList.length - 1 : sugActive - 1);
+      paintActive();
+    } else if(e.key === 'Enter'){
+      if(sugActive >= 0 && sugList[sugActive]){
+        window.location.href = sugList[sugActive].url;
+      } else if(sugList.length){
+        window.location.href = sugList[0].url;
+      }
+    } else if(e.key === 'Escape'){
+      closeSuggest();
+    }
+  });
+
+  suggest.addEventListener('mousedown', function(e){
+    var row = e.target.closest('.suggest-item');
+    if(!row) return;
+    e.preventDefault();
+    window.location.href = row.dataset.url;
+  });
+
+  document.addEventListener('click', function(e){
+    if(e.target === searchInput || suggest.contains(e.target)) return;
+    closeSuggest();
   });
 
   /* ===== Наверх ===== */
