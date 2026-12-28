@@ -136,7 +136,20 @@
     <p class="done" id="done"></p>
     <p class="error" id="err"></p>
   </div>
-
+  <div class="panel">
+    <h2 style="font-size:18px;margin-bottom:6px">ТОП 5 — правая колонка на главной</h2>
+    <p class="hint" style="margin-top:0">Выбирайте из сохранённых новостей. Порядок в списке = порядок показа на сайте. Максимум 5. Состав попадает в data.js при публикации.</p>
+    <div class="row">
+      <div style="flex:1">
+        <label for="top5-select">Добавить новость в ТОП 5</label>
+        <select id="top5-select"></select>
+      </div>
+      <div style="flex:0 0 auto;display:flex;align-items:flex-end">
+        <button class="btn btn-grey" onclick="top5Add()">➕ Добавить</button>
+      </div>
+    </div>
+    <div id="top5-list"></div>
+  </div>
   <div class="panel">
     <h2 style="font-size:18px;margin-bottom:10px">Предпросмотр кода</h2>
     <select id="code-view" style="margin-bottom:10px">
@@ -162,6 +175,7 @@ window.addEventListener('error', function(e){
 
 (function(){
   var KEY = 'gradus_news_v1';
+  var KEY5 = 'gradus_top5_v1';
   var SITE = 'https://gradusnews.github.io/';
   var NEWS_DIR = 'news/';
   var editor = document.getElementById('editor');
@@ -320,8 +334,7 @@ window.buildPlaceholder = function(category){
   }
 
   function loadAll(){ try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } }
-  function saveAll(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); renderList(); }
-
+  function saveAll(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); renderList(); renderTop5(); }
   function articlePath(n){ return NEWS_DIR + (n.slug || makeSlug(n.title)) + '.html'; }
 
   function upsert(n){
@@ -497,8 +510,15 @@ window.buildArticle = function(n){
       o.url = n.url || articlePath(n);
       return o;
     });
+    var t5 = loadTop5().map(function(slug){
+      var found = arr.filter(function(x){ return (x.slug || makeSlug(x.title)) === slug; })[0];
+      if(!found) return null;
+      return { "title": found.title, "url": found.url || articlePath(found), "date": found.date };
+    }).filter(Boolean).slice(0,5);
     return '// data.js — лента новостей ГРАДУС (создано админ-панелью)\n'
-      + 'var NEWS = ' + JSON.stringify(arr, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n';
+      + 'var NEWS = ' + JSON.stringify(arr, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n'
+      + '\n// ТОП 5 — ручная подборка (заполняется в админ-панели)\n'
+      + 'window.TOP5 = ' + JSON.stringify(t5, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n';
   };
 
   /* ---------- Генерация sitemap.xml ---------- */
@@ -612,7 +632,7 @@ window.buildArticle = function(n){
         .then(function(r){ return r.text(); })
         .then(function(txt){
           try{
-            var m = txt.match(/var\s+NEWS\s*=\s*(\[[\s\S]*\]);/);
+            var m = txt.match(/var\s+NEWS\s*=\s*(\[[\s\S]*?\])\s*;/);
             if(m){
               var remote = JSON.parse(m[1]);
               var cur = loadAll();
@@ -635,9 +655,74 @@ window.buildArticle = function(n){
     }catch(e){ say('Ошибка публикации: ' + e.message, false); }
   };
 
+  /* ---------- ТОП 5 ---------- */
+  function loadTop5(){ try{ return JSON.parse(localStorage.getItem(KEY5)) || []; }catch(e){ return []; } }
+  function saveTop5(arr){ localStorage.setItem(KEY5, JSON.stringify(arr.slice(0,5))); renderTop5(); }
+
+  function renderTop5Select(){
+    var sel = document.getElementById('top5-select');
+    if(!sel) return;
+    var arr = loadAll();
+    sel.innerHTML = arr.map(function(n){
+      var slug = n.slug || makeSlug(n.title);
+      return '<option value="'+escapeAttr(slug)+'">'+escapeHtml(n.title)+'</option>';
+    }).join('');
+  }
+
+  window.renderTop5 = function(){
+    var t = loadTop5(), arr = loadAll();
+    var box = document.getElementById('top5-list');
+    if(!box) return;
+    if(!t.length){
+      box.innerHTML = '<p class="empty-list">ТОП 5 пуст — добавьте новости из списка выше.</p>';
+    } else {
+      box.innerHTML = t.map(function(slug,i){
+        var n = arr.filter(function(x){ return (x.slug || makeSlug(x.title)) === slug; })[0];
+        var label = n ? escapeHtml(n.title) : '<i>Новость удалена — строка пропадёт из data.js при публикации</i>';
+        return '<div class="news-item"><div><div class="t">'+label+'</div></div>'
+          + '<div style="display:flex;gap:6px">'
+          + '<button class="btn btn-grey btn-sm" onclick="top5Up('+i+')" title="Выше">↑</button>'
+          + '<button class="btn btn-grey btn-sm" onclick="top5Down('+i+')" title="Ниже">↓</button>'
+          + '<button class="btn btn-grey btn-sm" onclick="top5Del('+i+')" title="Убрать">✕</button>'
+          + '</div></div>';
+      }).join('');
+    }
+    renderTop5Select();
+  };
+
+  window.top5Add = function(){
+    var sel = document.getElementById('top5-select');
+    var slug = sel.value;
+    if(!slug){ say('Сначала сохраните новость — список пуст.', false); return; }
+    var t = loadTop5();
+    if(t.indexOf(slug) !== -1){ say('Эта новость уже в ТОП 5.', false); return; }
+    if(t.length >= 5){ say('В ТОП 5 уже 5 новостей — уберите одну, чтобы добавить другую.', false); return; }
+    t.push(slug);
+    saveTop5(t);
+    say('Новость добавлена в ТОП 5. Она попадёт в data.js при публикации.');
+  };
+
+  window.top5Up = function(i){
+    var t = loadTop5(); if(i <= 0) return;
+    var x = t[i]; t[i] = t[i-1]; t[i-1] = x;
+    saveTop5(t);
+  };
+
+  window.top5Down = function(i){
+    var t = loadTop5(); if(i >= t.length - 1) return;
+    var x = t[i]; t[i] = t[i+1]; t[i+1] = x;
+    saveTop5(t);
+  };
+
+  window.top5Del = function(i){
+    var t = loadTop5(); t.splice(i,1);
+    saveTop5(t);
+  };
+
   /* ---------- Старт ---------- */
   setSlugState();
   renderList();
+  renderTop5();
   showCode();
 })();
 </script>

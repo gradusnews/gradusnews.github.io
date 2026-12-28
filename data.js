@@ -51,3 +51,11 @@ var NEWS = [
     "url": "news/netrezvyy-voditel-predlozhil-dps-vzyatku.html"
   }
 ];
+
+// ТОП 5 — ручная подборка (заполняется вручную / через админ-панель)
+window.TOP5 = [
+  { "title": "Школьник умер после драки с ровесником", "url": "news/shkolnik-umer-posle-draki-s-rovesnikom.html", "date": "2026-12-28T07:24:41.794Z" },
+  { "title": "Шестеро ранены при атаке БПЛА на Ростове-на-Дону", "url": "news/shestero-raneny-pri-atake-bpla-na-rostove-na-donu.html", "date": "2026-12-28T06:15:55.171Z" },
+  { "title": "Нетрезвый водитель предложил ДПС взятку", "url": "news/netrezvyy-voditel-predlozhil-dps-vzyatku.html", "date": "2026-12-28T05:56:29.057Z" }
+];
+

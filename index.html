@@ -215,6 +215,30 @@
     h1.page-title{font-size:30px}
     .header-date{font-size:14px}
   }
+    @media(min-width:700px){
+    h1.page-title{font-size:30px}
+    .header-date{font-size:14px}
+  }
+  /* ===== Разделительная линия под HERO ===== */
+  .hero-separator{height:2px;background:var(--red);border:none;margin:34px 0}
+
+  /* ===== ТОП 5 — карточка в правой колонке ===== */
+  .content-row{display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:start}
+  .top5-wrapper{background:#fff;border:1px solid #eee;border-radius:var(--radius);padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .top5-title{font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--red)}
+  .top5-list{list-style:none;margin:0;padding:0}
+  .top5-item{padding:18px 0;border-bottom:1px solid #e6e6e6}
+  .top5-item:first-child{padding-top:0}
+  .top5-item:last-child{border-bottom:none;padding-bottom:0}
+  .top5-item a{color:var(--dark);font-size:15px;font-weight:600;text-decoration:none;line-height:1.4}
+  .top5-item a:hover{color:var(--red);text-decoration:underline}
+  .top5-time{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+  .top5-empty{font-size:14px;color:var(--muted);padding:6px 0 2px}
+  @media(max-width:960px){
+    .content-row{grid-template-columns:1fr}
+    .top5-wrapper{margin-top:26px}
+  }
+
 </style>
 </head>
 <body>
@@ -262,11 +286,20 @@
     <div class="hero-card" id="hero-card" hidden></div>
   </section>
 
-  <h2 class="section-title" id="grid-title">Все новости</h2>
-  <section id="news-grid" class="news-grid" aria-label="Лента новостей"></section>
-  <p class="empty" id="empty" hidden>Новостей пока нет. Опубликуйте первую через админ-панель.</p>
+  <div class="hero-separator"></div>
 
-  <nav class="pagination" id="pagination" aria-label="Страницы новостей" hidden></nav>
+  <div class="content-row">
+    <div>
+      <h2 class="section-title" id="grid-title">Все новости</h2>
+      <section id="news-grid" class="news-grid" aria-label="Лента новостей"></section>
+      <p class="empty" id="empty" hidden>Новостей пока нет. Опубликуйте первую через админ-панель.</p>
+    </div>
+    <aside class="top5-wrapper">
+      <h3 class="top5-title">ТОП 5</h3>
+      <ul class="top5-list" id="top5-list"></ul>
+    </aside>
+  </div>
+  <nav clas="pagination" id="pagination" aria-label="Страницы новостей" hidden></nav>
   <p class="page-info" id="page-info" hidden></p>
 
   <h2 class="section-title" id="stats-title" hidden>Сайт в цифрах</h2>
@@ -610,11 +643,30 @@ window.buildPlaceholder = function(category){
   });
   topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
 
+    /* ===== ТОП 5 — ручной список из data.js (window.TOP5) ===== */
+  function top5(){
+    var list = document.getElementById('top5-list');
+    var items = (typeof window.TOP5 !== 'undefined') ? window.TOP5.slice(0, 5) : [];
+    if(!items.length){
+      list.innerHTML = '<li class="top5-empty">Подборка появится после заполнения в админ-панели</li>';
+      return;
+    }
+    list.innerHTML = items.map(function(n){
+      var d = new Date(n.date);
+      var t = isNaN(d.getTime()) ? '' :
+        ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+      return '<li class="top5-item"><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a>'
+        + (t ? '<span class="top5-time">'+t+'</span>' : '')
+        + '</li>';
+    }).join('');
+  }
+
   /* ===== Старт ===== */
   hero();
   stats();
   catCards();
   brief();
+  top5();
   renderPage();
   ticker();
   window.addEventListener('resize', ticker);
