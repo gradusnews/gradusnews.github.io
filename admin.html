@@ -242,11 +242,11 @@ window.addEventListener('error', function(e){
 /* ===== JPG-заглушки по разделам (папка img в корне репозитория) ===== */
 window.buildPlaceholder = function(category){
   var map = {
-    'ДТП':      'img/placeholder-dtp.jpg',
-    'Пожары':   'img/placeholder-fire.jpg',
-    'Криминал': 'img/placeholder-crime.jpg',
-    'ЧС':       'img/placeholder-ems.jpg',
-    'Общество': 'img/placeholder-society.jpg'
+    'ДТП':      '/img/placeholder-dtp.jpg',
+    'Пожары':   '/img/placeholder-fire.jpg',
+    'Криминал': '/img/placeholder-crime.jpg',
+    'ЧС':       '/img/placeholder-ems.jpg',
+    'Общество': '/img/placeholder-society.jpg'
   };
   return map[category] || 'img/placeholder-default.jpg';
 };
