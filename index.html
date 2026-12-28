@@ -1101,10 +1101,6 @@
   </div>
   <nav class="pagination" id="pagination" aria-label="Страницы новостей" hidden></nav>
   <p class="page-info" id="page-info" hidden></p>
-
-  <h2 class="section-title" id="stats-title" hidden>Сайт в цифрах</h2>
-  <section class="stats" id="stats" hidden></section>
-
   <h2 class="section-title" id="catcards-title" hidden>Разделы</h2>
   <section class="cat-cards" id="cat-cards" hidden></section>
 
@@ -1116,8 +1112,9 @@
     <p>«ГРАДУС» — независимый сайт новостей о происшествиях. Мы оперативно сообщаем о ДТП, пожарах, чрезвычайных ситуациях и преступлениях в России. Каждая новость проходит проверку перед публикацией.</p>
     <p>Материалы обновляются круглосуточно. Чтобы ничего не пропустить, добавьте сайт в закладки и поделитесь ссылкой с друзьями.</p>
   </section>
+    <h2 class="section-title" id="stats-title" hidden>Сайт в цифрах</h2>
+  <section class="stats" id="stats" hidden></section>
 </main>
-
 <footer class="site">
   <div class="footer-inner">
     <div><strong style="color:#fff">ГРАДУС</strong> — новости происшествий</div>
@@ -1448,7 +1445,7 @@ window.buildPlaceholder = function(category){
     var list = document.getElementById('top5-list');
     var items = (typeof window.TOP5 !== 'undefined') ? window.TOP5.slice(0, 5) : [];
     if(!items.length){
-      list.innerHTML = '<li class="top5-empty"Загрузка...</li>';
+      list.innerHTML = '<li class="top5-empty">Загрузка...</li>';
       return;
     }
     list.innerHTML = items.map(function(n){
