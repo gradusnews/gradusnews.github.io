@@ -140,6 +140,7 @@
     <div class="btns">
       <button class="btn btn-grey" onclick="saveDraft()">💾 Сохранить в админке</button>
       <button class="btn btn-red" onclick="publish()">🚀 Опубликовать (все статьи + data.js + sitemap)</button>
+      <button class="btn btn-grey" onclick="downloadCurrentArticle()">⬇ Скачать статью из формы</button>
       <button class="btn btn-dark" onclick="clearForm()">Очистить форму</button>
       <button class="btn btn-grey btn-sm" onclick="testDownload()" style="margin-top:6px">Тест скачивания</button>
     </div>
@@ -604,6 +605,28 @@ window.buildArticle = function(n){
       URL.revokeObjectURL(url);
     }, 2000);
   }
+  /* ---------- Скачивание статьи из формы и из списка ---------- */
+  window.downloadCurrentArticle = function(){
+    try{
+      var n = getForm();
+      if(!n.title || !editor.textContent.trim()){ say('Заполните заголовок и текст новости.', false); return; }
+      if(!n.category){ say('Выберите раздел новости.', false); return; }
+      var slug = n.slug || makeSlug(n.title);
+      download(slug + '.html', buildArticle(n), 'text/html');
+      say('Файл статьи ' + slug + '.html отправлен в загрузки. Залейте его в папку news/.');
+    }catch(e){ say('Ошибка: ' + e.message, false); }
+  };
+
+  window.downloadArticle = function(i){
+    try{
+      var arr = loadAll();
+      var n = arr[i];
+      if(!n){ say('Новость не найдена.', false); return; }
+      var slug = n.slug || makeSlug(n.title);
+      download(slug + '.html', buildArticle(n), 'text/html');
+      say('Файл статьи ' + slug + '.html отправлен в загрузки.');
+    }catch(e){ say('Ошибка: ' + e.message, false); }
+  };
 
   window.testDownload = function(){
     try{
