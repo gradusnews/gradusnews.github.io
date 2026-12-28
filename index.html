@@ -1015,6 +1015,41 @@
         margin-top: 26px;
       }
     }
+        /* ===== Срочная новость: мигающий маркер ===== */
+    .urgent {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .urgent::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      flex: 0 0 auto;
+      animation: blink 1.2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 55%  { opacity: 1; }
+      70%, 100% { opacity: .15; }
+    }
+
+    .ticker-track .urgent {
+      color: #ffd54f;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .urgent::before { animation: none; }
+    }
+
 </style>
 
 </head>
@@ -1144,7 +1179,7 @@ window.buildPlaceholder = function(category){
     var items = src.map(function(n, i){
       var href = n.url || '#';
       var dot  = (i < src.length - 1) ? '<span class="ticker-dot"></span>' : '';
-      return '<span><a href="'+esc(href)+'">'+esc(n.title)+'</a>'+dot+'</span>';
+      return '<span>'+(n.urgent ? '<span class="urgent">Молния</span>' : '')+'<a href="'+esc(href)+'">'+esc(n.title)+'</a>'+dot+'</span>';
     });
     if(!items.length) items = ['<span>Новости появятся скоро</span>'];
 
