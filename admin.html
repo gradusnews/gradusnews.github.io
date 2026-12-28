@@ -93,7 +93,7 @@
       <div style="flex:0 0 180px">
         <label for="category">Категория</label>
         <select id="category">
-          <option>ДТП</option>
+          <option value="">— выберите раздел —</option>
           <option>Пожары</option>
           <option>Криминал</option>
           <option>ЧС</option>
@@ -355,7 +355,7 @@ window.buildPlaceholder = function(category){
     document.getElementById('title').value = n ? n.title : '';
     slugAuto = !n;
     slugInput.value = n ? (n.slug || makeSlug(n.title)) : '';
-    document.getElementById('category').value = n ? n.category : 'ДТП';
+    document.getElementById('category').value = n ? (n.category || '') : '';
     document.getElementById('excerpt').value = n ? (n.excerpt||'') : '';
     document.getElementById('image').value = n ? (n.image||'') : '';
     editor.innerHTML = n ? (n.content||'') : '';
@@ -413,7 +413,21 @@ window.buildPlaceholder = function(category){
     var arr = loadAll(); arr.splice(i,1); saveAll(arr);
   };
 
-  window.clearForm = function(){ setForm(null); };
+  window.clearForm = function(){
+    var hasDrafts = loadAll().length > 0;
+    if(hasDrafts){
+      if(!confirm('Удалить ВСЕ сохранённые черновики из памяти браузера? Опубликованные на сайте новости это не затронет.')){
+        return;
+      }
+      localStorage.removeItem(KEY);
+      renderList();
+      renderTop5();
+      say('Черновики удалены, форма очищена.');
+    } else {
+      say('Черновиков нет — форма очищена.');
+    }
+    setForm(null);
+  };
 
 /* ---------- Генерация article.html ---------- */
 window.buildArticle = function(n){
@@ -438,8 +452,9 @@ window.buildArticle = function(n){
         return 'src="/' + imgPart;
       });
 
+    var category = n.category || 'Общество';
     var imgTag = '<figure class="article-img"><img src="'
-      + escapeAttr(imgAbs || buildPlaceholder(n.category))
+      + escapeAttr(imgAbs || buildPlaceholder(category))
       + '" alt="' + escapeAttr(n.title) + '"><figcaption>'
       + (imgAbs ? escapeAttr(n.title) : 'Иллюстрация: ' + escapeHtml(n.category) + ' — ГРАДУС')
       + '</figcaption></figure>';
@@ -628,6 +643,11 @@ window.buildArticle = function(n){
   window.publish = function(){
     try{
       var n = getForm();
+      if(n.title && editor.textContent.trim() && !n.category){
+        say('Выберите раздел новости перед публикацией.', false);
+        document.getElementById('category').focus();
+        return;
+      }
       var newSlug = null;
       if(n.title && editor.textContent.trim()){
         n.slug = (n.slug || makeSlug(n.title)).replace(/_+/g,'-');
@@ -704,7 +724,11 @@ window.buildArticle = function(n){
   }
 
   window.renderTop5 = function(){
-    var t = loadTop5(), arr = loadAll();
+    var arr = loadAll();
+    var t = loadTop5().filter(function(slug){
+      return arr.some(function(x){ return (x.slug || makeSlug(x.title)) === slug; });
+    });
+    if(t.length !== loadTop5().length){ saveTop5(t); }
     var box = document.getElementById('top5-list');
     if(!box) return;
     if(!t.length){
@@ -712,8 +736,7 @@ window.buildArticle = function(n){
     } else {
       box.innerHTML = t.map(function(slug,i){
         var n = arr.filter(function(x){ return (x.slug || makeSlug(x.title)) === slug; })[0];
-        var label = n ? escapeHtml(n.title) : '<i>Новость удалена — строка пропадёт из data.js при публикации</i>';
-        return '<div class="news-item"><div><div class="t">'+label+'</div></div>'
+        return '<div class="news-item"><div><div class="t">'+escapeHtml(n.title)+'</div></div>'
           + '<div style="display:flex;gap:6px">'
           + '<button class="btn btn-grey btn-sm" onclick="top5Up('+i+')" title="Выше">↑</button>'
           + '<button class="btn btn-grey btn-sm" onclick="top5Down('+i+')" title="Ниже">↓</button>'
