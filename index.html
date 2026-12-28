@@ -374,7 +374,8 @@ window.buildPlaceholder = function(category){
   /* ===== Бегущая строка: один проход, плавный вход справа, без дёргания ===== */
   function ticker(){
     var t = document.getElementById('ticker-track');
-    var items = NEWS.slice(0,10).map(function(n){
+    var src = (typeof window.TICKER !== 'undefined' && window.TICKER.length) ? window.TICKER : NEWS.slice(0,10);
+    var items = src.map(function(n){
       return '<span><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a></span>';
     });
     if(!items.length) items = ['<span>Новости появятся скоро</span>'];

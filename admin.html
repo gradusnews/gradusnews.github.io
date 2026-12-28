@@ -150,6 +150,24 @@
     </div>
     <div id="top5-list"></div>
   </div>
+    <div class="panel">
+    <h2 style="font-size:18px;margin-bottom:6px">Бегущая строка — горячие заголовки</h2>
+    <p class="hint" style="margin-top:0">Заголовки вписываются вручную. Без ссылки заголовок ведёт на главную. Максимум 10. Порядок = порядок показа. Попадает в data.js при публикации.</p>
+    <div class="row">
+      <div style="flex:2">
+        <label for="ticker-title">Текст заголовка *</label>
+        <input type="text" id="ticker-title" placeholder="Например: В Донецке горит склад — есть пострадавшие">
+      </div>
+      <div style="flex:1">
+        <label for="ticker-url">Ссылка (необязательно)</label>
+        <input type="text" id="ticker-url" placeholder="news/имя-статьи.html">
+      </div>
+      <div style="flex:0 0 auto;display:flex;align-items:flex-end">
+        <button class="btn btn-grey" onclick="tickerAdd()">➕ Добавить</button>
+      </div>
+    </div>
+    <div id="ticker-list"></div>
+  </div>
   <div class="panel">
     <h2 style="font-size:18px;margin-bottom:10px">Предпросмотр кода</h2>
     <select id="code-view" style="margin-bottom:10px">
@@ -176,6 +194,7 @@ window.addEventListener('error', function(e){
 (function(){
   var KEY = 'gradus_news_v1';
   var KEY5 = 'gradus_top5_v1';
+  var KEYT = 'gradus_ticker_v1';
   var SITE = 'https://gradusnews.github.io/';
   var NEWS_DIR = 'news/';
   var editor = document.getElementById('editor');
@@ -334,7 +353,7 @@ window.buildPlaceholder = function(category){
   }
 
   function loadAll(){ try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } }
-  function saveAll(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); renderList(); renderTop5(); }
+  function saveAll(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); renderList(); renderTop5(); renderTicker(); }
   function articlePath(n){ return NEWS_DIR + (n.slug || makeSlug(n.title)) + '.html'; }
 
   function upsert(n){
@@ -515,10 +534,15 @@ window.buildArticle = function(n){
       if(!found) return null;
       return { "title": found.title, "url": found.url || articlePath(found), "date": found.date };
     }).filter(Boolean).slice(0,5);
+    var tk = loadTicker().slice(0,10).map(function(x){
+      return { "title": x.title, "url": x.url || "" };
+    });
     return '// data.js — лента новостей ГРАДУС (создано админ-панелью)\n'
       + 'var NEWS = ' + JSON.stringify(arr, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n'
       + '\n// ТОП 5 — ручная подборка (заполняется в админ-панели)\n'
-      + 'window.TOP5 = ' + JSON.stringify(t5, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n';
+      + 'window.TOP5 = ' + JSON.stringify(t5, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n'
+      + '\n// Горячие заголовки бегущей строки (заполняется в админ-панели)\n'
+      + 'window.TICKER = ' + JSON.stringify(tk, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n';
   };
 
   /* ---------- Генерация sitemap.xml ---------- */
@@ -719,10 +743,71 @@ window.buildArticle = function(n){
     saveTop5(t);
   };
 
+  /* ---------- Бегущая строка: ручные заголовки ---------- */
+  function loadTicker(){ try{ return JSON.parse(localStorage.getItem(KEYT)) || []; }catch(e){ return []; } }
+  function saveTicker(arr){ localStorage.setItem(KEYT, JSON.stringify(arr.slice(0,10))); renderTicker(); }
+
+  window.renderTicker = function(){
+    var t = loadTicker();
+    var box = document.getElementById('ticker-list');
+    if(!box) return;
+    if(!t.length){
+      box.innerHTML = '<p class="empty-list">Список пуст — в бегущей строке покажутся последние 10 новостей автоматически.</p>';
+    } else {
+      box.innerHTML = t.map(function(x,i){
+        return '<div class="news-item"><div><div class="t">'+escapeHtml(x.title)+'</div>'
+          + (x.url ? '<div class="f">'+escapeHtml(x.url)+'</div>' : '<div class="m">без ссылки — нажатие ведёт на главную</div>')
+          + '</div>'
+          + '<div style="display:flex;gap:6px">'
+          + '<button class="btn btn-grey btn-sm" onclick="tickerUp('+i+')" title="Выше">↑</button>'
+          + '<button class="btn btn-grey btn-sm" onclick="tickerDown('+i+')" title="Ниже">↓</button>'
+          + '<button class="btn btn-grey btn-sm" onclick="tickerDel('+i+')" title="Убрать">✕</button>'
+          + '</div></div>';
+      }).join('');
+    }
+  };
+
+  window.tickerAdd = function(){
+    var title = document.getElementById('ticker-title').value.trim();
+    var url = document.getElementById('ticker-url').value.trim();
+    if(!title){ say('Введите текст заголовка.', false); return; }
+    if(url && url.indexOf('http') !== 0 && url.indexOf('news/') !== 0 && url.indexOf('/') !== 0){
+      say('Ссылка должна начинаться с http, / или news/ — либо оставьте поле пустым.', false); return;
+    }
+    var t = loadTicker();
+    for(var i=0;i<t.length;i++){
+      if(t[i].title.toLowerCase() === title.toLowerCase()){ say('Такой заголовок уже есть в строке.', false); return; }
+    }
+    if(t.length >= 10){ say('В бегущей строке уже 10 заголовков — уберите один, чтобы добавить другой.', false); return; }
+    t.push({ title: title, url: url });
+    saveTicker(t);
+    document.getElementById('ticker-title').value = '';
+    document.getElementById('ticker-url').value = '';
+    say('Заголовок добавлен. Он попадёт в data.js при публикации.');
+  };
+
+  window.tickerUp = function(i){
+    var t = loadTicker(); if(i <= 0) return;
+    var x = t[i]; t[i] = t[i-1]; t[i-1] = x;
+    saveTicker(t);
+  };
+
+  window.tickerDown = function(i){
+    var t = loadTicker(); if(i >= t.length - 1) return;
+    var x = t[i]; t[i] = t[i+1]; t[i+1] = x;
+    saveTicker(t);
+  };
+
+  window.tickerDel = function(i){
+    var t = loadTicker(); t.splice(i,1);
+    saveTicker(t);
+  };
+
   /* ---------- Старт ---------- */
   setSlugState();
   renderList();
   renderTop5();
+  renderTicker();
   showCode();
 })();
 </script>
