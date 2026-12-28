@@ -55,7 +55,7 @@
     a{color:var(--red);text-decoration:underline;text-underline-offset:2px}
     a:hover{color:var(--red-dark)}
     img{max-width:100%;display:block}
-    section{scroll-margin-top:80px}
+    section{scroll-margin-top:180px}
 
     /* ===== Шапка ===== */
     header.site{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
@@ -71,7 +71,7 @@
     nav.main-nav a.active,nav.main-nav a:hover{background:var(--red);color:#fff;text-decoration:none}
 
     /* ===== Бегущая строка: заходит справа, без дёргания ===== */
-    .ticker{position:relative;background:var(--dark);color:#fff;overflow:hidden;white-space:nowrap}
+    .ticker{position:sticky;top:110px;z-index:99;background:var(--dark);color:#fff;overflow:hidden;white-space:nowrap}
     .ticker-track{display:inline-block;padding:8px 0;transform:translateZ(0);backface-visibility:hidden;will-change:transform;animation:ticker 60s linear infinite}
     .ticker-track::before,.ticker-track::after{content:'';display:inline-block;width:100vw}
     .ticker-track span{display:inline-flex;align-items:center;font-size:14px;white-space:nowrap}
@@ -301,7 +301,7 @@
       <ul class="top5-list" id="top5-list"></ul>
     </aside>
   </div>
-  <nav clas="pagination" id="pagination" aria-label="Страницы новостей" hidden></nav>
+  <nav class="pagination" id="pagination" aria-label="Страницы новостей" hidden></nav>
   <p class="page-info" id="page-info" hidden></p>
 
   <h2 class="section-title" id="stats-title" hidden>Сайт в цифрах</h2>
