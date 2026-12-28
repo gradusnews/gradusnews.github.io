@@ -294,16 +294,6 @@
 <main>
   <h1 class="page-title">Новости происшествий — ГРАДУС</h1>
   <p class="page-sub">ДТП, пожары, криминал и ЧС: всё важное за сегодня</p>
-
-  <div class="cats" id="cats">
-    <button class="cat-btn active" data-cat="">Все</button>
-    <button class="cat-btn" data-cat="ДТП">ДТП</button>
-    <button class="cat-btn" data-cat="Пожары">Пожары</button>
-    <button class="cat-btn" data-cat="Криминал">Криминал</button>
-    <button class="cat-btn" data-cat="ЧС">ЧС</button>
-    <button class="cat-btn" data-cat="Общество">Общество</button>
-  </div>
-
   <section id="hero">
     <div class="hero-card" id="hero-card" hidden></div>
   </section>
@@ -529,12 +519,6 @@ window.buildPlaceholder = function(category){
     document.getElementById('brief-title').hidden = false;
     sec.hidden = false;
   }
-
-  /* ===== Фильтры ===== */
-  document.getElementById('cats').addEventListener('click', function(e){
-    var b = e.target.closest('.cat-btn'); if(!b) return;
-    applyCat(b.dataset.cat);
-  });
 
   document.querySelectorAll('nav.main-nav a[data-cat]').forEach(function(a){
     a.addEventListener('click', function(e){
