@@ -71,7 +71,7 @@
     nav.main-nav a.active,nav.main-nav a:hover{background:var(--red);color:#fff;text-decoration:none}
 
     /* ===== Бегущая строка: заходит справа, без дёргания ===== */
-    .ticker{position:sticky;top:110px;z-index:99;background:var(--dark);color:#fff;overflow:hidden;white-space:nowrap}
+    .ticker{position:sticky;top:var(--header-h,110px);z-index:99;background:var(--dark);color:#fff;overflow:hidden;white-space:nowrap}
     .ticker-track{display:inline-block;padding:8px 0;transform:translateZ(0);backface-visibility:hidden;will-change:transform;animation:ticker 60s linear infinite}
     .ticker-track::before,.ticker-track::after{content:'';display:inline-block;width:100vw}
     .ticker-track span{display:inline-flex;align-items:center;font-size:14px;white-space:nowrap}
@@ -346,6 +346,7 @@
   NEWS.sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
 
   document.getElementById('today').textContent = new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var setHeaderH=function(){document.documentElement.style.setProperty('--header-h',document.querySelector('header.site').offsetHeight+'px');};setHeaderH();window.addEventListener('resize',setHeaderH);
   document.getElementById('year').textContent = new Date().getFullYear();
 
   function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
