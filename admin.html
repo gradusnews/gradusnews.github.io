@@ -593,11 +593,9 @@ window.buildArticle = function(n){
       o.url = n.url || articlePath(n);
       return o;
     });
-    var t5 = loadTop5().map(function(slug){
-      var found = arr.filter(function(x){ return (x.slug || makeSlug(x.title)) === slug; })[0];
-      if(!found) return null;
-      return { "title": found.title, "url": found.url || articlePath(found), "date": found.date };
-    }).filter(Boolean).slice(0,5);
+    var t5 = loadTop5().slice(0,5).map(function(item){
+      return { "title": item.title, "url": item.url, "date": item.date };
+    });
     var tk = loadTicker().slice(0,10).map(function(x){
       return { "title": x.title, "url": x.url || "" };
     });
@@ -771,8 +769,26 @@ window.buildArticle = function(n){
   };
 
   /* ---------- ТОП 5 ---------- */
-  function loadTop5(){ try{ return JSON.parse(localStorage.getItem(KEY5)) || []; }catch(e){ return []; } }
-  function saveTop5(arr){ localStorage.setItem(KEY5, JSON.stringify(arr.slice(0,5))); renderTop5(); }
+  function loadTop5(){
+    try{
+      var raw = JSON.parse(localStorage.getItem(KEY5)) || [];
+      /* Миграция: старый формат — строки-slug, новый — объекты-снимки */
+      return raw.map(function(x){
+        if(typeof x === 'string'){
+          var found = loadAll().filter(function(n){ return (n.slug || makeSlug(n.title)) === x; })[0];
+          if(found){
+            return { slug: x, title: found.title, url: articlePath(found), date: found.date };
+          }
+          return { slug: x, title: x, url: NEWS_DIR + x + '.html', date: '' };
+        }
+        return x;
+      });
+    }catch(e){ return []; }
+  }
+  function saveTop5(arr){
+    localStorage.setItem(KEY5, JSON.stringify(arr.slice(0,5)));
+    renderTop5();
+  }
 
   function renderTop5Select(){
     var sel = document.getElementById('top5-select');
@@ -784,20 +800,20 @@ window.buildArticle = function(n){
     }).join('');
   }
 
-  window.renderTop5 = function(){
-    var arr = loadAll();
-    var t = loadTop5().filter(function(slug){
-      return arr.some(function(x){ return (x.slug || makeSlug(x.title)) === slug; });
-    });
-    if(t.length !== loadTop5().length){ saveTop5(t); }
+    window.renderTop5 = function(){
+    var t = loadTop5();
     var box = document.getElementById('top5-list');
     if(!box) return;
     if(!t.length){
       box.innerHTML = '<p class="empty-list">ТОП 5 пуст — добавьте новости из списка выше.</p>';
     } else {
-      box.innerHTML = t.map(function(slug,i){
-        var n = arr.filter(function(x){ return (x.slug || makeSlug(x.title)) === slug; })[0];
-        return '<div class="news-item"><div><div class="t">'+escapeHtml(n.title)+'</div></div>'
+      box.innerHTML = t.map(function(item,i){
+        var n = loadAll().filter(function(x){ return (x.slug || makeSlug(x.title)) === item.slug; })[0];
+        var title = n ? n.title : item.title;
+        var meta = n
+          ? escapeHtml(n.category||'') + ' · ' + new Date(n.date).toLocaleString('ru-RU')
+          : (item.date ? new Date(item.date).toLocaleString('ru-RU') : 'нет в черновиках');
+        return '<div class="news-item"><div><div class="t">'+escapeHtml(title)+'</div><div class="m">'+meta+'</div></div>'
           + '<div style="display:flex;gap:6px">'
           + '<button class="btn btn-grey btn-sm" onclick="top5Up('+i+')" title="Выше">↑</button>'
           + '<button class="btn btn-grey btn-sm" onclick="top5Down('+i+')" title="Ниже">↓</button>'
@@ -815,7 +831,9 @@ window.buildArticle = function(n){
     var t = loadTop5();
     if(t.indexOf(slug) !== -1){ say('Эта новость уже в ТОП 5.', false); return; }
     if(t.length >= 5){ say('В ТОП 5 уже 5 новостей — уберите одну, чтобы добавить другую.', false); return; }
-    t.push(slug);
+    var n = loadAll().filter(function(x){ return (x.slug || makeSlug(x.title)) === slug; })[0];
+    if(!n){ say('Новость не найдена.', false); return; }
+    t.push({ slug: slug, title: n.title, url: articlePath(n), date: n.date });
     saveTop5(t);
     say('Новость добавлена в ТОП 5. Она попадёт в data.js при публикации.');
   };
