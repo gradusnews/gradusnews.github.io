@@ -194,6 +194,9 @@
   <div class="panel">
     <h2 style="font-size:18px;margin-bottom:6px">Архив статей</h2>
     <p class="hint" style="margin-top:0">Первой в списке идёт последняя сохранённая статья. Выберите статью и нажмите нужную кнопку.</p>
+        <label for="archive-search">Поиск по архиву</label>
+    <input type="text" id="archive-search" placeholder="Введите слово из заголовка или слага…">
+    <p class="hint" id="archive-count"></p>
     <div class="row">
       <div style="flex:1">
         <label for="archive-select">Сохранённые статьи</label>
@@ -378,9 +381,74 @@ window.buildPlaceholder = function(category){
   }
 
   function loadAll(){ try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } }
-  function saveAll(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); renderList(); renderTop5(); renderTicker(); }
-  function articlePath(n){ return NEWS_DIR + (n.slug || makeSlug(n.title)) + '.html'; }
+  function saveAll(arr){
+    var store = arr.slice();
+    while(true){
+      try{
+        localStorage.setItem(KEY, JSON.stringify(store));
+        storeFull = false;
+        break;
+      }catch(e){
+        if(store.length <= 10){
+          storeFull = true;
+          break;
+        }
+        store.pop(); /* вытесняем самую старую статью — свежие всегда в начале */
+      }
+    }
+    renderList(); renderTop5(); renderTicker();
+  }  function articlePath(n){ return NEWS_DIR + (n.slug || makeSlug(n.title)) + '.html'; }
+    /* ---------- Хранилище: счётчик места и автоуборка ---------- */
+  var KEYP = 'gradus_published_v1';
+  function loadPublished(){ try{ return JSON.parse(localStorage.getItem(KEYP)) || []; }catch(e){ return []; } }
+  function savePublished(arr){ try{ localStorage.setItem(KEYP, JSON.stringify(arr)); }catch(e){} }
 
+  function storageUsage(){
+    var total = 0;
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf('gradus_') === 0){ total += (localStorage.getItem(k)||'').length*2; }
+      }
+    }catch(e){}
+    return total;
+  }
+
+  function renderStorage(){
+    var el = document.getElementById('storage-info');
+    if(!el) return;
+    var used = storageUsage(), q = 5*1024*1024;
+    var pct = Math.round(used/q*100);
+    var txt = used >= 1048576 ? (used/1048576).toFixed(1)+' МБ' : Math.round(used/1024)+' КБ';
+    el.textContent = 'Кэш браузера: ' + txt + ' из ~5 МБ (' + pct + '%)';
+    el.style.color = pct > 75 ? '#c62828' : (pct > 50 ? '#b26a00' : '#888');
+  }
+
+  function slimDrafts(){
+    try{
+      if(storageUsage() < 2.5*1024*1024) return 0;
+      var arr = loadAll();
+      if(!arr.length) return 0;
+      var pub = loadPublished();
+      var t5 = loadTop5().map(function(x){ return x.slug; });
+      var now = Date.now(), LIMIT = 45*24*60*60*1000, changed = 0;
+      arr.forEach(function(n){
+        var slug = n.slug || makeSlug(n.title);
+        var isOld = n.date && (now - new Date(n.date).getTime() > LIMIT);
+        if(isOld && pub.indexOf(slug) !== -1 && t5.indexOf(slug) === -1 && n.content && !n.archived){
+          n.content = '';
+          n.archived = true;
+          changed++;
+        }
+      });
+      if(changed){
+        try{ localStorage.setItem(KEY, JSON.stringify(arr)); }catch(e){}
+        renderList(); renderTop5(); renderTicker(); renderStorage();
+        say('Автоуборка: сжато черновиков — ' + changed + ' (старше 45 дней и уже опубликованы). Статьи на сайте не тронуты.');
+      }
+      return changed;
+    }catch(e){ return 0; }
+  }
   function upsert(n){
     var arr = loadAll();
     if(n.id){
@@ -403,19 +471,37 @@ window.buildPlaceholder = function(category){
     }catch(e){ say('Ошибка: ' + e.message, false); }
   };
 
+    var storeFull = false;
+
   window.renderList = function(){
     var arr = loadAll();
     var sel = document.getElementById('archive-select');
     if(!sel) return;
+    var qEl = document.getElementById('archive-search');
+    var q = qEl ? qEl.value.trim().toLowerCase() : '';
+    var shown = arr.map(function(n,i){ return i; });
+    if(q){
+      shown = shown.filter(function(i){
+        return ((arr[i].title||'') + ' ' + (arr[i].slug||'')).toLowerCase().indexOf(q) !== -1;
+      });
+    }
     if(!arr.length){
       sel.innerHTML = '<option value="">Пока пусто — сохраните первую новость</option>';
-      return;
+    } else if(!shown.length){
+      sel.innerHTML = '<option value="">Ничего не найдено по запросу «'+escapeHtml(q)+'»</option>';
+    } else {
+      sel.innerHTML = shown.map(function(i){
+        var n = arr[i];
+        var d = new Date(n.date);
+        var dt = isNaN(d.getTime()) ? '' : ' · ' + d.toLocaleDateString('ru-RU') + ' ' + ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+        return '<option value="'+i+'">'+escapeHtml(n.title)+' — '+escapeHtml(n.category||'без раздела')+dt+'</option>';
+      }).join('');
     }
-    sel.innerHTML = arr.map(function(n,i){
-      var d = new Date(n.date);
-      var dt = isNaN(d.getTime()) ? '' : ' · ' + d.toLocaleDateString('ru-RU') + ' ' + ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
-      return '<option value="'+i+'">'+escapeHtml(n.title)+' — '+escapeHtml(n.category||'без раздела')+dt+'</option>';
-    }).join('');
+    var cnt = document.getElementById('archive-count');
+    if(cnt){
+      cnt.textContent = 'В архиве: ' + arr.length + ' статей' + (q ? ' · найдено: ' + shown.length : '')
+        + (storeFull ? ' · хранилище заполнено — старые черновики вытесняются, публикациям это не вредит' : '');
+    }
   };
 
   window.archiveIndex = function(){
@@ -581,8 +667,8 @@ window.buildArticle = function(n){
 };
 
   /* ---------- Генерация data.js ---------- */
-  window.buildData = function(){
-    var arr = loadAll();
+  window.buildData = function(list){
+    var arr = Array.isArray(list) ? list.slice() : loadAll();
     arr.sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
     arr = arr.map(function(n){
       var o = {};
@@ -608,8 +694,8 @@ window.buildArticle = function(n){
   };
 
   /* ---------- Генерация sitemap.xml ---------- */
-  window.buildSitemap = function(){
-    var arr = loadAll();
+  window.buildSitemap = function(list){
+    var arr = Array.isArray(list) ? list.slice() : loadAll();
     arr.sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
     var xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
       + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -708,6 +794,7 @@ window.buildArticle = function(n){
         return;
       }
       var newSlug = null;
+      var mergedList = null;
       if(n.title && editor.textContent.trim()){
         n.slug = (n.slug || makeSlug(n.title)).replace(/_+/g,'-');
 
@@ -718,13 +805,13 @@ window.buildArticle = function(n){
 
       var doPublish = function(added){
         try{
-          var arr = loadAll();
+          var arr = mergedList || loadAll();
           if(!arr.length){ say('Нет ни одной новости для публикации.', false); return; }
           arr.sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
 
           /* Служебные файлы — всегда полные */
-          download('data.js', buildData(), 'text/javascript');
-          download('sitemap.xml', buildSitemap(), 'application/xml');
+          download('data.js', buildData(arr), 'text/javascript');
+          download('sitemap.xml', buildSitemap(arr), 'application/xml');
 
           /* Скачиваем только новый файл статьи */
           if(newSlug){
@@ -757,6 +844,7 @@ window.buildArticle = function(n){
                 if(!x.id) x.id = 'imp' + Date.now() + '-' + Math.floor(Math.random()*1000);
                 cur.push(x); added++;
               });
+              mergedList = cur;
               if(added) saveAll(cur);
               doPublish(added);
               return;
@@ -915,11 +1003,24 @@ window.buildArticle = function(n){
     saveTicker(t);
   };
 
-  /* ---------- Старт ---------- */
+     /* ---------- Старт ---------- */
+  document.getElementById('archive-search').addEventListener('input', renderList);
+  document.getElementById('archive-search').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      var sel = document.getElementById('archive-select');
+      if(sel && sel.options.length && sel.options[0].value !== ''){
+        sel.selectedIndex = 0;
+        say('Выбрана первая найденная статья — жмите «✏️ Открыть».');
+      }
+    }
+  });
   setSlugState();
+  slimDrafts();
   renderList();
   renderTop5();
   renderTicker();
+  renderStorage();
   showCode();
 })();
 </script>
