@@ -2,9 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://gradusnews.github.io/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://gradusnews.github.io/news/na-sahaline-nashli-telo-pozhilogo-muzhchiny-u-trassy.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://gradusnews.github.io/news/glavaryu-berdyanskoy-gruppirovki-vynesli-pozhiznennyy-prigovor.html</loc>
@@ -13,7 +19,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gradusnews.github.io/news/gosobvinenie-zaprosilo-pyatnadcat-let-eks-meru-petrozavodska.html</loc>
+    <loc>https://gradusnews.github.io/news/gosobvinenie-zaprosilo-15-let-eks-meru-petrozavodska.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
