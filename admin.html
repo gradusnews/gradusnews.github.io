@@ -340,7 +340,11 @@ window.buildPlaceholder = function(category){
     var src = prompt('Имя фото (например photo1.jpg) или полный URL:', '');
     if(!src) return;
     var alt = prompt('Описание фото (для поисковиков):', '') || 'Фото';
-    document.execCommand('insertHTML', false, '<p><img src="'+escapeAttr(withImg(src))+'" alt="'+escapeAttr(alt)+'"></p>');
+    document.execCommand('insertHTML', false,
+      '<figure contenteditable="false" style="margin:14px 0">'
+      + '<img src="'+escapeAttr(withImg(src))+'" alt="'+escapeAttr(alt)+'" style="max-width:100%">'
+      + '<figcaption style="font-size:13px;color:#777;margin-top:6px;text-align:center">'+escapeHtml(alt)+'</figcaption>'
+      + '</figure><p><br></p>');
   };
 
   function escapeHtml(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -651,6 +655,8 @@ window.buildArticle = function(n){
       + '.content h3{font-size:18px;margin:20px 0 8px}\n'
       + '.content ul,.content ol{margin:0 0 16px 24px}\n'
       + '.content blockquote{border-left:4px solid var(--red);background:var(--grey);padding:12px 16px;margin:16px 0;font-style:italic}\n'
+      + '.content figure{margin:0 0 16px}\n'
+      + '.content figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}\n'
       + '.share{margin:28px 0;padding:16px;background:var(--grey);border-radius:var(--radius);font-size:14px}\n'
       + '.footer{background:var(--dark);color:#bbb;padding:24px 16px;margin-top:40px;text-align:center;font-size:13px}\n'
       + '.footer a{color:#ffd54f}\n'
