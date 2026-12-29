@@ -1449,7 +1449,7 @@ window.buildPlaceholder = function(category){
     list.innerHTML = items.map(function(n){
       var d = new Date(n.date);
       var t = isNaN(d.getTime()) ? '' :
-        ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+        d.toLocaleDateString('ru-RU') + ', ' + ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
       return '<li class="top5-item"><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a>'
         + (t ? '<span class="top5-time">'+t+'</span>' : '')
         + '</li>';
