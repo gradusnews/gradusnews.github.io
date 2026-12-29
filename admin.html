@@ -112,8 +112,8 @@
 
     <label for="excerpt">Краткое описание (анонс на главной и в description)</label>
     <textarea id="excerpt" placeholder="1–2 предложения для карточки новости"></textarea>
-    <label for="image">Ссылка на фото (путь или URL)</label>
-    <input type="text" id="image" placeholder="img/photo1.jpg или https://...">
+    <label for="image">Фото (только имя файла)</label>
+    <input type="text" id="image" placeholder="photo1.jpg или https://...">
 
     <label>Текст новости *</label>
     <div class="toolbar">
@@ -337,14 +337,22 @@ window.buildPlaceholder = function(category){
   };
 
   window.insertImage = function(){
-    var src = prompt('Ссылка на фото (URL или img/имя.jpg):', 'img/');
+    var src = prompt('Имя фото (например photo1.jpg) или полный URL:', '');
     if(!src) return;
     var alt = prompt('Описание фото (для поисковиков):', '') || 'Фото';
-    document.execCommand('insertHTML', false, '<p><img src="'+escapeAttr(src)+'" alt="'+escapeAttr(alt)+'"></p>');
+    document.execCommand('insertHTML', false, '<p><img src="'+escapeAttr(withImg(src))+'" alt="'+escapeAttr(alt)+'"></p>');
   };
 
   function escapeHtml(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function escapeAttr(s){ return escapeHtml(s).replace(/'/g,'&#39;'); }
+  function withImg(name){
+    var f = (name || '').trim();
+    if(!f) return '';
+    if(/^https?:\/\//i.test(f)) return f;
+    if(f.toLowerCase().indexOf('img/') === 0) f = f.slice(4);
+    if(f.toLowerCase().indexOf('/img/') === 0) f = f.slice(5);
+    return 'img/' + f;
+  }
 
   /* ---------- Форма ---------- */
   function getForm(){
@@ -362,7 +370,7 @@ window.buildPlaceholder = function(category){
           .replace(/\s+/g, ' ')
       ),
 
-      image: document.getElementById('image').value.trim(),
+      image: withImg(document.getElementById('image').value),
       content: editor.innerHTML.trim(),
       date: new Date().toISOString()
     };
