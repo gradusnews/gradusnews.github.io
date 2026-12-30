@@ -686,7 +686,7 @@ window.addEventListener('error', function(e){
       + '<a href="https://wa.me/?text=' + encodeURIComponent(n.title + ' ' + fullUrl) + '" target="_blank" rel="noopener">WhatsApp</a>'
       + '</div>';
 
-    return '<!DOCTYPE html>\n<html lang="ru">\n<head>\n'
+       return '<!DOCTYPE html>\n<html lang="ru">\n<head>\n'
       + head
       + '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n' + '<\/script>\n'
       + '<style>\n' + ARTICLE_CSS + '</style>\n'
@@ -698,8 +698,6 @@ window.addEventListener('error', function(e){
       + '<h1 class="title" itemprop="headline">' + escapeHtml(n.title) + '</h1>\n'
       + '<div class="meta"><time datetime="' + iso + '" itemprop="datePublished">' + human + '</time> · ГРАДУС</div>\n'
       + '<span id="article-views"></span>\n'
-      + imgTag + '\n'
-      + imgTag + '\n'
       + imgTag + '\n'
       + '<div class="content" itemprop="articleBody">' + content + '</div>\n'
       + share + '\n'
