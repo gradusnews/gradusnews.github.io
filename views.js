@@ -3,6 +3,11 @@
   var TOKEN = 'y0__wgBENvTyZUIGMySVyCpnsrAGki9Ai9EavJ0ob2bE9wkRrmBbZAw';
   var TTL = 10 * 60 * 1000;
 
+  function toPath(href) {
+    var p = (href || '').replace(/^https?:\/\/[^/]+/, '');
+    if (p.charAt(0) !== '/') p = '/' + p;
+    return p;
+  }
   function keyOf(path) { return path.replace(/[^a-zA-Z0-9]+/g, '-') || 'main'; }
   function fmt(n) { return (+n || 0).toLocaleString('ru-RU'); }
 
@@ -20,9 +25,7 @@
     var key = keyOf(location.pathname);
     var url = location.origin + location.pathname;
 
-    function render(n) {
-      el.innerHTML = eyeSvg() + ' <span>' + fmt(n) + '</span>';
-    }
+    function render(n) { el.innerHTML = eyeSvg() + ' <span>' + fmt(n) + '</span>'; }
 
     function request() {
       var api = 'https://api-metrika.yandex.net/stat/v1/data'
@@ -44,7 +47,7 @@
 
     function refresh() {
       if (document.visibilityState === 'hidden') return;
-      request().then(render).catch(function () {});
+      request().then(render).catch(function (e) { console.warn('[views] статья:', e); });
     }
 
     var cached = null;
@@ -55,7 +58,8 @@
     return;
   }
 
-  /* ---------- Главная и прочие страницы: глазики на карточках ---------- */
+  /* ---------- Главная и остальные страницы ---------- */
+  var VALS = {};
   var styleDone = false;
 
   function addStyle() {
@@ -63,7 +67,8 @@
     styleDone = true;
     var s = document.createElement('style');
     s.textContent = '.card-views{display:inline-flex;align-items:center;gap:4px;'
-      + 'font-size:12px;font-weight:700;color:#777;margin-top:6px}'
+      + 'font-size:12px;font-weight:700;color:#777;margin-left:10px;vertical-align:middle}'
+      + '.card-views.block{display:flex;margin-left:0;margin-top:8px}'
       + '.card-views svg{flex:none;stroke-width:2.5}';
     document.head.appendChild(s);
   }
@@ -71,47 +76,76 @@
   function collectLinks() {
     return Array.prototype.slice.call(document.querySelectorAll('a[href*="news/"]'))
       .filter(function (a) {
+        if (a.closest('#ticker-track')) return false; /* бегущая строка без глазиков */
         return /news\/[a-z0-9-]+\.html/i.test(a.getAttribute('href') || '');
       });
   }
 
+  /* Куда вставить глазик для каждой из четырёх зон */
+  function hostFor(a) {
+    var body = a.closest('.card-body');
+    if (body) {
+      var meta = body.querySelector('.card-meta');
+      return meta ? { box: meta, mode: 'inline' } : { box: body, mode: 'inline' };
+    }
+    var hero = a.closest('.hero-body');
+    if (hero) {
+      var hm = hero.querySelector('.hero-meta');
+      return hm ? { box: hm.parentElement, mode: 'block', after: hm } : { box: hero, mode: 'block' };
+    }
+    var t5 = a.closest('.top5-item');
+    if (t5) return { box: t5, mode: 'inline' };
+    var br = a.closest('.brief-item');
+    if (br) return { box: br, mode: 'inline' };
+    return null;
+  }
+
   function paint(vals) {
     addStyle();
+    var painted = 0;
     collectLinks().forEach(function (a) {
-      var p = (a.getAttribute('href') || '').replace(/^https?:\/\/[^/]+/, '');
-      var n = vals[p];
-      if (n === undefined) return;
-      var box = a.querySelector('.card-views');
+      var p = toPath(a.getAttribute('href'));
+      if (vals[p] === undefined) return;
+      var host = hostFor(a);
+      if (!host) return;
+      var box = host.box.querySelector('.card-views');
       if (!box) {
-        box = document.createElement('span');
-        box.className = 'card-views';
-        a.appendChild(box);
+        box = document.createElement(host.mode === 'block' ? 'div' : 'span');
+        box.className = 'card-views' + (host.mode === 'block' ? ' block' : '');
+        if (host.after && host.after.nextSibling) host.box.insertBefore(box, host.after.nextSibling);
+        else host.box.appendChild(box);
       }
-      box.innerHTML = eyeSvg() + ' <span>' + fmt(n) + '</span>';
+      if (box.dataset.v !== String(vals[p])) {
+        box.dataset.v = String(vals[p]);
+        box.innerHTML = eyeSvg() + ' <span>' + fmt(vals[p]) + '</span>';
+        painted++;
+      }
     });
+    if (painted) console.log('[views] нарисовал глазиков:', painted);
   }
 
   function loadCardViews() {
     var links = collectLinks();
-    if (!links.length) return false;
+    if (!links.length) { console.warn('[views] карточек не найдено'); return false; }
 
     var paths = [], seen = {};
     links.forEach(function (a) {
-      var p = (a.getAttribute('href') || '').replace(/^https?:\/\/[^/]+/, '');
+      var p = toPath(a.getAttribute('href'));
       if (!seen[p]) { seen[p] = 1; paths.push(p); }
     });
+    console.log('[views] найдено карточек:', paths.length);
 
-    var now = Date.now();
-    var vals = {}, need = [];
+    var now = Date.now(), need = [];
     paths.forEach(function (p) {
       var c = null;
       try { c = JSON.parse(localStorage.getItem('pv_' + keyOf(p)) || 'null'); } catch (e) {}
-      if (c) vals[p] = c.n;
+      if (c) VALS[p] = c.n;
       if (!c || now - c.t > TTL) need.push(p);
     });
 
-    if (Object.keys(vals).length) paint(vals);
-    if (!need.length) return true;
+    paint(VALS);
+    if (!need.length) { console.log('[views] всё из кэша'); return true; }
+    console.log('[views] запрашиваю в API:', need.length);
 
     var chunks = [];
     for (var i = 0; i < need.length; i += 20) chunks.push(need.slice(i, i + 20));
@@ -133,33 +167,39 @@
           return r.json();
         })
         .then(function (d) {
+          console.log('[views] API вернул строк:', (d.data || []).length);
           (d.data || []).forEach(function (row) {
             var u = (row.dimensions && row.dimensions[0] && row.dimensions[0].name) || '';
-            var p = u.replace(/^https?:\/\/[^/]+/, '');
-            var n = (row.metrics && row.metrics[0]) || 0;
-            vals[p] = n;
-            try { localStorage.setItem('pv_' + keyOf(p), JSON.stringify({ t: now, n: n })); } catch (e) {}
+            VALS[toPath(u)] = (row.metrics && row.metrics[0]) || 0;
+            try {
+              localStorage.setItem('pv_' + keyOf(toPath(u)), JSON.stringify({ t: now, n: VALS[toPath(u)] }));
+            } catch (e) {}
           });
-          paint(vals);
+          paint(VALS);
         })
-        .catch(function () {});
+        .catch(function (e) { console.warn('[views] ошибка API:', e); });
     });
     return true;
   }
 
-  /* Карточки рисуются скриптом из data.js — пробуем сразу и догоняем с повторами */
+  /* Догоняем перерисовки сетки (пагинация, фильтр рубрик, hero) */
+  var paintTimer = null;
+  var obs = new MutationObserver(function () {
+    clearTimeout(paintTimer);
+    paintTimer = setTimeout(function () { paint(VALS); }, 150);
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+
   var tries = 0;
   function tryCards() {
-    var found = loadCardViews();
-    if (found && tries > 0) return;
-    if (++tries < 40) setTimeout(tryCards, 500);
+    if (collectLinks().length) { loadCardViews(); return; }
+    if (++tries < 20) setTimeout(tryCards, 300);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', tryCards);
   } else {
     tryCards();
   }
-  window.addEventListener('load', function () { tries = 0; tryCards(); });
   setInterval(function () {
     if (document.visibilityState !== 'hidden') loadCardViews();
   }, TTL);
