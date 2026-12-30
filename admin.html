@@ -77,18 +77,18 @@
 }
 
 </style>
-      + '<!-- Yandex.Metrika counter -->\n'
-      + '<script type="text/javascript">\n'
-      + '    (function(m,e,t,r,i,k,a){\n'
-      + '        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};\n'
-      + '        m[i].l=1*new Date();\n'
-      + '        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}\n'
-      + '        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)\n'
-      + '    })(window, document,\'script\',\'https://mc.yandex.ru/metrika/tag.js?id=116380407\', \'ym\');\n'
-      + '    ym(116380407, \'init\', {ssr:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});\n'
-      + '</script>\n'
-      + '<noscript><div><img src="https://mc.yandex.ru/watch/116380407" style="position:absolute; left:-9999px;" alt="" /></div></noscript>\n'
-      + '<!-- /Yandex.Metrika counter -->\n'
+
+
+
+
+
+
+
+
+
+
+
+
 
 <body>
 <div class="wrap">
@@ -622,86 +622,86 @@ window.buildArticle = function(n){
       "articleSection": n.category
     };
     return '<!DOCTYPE html>\n<html lang="ru">\n<head>\n'
-      + '<meta charset="UTF-8">\n'
-      + '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
-      + '<title>' + escapeHtml(n.title) + ' — ГРАДУС</title>\n'
-      + '<meta name="description" content="' + escapeAttr(desc) + '">\n'
-      + '<meta name="robots" content="index, follow">\n'
-      + '<meta name="author" content="ГРАДУС">\n'
-      + '<meta name="theme-color" content="#c62828">\n'
-      + '<link rel="canonical" href="' + escapeAttr(fullUrl) + '">\n'
-      + '<meta property="og:type" content="article">\n'
-      + '<meta property="og:site_name" content="ГРАДУС">\n'
-      + '<meta property="og:title" content="' + escapeAttr(n.title) + '">\n'
-      + '<meta property="og:description" content="' + escapeAttr(desc) + '">\n'
-      + '<meta property="og:url" content="' + escapeAttr(fullUrl) + '">\n'
-      + '<meta property="og:locale" content="ru_RU">\n'
-      + (imgAbs ? '<meta property="og:image" content="'+escapeAttr(imgAbs.indexOf('http')===0?imgAbs:SITE+imgAbs.replace(/^\//,''))+'">\n' : '')
-      + '<meta name="twitter:card" content="summary_large_image">\n'
-      + '<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">\n'
-      + '<!-- Yandex.Metrika counter -->\n'
-      + '<script type="text/javascript">\n'
-      + '(function(m,e,t,r,i,k,a){\n'
-      + 'm[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};\n'
-      + 'm[i].l=1*new Date();\n'
-      + 'for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}\n'
-      + 'k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)\n'
-      + '})(window, document,\'script\',\'https://mc.yandex.ru/metrika/tag.js?id=116380407\', \'ym\');\n'
-      + 'ym(116380407, \'init\', {ssr:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});\n'
-      + '</script>\n'
-      + '<noscript><div><img src="https://mc.yandex.ru/watch/116380407" style="position:absolute; left:-9999px;" alt="" /></div></noscript>\n'
-      + '<!-- /Yandex.Metrika counter -->\n'
 
-      + '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n<\/script>\n'
-      + '<style>\n'
-      + ':root{--red:#c62828;--dark:#1a1a1a;--grey:#f5f5f5;--muted:#777;--radius:10px}\n'
-      + '*{margin:0;padding:0;box-sizing:border-box}\n'
-      + 'html,body{height:100%}\n'
-      + 'body{font-family:-apple-system,\'Segoe UI\',Roboto,Arial,sans-serif;color:#222;line-height:1.7;background:#fff;display:flex;flex-direction:column;min-height:100vh}\n'
-      + 'a{color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px}\n'
-      + 'a:hover{color:#9a1f1f}\n'
-      + 'img{max-width:100%;display:block}\n'
-      + 'header.site{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);position:sticky;top:0;z-index:100}\n'
-      + '.header-inner{max-width:800px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}\n'
-      + '.logo{font-size:26px;font-weight:900;letter-spacing:1px;color:var(--dark);text-decoration:none;display:flex;align-items:center;gap:10px}\n'
-      + '.logo-img{width:48px;height:48px;display:block;border-radius:8px}\n'
-      + '.logo span{color:var(--red)}\n'
-      + '.back{font-size:14px;color:var(--red);text-decoration:none;font-weight:700}\n'
-      + 'main{max-width:800px;margin:0 auto;padding:24px 16px;width:100%;flex:1 0 auto}\n'
-      + '.badge{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:12px;text-transform:uppercase;letter-spacing:.5px}\n'
-      + 'h1.title{font-size:28px;line-height:1.3;font-weight:900;margin:14px 0 10px}\n'
-      + '.meta{font-size:13px;color:var(--muted);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #eee}\n'
-      + '.article-img{margin:0 0 20px}\n'
-      + '.article-img img{display:block;margin:0 auto;border-radius:var(--radius)}\n'
-      + '.article-img figcaption{font-size:12px;color:var(--muted);margin-top:6px;text-align:center}\n'
-      + '.content{font-size:17px}\n'
-      + '.content p{margin:0 0 16px}\n'
-      + '.content h2{font-size:22px;margin:26px 0 10px}\n'
-      + '.content h3{font-size:18px;margin:20px 0 8px}\n'
-      + '.content ul,.content ol{margin:0 0 16px 24px}\n'
-      + '.content blockquote{border-left:4px solid var(--red);background:var(--grey);padding:12px 16px;margin:16px 0;font-style:italic}\n'
-      + '.content figure{margin:0 0 16px}\n'
-      + '.content figure img{margin:0 auto}\n'
-      + '.content figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}\n'
-      + '.content::after{content:"";display:block;height:1px;background:#e0e0e0;margin-top:26px}\n'
-      + '.share{margin:28px 0;padding:16px;background:var(--grey);border-radius:var(--radius);font-size:14px}\n'
-      + '.footer{background:var(--dark);color:#bbb;padding:24px 16px;margin-top:40px;text-align:center;font-size:13px}\n'
-      + '.footer a{color:#ffd54f}\n'
-      + '.btn-back{display:inline-block;background:var(--dark);color:#fff;padding:10px 22px;border-radius:var(--radius);text-decoration:none;font-weight:700;margin-top:24px}\n'
-      + '.btn-back:hover{background:var(--red)}\n'
-      + '@media(min-width:700px){h1.title{font-size:34px}}\n'
-      + '</style>\n      + '<!-- Yandex.Metrika counter -->\n'
-      + '<script type="text/javascript">\n'
-      + '    (function(m,e,t,r,i,k,a){\n'
-      + '        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};\n'
-      + '        m[i].l=1*new Date();\n'
-      + '        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}\n'
-      + '        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)\n'
-      + '    })(window, document,\'script\',\'https://mc.yandex.ru/metrika/tag.js?id=116380407\', \'ym\');\n'
-      + '    ym(116380407, \'init\', {ssr:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});\n'
-      + '</script>\n'
-      + '<noscript><div><img src="https://mc.yandex.ru/watch/116380407" style="position:absolute; left:-9999px;" alt="" /></div></noscript>\n'
-      + '<!-- /Yandex.Metrika counter -->\n'
+
+
+
+
+
+
+
+
+
+
+
+
+
+      + (imgAbs ? '<meta property="og:image" content="'+escapeAttr(imgAbs.indexOf('http')===0?imgAbs:SITE+imgAbs.replace(/^\//,''))+'">\n' : '')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \n<body>\n'
       + '<header class="site"><div class="header-inner"><a class="logo" href="/"><img src="/img/logo.svg" alt="Логотип ГРАДУС" width="48" height="48" class="logo-img">ГРАДУС</a><a class="back" href="/">← Все новости</a></div><!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -716,18 +716,18 @@ window.buildArticle = function(n){
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/116380407" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->\n'
-      + '<main>\n'
-      + '<article itemscope itemtype="https://schema.org/NewsArticle">\n'
-      + '<span class="badge" itemprop="articleSection">' + escapeHtml(n.category) + '</span>\n'
-      + '<h1 class="title" itemprop="headline">' + escapeHtml(n.title) + '</h1>\n'
-      + '<div class="meta"><time datetime="' + iso + '" itemprop="datePublished">' + human + '</time> · ГРАДУС</div>\n'
+
+
+
+
+
       + imgTag + '\n'
-      + '<div class="content" itemprop="articleBody">' + content + '</div>\n'
-      + '<div class="share">Поделиться: <a href="https://t.me/share/url?url=' + encodeURIComponent(fullUrl) + '" target="_blank" rel="noopener">Telegram</a> · <a href="https://vk.com/share.php?url=' + encodeURIComponent(fullUrl) + '" target="_blank" rel="noopener">ВКонтакте</a> · <a href="https://wa.me/?text=' + encodeURIComponent(n.title + ' ' + fullUrl) + '" target="_blank" rel="noopener">WhatsApp</a></div>\n'
-      + '</article>\n'
-      + '<a class="btn-back" href="/">На главную</a>\n'
-      + '</main>\n'
-      + '<footer class="footer">© ГРАДУС — новости происшествий. <a href="/">На главную</a></footer>\n'
+
+
+
+
+
+
       + '</body>\n</html>\n';
 };
 
@@ -751,10 +751,10 @@ window.buildArticle = function(n){
       return { "title": x.title, "url": x.url || "" };
     });
     return '// data.js — лента новостей ГРАДУС (создано админ-панелью)\n'
-      + 'var NEWS = ' + JSON.stringify(arr, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n'
-      + '\n// ТОП 5 — ручная подборка (заполняется в админ-панели)\n'
-      + 'window.TOP5 = ' + JSON.stringify(t5, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n'
-      + '\n// Горячие заголовки бегущей строки (заполняется в админ-панели)\n'
+
+
+
+
       + 'window.TICKER = ' + JSON.stringify(tk, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n';
   };
 
@@ -763,14 +763,14 @@ window.buildArticle = function(n){
     var arr = Array.isArray(list) ? list.slice() : loadAll();
     arr.sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
     var xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
-      + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+
       + '  <url>\n    <loc>' + SITE + '</loc>\n    <lastmod>' + new Date().toISOString().slice(0,10) + '</lastmod>\n    <changefreq>hourly</changefreq>\n    <priority>1.0</priority>\n  </url>\n';
     arr.forEach(function(n){
       xml += '  <url>\n'
-        + '    <loc>' + SITE + escapeHtml(articlePath(n)) + '</loc>\n'
-        + '    <lastmod>' + new Date(n.date).toISOString().slice(0,10) + '</lastmod>\n'
-        + '    <changefreq>weekly</changefreq>\n'
-        + '    <priority>0.8</priority>\n'
+
+
+
+
         + '  </url>\n';
     });
     xml += '</urlset>\n';
