@@ -587,9 +587,10 @@ window.addEventListener('error', function(e){
     + '.content blockquote{border-left:4px solid var(--red);background:#f9f9f9;padding:8px 12px;margin:14px 0;font-style:italic}\n'
     + '.content a{color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px;background:#fdecea;padding:0 3px;border-radius:3px}\n'
     + '.content img{max-width:100%;border-radius:8px}\n'
-    + 'footer{max-width:760px;margin:24px auto 40px;padding:12px 16px 0;color:#999;font-size:13px;border-top:1px solid var(--border)}\n'
-    + 'footer a{color:var(--red);text-decoration:none;font-weight:700}\n';
-
+    + '.btn-back{display:inline-block;background:var(--dark);color:#fff;padding:10px 22px;border-radius:var(--radius);text-decoration:none;font-weight:700;margin-top:24px}\n'
+    + '.btn-back:hover{background:var(--red)}\n'
+    + '.footer{background:var(--dark);color:#bbb;padding:24px 16px;margin-top:40px;text-align:center;font-size:13px}\n'
+    + '.footer a{color:#ffd54f}\n';
   var METRIKA = ''
     + '<!-- Yandex.Metrika counter -->\n'
     + '<script type="text/javascript">\n'
@@ -671,10 +672,11 @@ window.addEventListener('error', function(e){
       + '<div class="meta">' + human + '</div>\n'
       + imgTag + '\n'
       + '<div class="content">' + content + '</div>\n'
-      + '</article></main>\n'
-      + '<footer><a href="/">← Все новости ГРАДУС</a> · gradusnews.github.io</footer>\n'
-      + '</body>\n</html>\n';
-  };
+      + '</article>\n'
+      + '<a class="btn-back" href="/">На главную</a>\n'
+      + '</main>\n'
+      + '<footer class="footer">© ГРАДУС — новости происшествий. <a href="/">На главную</a></footer>\n'
+      + '</body>\n</html>\n';  };
 
   /* ---------- Генерация data.js ---------- */
   window.buildData = function(list){
