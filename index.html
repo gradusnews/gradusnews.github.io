@@ -237,13 +237,11 @@
       text-decoration: underline;
     }
 
-    .ticker-dot {
+    .ticker-sep {
       display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #ffd54f;
-      margin: 0 8px;
+      color: #ffd54f;
+      font-weight: 400;
+      margin: 0 18px;
       flex: 0 0 auto;
     }
 
@@ -921,6 +919,10 @@
         font-size: 17px;
       }
 
+      .ticker-sep {
+        margin: 0 12px;
+      }
+
       .stat {
         padding: 14px 8px;
       }
@@ -1155,7 +1157,7 @@ window.buildPlaceholder = function(category){
     var src = (typeof window.TICKER !== 'undefined' && window.TICKER.length) ? window.TICKER : NEWS.slice(0,10);
     var items = src.map(function(n, i){
       var href = n.url || '#';
-      var dot  = (i < src.length - 1) ? '<span class="ticker-dot"></span>' : '';
+      var dot  = (i < src.length - 1) ? '<span class="ticker-sep">|</span>' : '';
       return '<span><a href="'+esc(href)+'">'+esc(n.title)+'</a>'+dot+'</span>';
     });
     if(!items.length) items = ['<span>Новости появятся скоро</span>'];
