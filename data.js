@@ -540,6 +540,10 @@ window.TOP5 = [
 ];
 window.TICKER = [
   {
+    "title": "Под завалами после удара ВСУ по Льгову могут оставаться люди",
+    "url": ""
+  },
+  {
     "title": "При атаке ВСУ на Херсонскую область погиб человек",
     "url": ""
   },
@@ -569,6 +573,19 @@ window.TICKER = [
   }
 ];
 window.PICKED = [
-  { url: "/news/fsb-zaderzhala-podrostka-s-zazhigatelnym-ustroystvom-v-ozerske.html", title: "ФСБ задержала подростка с зажигательным устройством в Озерске", date: "2026-12-30T12:27:00" },
-  { url: "/news/v-rostove-na-donu-zaderzhali-beneficiara-zavoda-za-moshennichestvo.html", title: "В Ростове-на-Дону задержали бенефициара завода за мошенничество", date: "2026-12-30T12:17:00" }
+  {
+    "url": "news/na-sahaline-nashli-telo-pozhilogo-muzhchiny-u-trassy.html",
+    "title": "На Сахалине нашли тело пожилого мужчины у трассы",
+    "date": "2026-12-29T05:36:44.918Z"
+  },
+  {
+    "url": "news/pensionerku-v-novorossiyske-spasli-cherez-dva-dnya.html",
+    "title": "Пенсионерку в Новороссийске спасли через два дня",
+    "date": "2026-12-30T08:40:49.156Z"
+  },
+  {
+    "url": "news/pri-pozharah-v-tyumenskoy-oblasti-pogibli-chetvero-detey.html",
+    "title": "При пожарах в Тюменской области погибли четверо детей",
+    "date": "2026-12-30T09:32:20.950Z"
+  }
 ];
