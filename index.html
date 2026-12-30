@@ -253,48 +253,20 @@
       animation-play-state: paused;
     }
 
-    /* Плашка «Сейчас» — полностью непрозрачная, поверх размытия */
-    .ticker-label {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 130px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding-left: 16px;
-      background: linear-gradient(90deg, var(--red) 0%, var(--red) 55%, rgba(198, 40, 40, .6) 72%, rgba(198, 40, 40, 0) 100%);
-      color: #fff;
-      font-weight: 700;
-      font-size: 16px;
-      text-transform: uppercase;
-      z-index: 3;
-    }
-
-        .ticker-label span {
-      position: relative;
-      z-index: 1;
-    }
-
-    .ticker-label::before {
-      content: '';
+       .ticker-label--video video {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, #ff1744 0%, #ff1744 42%, #2962ff 58%, #2962ff 100%);
-      background-size: 200% 100%;
-      -webkit-mask-image: linear-gradient(90deg, #000 55%, rgba(0,0,0,.6) 72%, rgba(0,0,0,0) 100%);
-      mask-image: linear-gradient(90deg, #000 55%, rgba(0,0,0,.6) 72%, rgba(0,0,0,0) 100%);
-      animation: siren-pulse 1.6s linear infinite;
-      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      mix-blend-mode: screen;
     }
 
-    @keyframes siren-pulse {
-      0% { background-position: 0% 0; opacity: .95; }
-      40% { opacity: .95; }
-      50% { background-position: 100% 0; opacity: .25; }
-      60% { opacity: .95; }
-      100% { background-position: 0% 0; opacity: .95; }
+    .ticker-label--video > span {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 1px 3px rgba(0,0,0,.6);
     }
 
 
@@ -303,12 +275,8 @@
       display: none;
     }
 
-        @media (prefers-reduced-motion: reduce) {
+    @media (prefers-reduced-motion: reduce) {
       .ticker-track {
-        animation: none;
-      }
-
-      .ticker-label::before {
         animation: none;
       }
     }
@@ -1119,7 +1087,10 @@
 <div class="ticker" aria-label="Лента заголовков">
   <div class="ticker-blur"></div>
   <div class="ticker-track" id="ticker-track"><span>Загрузка новостей…</span></div>
-  <div class="ticker-label"><span>Сейчас</span></div>
+  <div class="ticker-label ticker-label--video">
+    <video autoplay muted loop playsinline src="img/label-siren.mp4"></video>
+    <span>Сейчас</span>
+  </div>
 </div>
 <main>
   <h1 class="page-title">Новости происшествий — ГРАДУС</h1>
@@ -1264,8 +1235,26 @@ window.buildPlaceholder = function(category){
   function renderPagination(tp, total){
     if(tp <= 1){ pagin.hidden = true; pageInfo.hidden = true; return; }
     var html = '<button class="page-btn" data-page="prev" '+(page===1?'disabled':'')+'>‹</button>';
-    for(var i=1;i<=tp;i++){
+    function num(i){
       html += '<button class="page-btn'+(i===page?' active':'')+'" data-page="'+i+'">'+i+'</button>';
+    }
+    function dots(){
+      html += '<span class="page-btn" style="border:none;background:none;cursor:default;pointer-events:none">…</span>';
+    }
+    if(tp <= 6){
+      for(var i=1;i<=tp;i++) num(i);
+    } else if(page <= 5){
+      for(var j=1;j<=5;j++) num(j);
+      dots();
+      num(tp);
+    } else {
+      num(1);
+      dots();
+      var from = Math.max(2, page-1), to = Math.min(tp-1, page+1);
+      if(from > 2) dots();
+      for(var k=from;k<=to;k++) num(k);
+      if(to < tp-1) dots();
+      num(tp);
     }
     html += '<button class="page-btn" data-page="next" '+(page===tp?'disabled':'')+'>›</button>';
     pagin.innerHTML = html;
