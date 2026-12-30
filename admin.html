@@ -77,11 +77,11 @@
   <div class="panel">
     <div class="row">
       <div>
-        <label for="title">Заголовок *</label>
+        <label for="title">ЗАГОЛОВОК *</label>
         <input type="text" id="title" placeholder="Например: В Донецке произошло ДТП">
       </div>
       <div style="flex:0 0 180px">
-        <label for="category">Категория</label>
+        <label for="category">КАТЕГОРИЯ</label>
         <select id="category">
           <option value="">— выберите раздел —</option>
           <option>ДТП</option>
@@ -93,19 +93,19 @@
       </div>
     </div>
 
-    <label for="slug">Slug статьи <span id="slug-state" class="slug-state slug-auto">авто</span></label>
+    <label for="slug">SLUG СТАТЬИ <span id="slug-state" class="slug-state slug-auto">авто</span></label>
     <div class="slug-wrap">
       <input type="text" id="slug" placeholder="v-donetske-proizoshlo-dtp">
       <button type="button" onclick="regenSlug()" title="Сгенерировать из заголовка заново">↻ Из заголовка</button>
     </div>
     <p class="hint">Статья сохранится в файл <span id="url-preview" style="font-family:monospace">news/…</span>. Ручная правка slug отключает автогенерацию, вернуть её можно кнопкой «↻».</p>
 
-    <label for="excerpt">Краткое описание (анонс на главной и в description)</label>
+    <label for="excerpt">ОПИСАНИЕ</label>
     <textarea id="excerpt" placeholder="1–2 предложения для карточки новости"></textarea>
-    <label for="image">Фото (только имя файла)</label>
+    <label for="image">ФОТО (ТОЛЬКО ИМЯ ФАЙЛА)</label>
     <input type="text" id="image" placeholder="photo1.jpg или https://...">
 
-    <label>Текст новости *</label>
+    <label>ТЕКСТ НОВОСТИ *</label>
     <div class="toolbar">
       <button type="button" onclick="fmt('bold')" title="Жирный">Ж</button>
       <button type="button" onclick="fmt('italic')" title="Курсив">К</button>
@@ -126,7 +126,7 @@
   </div>
 
   <div class="panel">
-    <h2 style="font-size:18px;margin-bottom:10px">Действия</h2>
+    <h2 style="font-size:18px;margin-bottom:10px">ДЕЙСТВИЯ</h2>
     <div class="btns">
       <button class="btn btn-grey" onclick="saveDraft()">💾 Сохранить в админке</button>
       <button class="btn btn-red" onclick="publish()">🚀 Опубликовать (все статьи + data.js + sitemap)</button>
@@ -139,7 +139,7 @@
   </div>
 
   <div class="panel">
-    <h2 style="font-size:18px;margin-bottom:6px">ТОП 5 — правая колонка на главной</h2>
+    <h2 style="font-size:18px;margin-bottom:6px">ТОП 5</h2>
     <p class="hint" style="margin-top:0">Выбирайте из сохранённых новостей. Новая встаёт первой. Порядок в списке = порядок показа на сайте. Максимум 5. Состав попадает в data.js при публикации.</p>
     <div class="row">
       <div style="flex:1">
@@ -154,7 +154,7 @@
   </div>
 
   <div class="panel">
-    <h2 style="font-size:18px;margin-bottom:6px">Бегущая строка — горячие заголовки</h2>
+    <h2 style="font-size:18px;margin-bottom:6px">БЕГУЩАЯ СТРОКА</h2>
     <p class="hint" style="margin-top:0">Заголовки вписываются вручную, новая встаёт первой. Без ссылки заголовок ведёт на главную. Максимум 10. Порядок = порядок показа. Попадает в data.js при публикации.</p>
     <div class="row">
       <div style="flex:2">
@@ -173,7 +173,7 @@
   </div>
 
   <div class="panel">
-    <h2 style="font-size:18px;margin-bottom:10px">Предпросмотр кода</h2>
+    <h2 style="font-size:18px;margin-bottom:10px">ПРЕДПРОСМОТР КОДА</h2>
     <select id="code-view" style="margin-bottom:10px">
       <option value="article">article.html (статья)</option>
       <option value="data">data.js</option>
@@ -186,14 +186,14 @@
   </div>
 
   <div class="panel">
-    <h2 style="font-size:18px;margin-bottom:6px">Архив статей</h2>
+    <h2 style="font-size:18px;margin-bottom:6px">АРХИВ СТАТЕЙ</h2>
     <p class="hint" style="margin-top:0">Первой в списке идёт последняя сохранённая статья. Выберите статью и нажмите нужную кнопку.</p>
-    <label for="archive-search">Поиск по архиву</label>
+    <label for="archive-search">ПОИСК ПО АРХИВУ</label>
     <input type="text" id="archive-search" placeholder="Введите слово из заголовка или слага…">
     <p class="hint" id="archive-count"></p>
     <div class="row">
       <div style="flex:1">
-        <label for="archive-select">Сохранённые статьи</label>
+        <label for="archive-select">СОХРАНЁННЫЕ СТАТЬИ</label>
         <select id="archive-select"></select>
       </div>
       <div style="flex:0 0 auto;display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap">
