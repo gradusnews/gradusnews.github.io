@@ -581,6 +581,8 @@ window.addEventListener('error', function(e){
     + '.badge{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:12px;text-transform:uppercase;letter-spacing:.5px}\n'
     + 'h1.title{font-size:28px;line-height:1.3;font-weight:900;margin:14px 0 10px}\n'
     + '.meta{font-size:13px;color:var(--muted);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #eee}\n'
+    + '#article-views{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;font-weight:700}\n'
+    + '#article-views svg{flex:none;stroke-width:2.5}\n'
     + '.article-img{margin:0 0 20px}\n'
     + '.article-img img{display:block;margin:0 auto;border-radius:var(--radius)}\n'
     + '.article-img figcaption{font-size:12px;color:var(--muted);margin-top:6px;text-align:center}\n'
@@ -695,6 +697,9 @@ window.addEventListener('error', function(e){
       + '<span class="badge" itemprop="articleSection">' + escapeHtml(category) + '</span>\n'
       + '<h1 class="title" itemprop="headline">' + escapeHtml(n.title) + '</h1>\n'
       + '<div class="meta"><time datetime="' + iso + '" itemprop="datePublished">' + human + '</time> · ГРАДУС</div>\n'
+      + '<div class="meta"><time datetime="' + iso + '" itemprop="datePublished">' + human + '</time> · ГРАДУС</div>\n'
+      + '<span id="article-views"></span>\n'
+      + imgTag + '\n'
       + imgTag + '\n'
       + '<div class="content" itemprop="articleBody">' + content + '</div>\n'
       + share + '\n'
@@ -702,6 +707,7 @@ window.addEventListener('error', function(e){
       + '<a class="btn-back" href="/">На главную</a>\n'
       + '</main>\n'
       + '<footer class="footer">© ГРАДУС — новости происшествий. <a href="/">На главную</a></footer>\n'
+      + '<script src="/views.js" defer><\/script>\n'
       + '</body>\n</html>\n';
   };
 
