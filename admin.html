@@ -154,6 +154,21 @@
   </div>
 
   <div class="panel">
+    <h2 style="font-size:18px;margin-bottom:6px">ВЫБОР РЕДАКЦИИ</h2>
+    <p class="hint" style="margin-top:0">Выбирайте из сохранённых новостей. Новая встаёт первой. Порядок в списке = порядок показа на сайте. Максимум 5. Состав попадает в data.js при публикации.</p>
+    <div class="row">
+      <div style="flex:1">
+        <label for="picked-select">Добавить новость в «Выбор редакции»</label>
+        <select id="picked-select"></select>
+      </div>
+      <div style="flex:0 0 auto;display:flex;align-items:flex-end">
+        <button class="btn btn-grey" onclick="pickedAdd()">➕ Добавить</button>
+      </div>
+    </div>
+    <div id="picked-list"></div>
+  </div>
+
+  <div class="panel">
     <h2 style="font-size:18px;margin-bottom:6px">БЕГУЩАЯ СТРОКА</h2>
     <p class="hint" style="margin-top:0">Заголовки вписываются вручную, новая встаёт первой. Без ссылки заголовок ведёт на главную. Максимум 10. Порядок = порядок показа. Попадает в data.js при публикации.</p>
     <div class="row">
@@ -217,6 +232,7 @@ window.addEventListener('error', function(e){
   var KEY = 'gradus_news_v1';
   var KEY5 = 'gradus_top5_v1';
   var KEYT = 'gradus_ticker_v1';
+  var KEY_PICKED = 'gradus_picked_v1';
   var SITE = 'https://gradusnews.github.io/';
   var NEWS_DIR = 'news/';
   var editor = document.getElementById('editor');
@@ -400,7 +416,7 @@ window.addEventListener('error', function(e){
         store.pop(); /* вытесняем самую старую статью — свежие всегда в начале */
       }
     }
-    renderList(); renderTop5(); renderTicker();
+    renderList(); renderTop5(); renderTicker(); renderPicked();
   }
 
   function articlePath(n){ return NEWS_DIR + (n.slug || makeSlug(n.title)) + '.html'; }
@@ -728,10 +744,14 @@ window.addEventListener('error', function(e){
     var tk = loadTicker().slice(0,10).map(function(x){
       return { "title": x.title, "url": x.url || "" };
     });
+    var pk = loadPicked().slice(0,5).map(function(item){
+      return { "url": item.url, "title": item.title, "date": item.date };
+    });
     return '// data.js — лента новостей ГРАДУС (создано админ-панелью)\n'
       + 'var NEWS = ' + JSON.stringify(arr, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n'
       + 'window.TOP5 = ' + JSON.stringify(t5, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n'
-      + 'window.TICKER = ' + JSON.stringify(tk, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n';
+      + 'window.TICKER = ' + JSON.stringify(tk, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n'
+      + 'window.PICKED = ' + JSON.stringify(pk, null, 2).replace(/<\/script>/gi, '<\\/script>') + ';\n';
   };
 
   /* ---------- Генерация sitemap.xml ---------- */
@@ -986,6 +1006,72 @@ window.addEventListener('error', function(e){
     saveTop5(t);
   };
 
+  /* ---------- Выбор редакции: как ТОП 5, хранится в localStorage ---------- */
+  function loadPicked(){
+    try{ return JSON.parse(localStorage.getItem(KEY_PICKED)) || []; }catch(e){ return []; }
+  }
+  function savePicked(arr){
+    try{ localStorage.setItem(KEY_PICKED, JSON.stringify(arr.slice(0,5))); }catch(e){}
+    renderPicked();
+  }
+  function renderPickedSelect(){
+    var sel = document.getElementById('picked-select');
+    if(!sel) return;
+    sel.innerHTML = loadAll().map(function(n){
+      return '<option value="'+escapeAttr(articlePath(n))+'">'+escapeHtml(n.title)+'</option>';
+    }).join('');
+  }
+  window.renderPicked = function(){
+    var t = loadPicked();
+    var box = document.getElementById('picked-list');
+    if(!box) return;
+    if(!t.length){
+      box.innerHTML = '<p class="empty-list">Выбор редакции пуст — добавьте новости из списка выше.</p>';
+    } else {
+      box.innerHTML = t.map(function(item,i){
+        var n = loadAll().filter(function(x){ return articlePath(x) === item.url; })[0];
+        var title = n ? n.title : item.title;
+        var meta = n
+          ? escapeHtml(n.category||'') + ' · ' + new Date(n.date).toLocaleString('ru-RU')
+          : (item.date ? new Date(item.date).toLocaleString('ru-RU') : 'нет в черновиках');
+        return '<div class="news-item"><div><div class="t">'+escapeHtml(title)+'</div><div class="m">'+meta+'</div></div>'
+          + '<div style="display:flex;gap:6px">'
+          + '<button class="btn btn-grey btn-sm" onclick="pickedUp('+i+')" title="Выше">↑</button>'
+          + '<button class="btn btn-grey btn-sm" onclick="pickedDown('+i+')" title="Ниже">↓</button>'
+          + '<button class="btn btn-grey btn-sm" onclick="pickedDel('+i+')" title="Убрать">✕</button>'
+          + '</div></div>';
+      }).join('');
+    }
+    renderPickedSelect();
+  };
+  window.pickedAdd = function(){
+    var sel = document.getElementById('picked-select');
+    if(!sel || !sel.value){ say('Сначала сохраните новость — список пуст.', false); return; }
+    var url = sel.value;
+    var t = loadPicked();
+    if(t.some(function(x){ return x.url === url; })){ say('Эта новость уже в блоке.', false); return; }
+    if(t.length >= 5){ say('В блоке уже 5 новостей — уберите одну, чтобы добавить другую.', false); return; }
+    var n = loadAll().filter(function(x){ return articlePath(x) === url; })[0];
+    if(!n){ say('Новость не найдена.', false); return; }
+    t.unshift({ slug: n.slug || makeSlug(n.title), title: n.title, url: articlePath(n), date: n.date });
+    savePicked(t);
+    say('Новость добавлена в «Выбор редакции». Она попадёт в data.js при публикации.');
+  };
+  window.pickedUp = function(i){
+    var t = loadPicked(); if(i <= 0) return;
+    var x = t[i]; t[i] = t[i-1]; t[i-1] = x;
+    savePicked(t);
+  };
+  window.pickedDown = function(i){
+    var t = loadPicked(); if(i >= t.length - 1) return;
+    var x = t[i]; t[i] = t[i+1]; t[i+1] = x;
+    savePicked(t);
+  };
+  window.pickedDel = function(i){
+    var t = loadPicked(); t.splice(i,1);
+    savePicked(t);
+  };
+
   /* ---------- Бегущая строка: ручные заголовки ---------- */
   function loadTicker(){ try{ return JSON.parse(localStorage.getItem(KEYT)) || []; }catch(e){ return []; } }
   function saveTicker(arr){ localStorage.setItem(KEYT, JSON.stringify(arr.slice(0,10))); renderTicker(); }
@@ -1063,8 +1149,26 @@ window.addEventListener('error', function(e){
   renderList();
   renderTop5();
   renderTicker();
+  renderPicked();
   renderStorage();
   showCode();
+
+  /* Разовая миграция: если в памяти ещё нет «Выбора редакции», подтягиваем его
+     из опубликованного data.js — текущий состав блока не потеряется */
+  if(!loadPicked().length){
+    fetch(SITE + 'data.js?v=' + Date.now())
+      .then(function(r){ return r.text(); })
+      .then(function(txt){
+        var m = txt.match(/window\.PICKED\s*=\s*(\[[\s\S]*?\])\s*;/);
+        if(m){
+          try{
+            var pk = JSON.parse(m[1]);
+            if(Array.isArray(pk) && pk.length) savePicked(pk);
+          }catch(e){}
+        }
+      })
+      .catch(function(){});
+  }
 })();
 </script>
 

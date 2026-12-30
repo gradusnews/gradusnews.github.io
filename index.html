@@ -1340,7 +1340,7 @@ window.buildPlaceholder = function(category){
   /* ===== Выбор редакции: ручной список из data.js (window.PICKED) ===== */
   function pickedHTML(excludeUrls){
     var items = (typeof window.PICKED !== 'undefined')
-      ? window.PICKED.filter(function(n){ return excludeUrls.indexOf(n.url) === -1; }).slice(0, 4)
+      ? window.PICKED.filter(function(n){ return excludeUrls.indexOf(n.url) === -1; }).slice(0, 5)
       : [];
     if(!items.length) return '';
     var rows = items.map(function(n, i){
