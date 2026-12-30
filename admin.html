@@ -589,8 +589,12 @@ window.addEventListener('error', function(e){
     + '.content img{max-width:100%;border-radius:8px}\n'
     + '.btn-back{display:inline-block;background:var(--dark);color:#fff;padding:10px 22px;border-radius:var(--radius);text-decoration:none;font-weight:700;margin-top:24px}\n'
     + '.btn-back:hover{background:var(--red)}\n'
+    + '.share{margin:28px 0;padding:16px;background:var(--grey);border-radius:var(--radius);font-size:14px}\n'
+    + '.btn-back{display:inline-block;background:var(--dark);color:#fff;padding:10px 22px;border-radius:var(--radius);text-decoration:none;font-weight:700;margin-top:24px}\n'
+    + '.btn-back:hover{background:var(--red)}\n'
     + '.footer{background:var(--dark);color:#bbb;padding:24px 16px;margin-top:40px;text-align:center;font-size:13px}\n'
     + '.footer a{color:#ffd54f}\n';
+
   var METRIKA = ''
     + '<!-- Yandex.Metrika counter -->\n'
     + '<script type="text/javascript">\n'
@@ -634,6 +638,13 @@ window.addEventListener('error', function(e){
       + '</figcaption></figure>';
 
     var desc = n.excerpt || n.title;
+        var enc = encodeURIComponent(fullUrl);
+    var share = '<div class="share">Поделиться: '
+      + '<a href="https://t.me/share/url?url=' + enc + '" target="_blank" rel="noopener">Telegram</a> · '
+      + '<a href="https://vk.com/share.php?url=' + enc + '" target="_blank" rel="noopener">ВКонтакте</a> · '
+      + '<a href="https://wa.me/?text=' + encodeURIComponent(n.title + ' ' + fullUrl) + '" target="_blank" rel="noopener">WhatsApp</a>'
+      + '</div>';
+
     var ld = {
       "@context":"https://schema.org",
       "@type":"NewsArticle",
@@ -672,6 +683,7 @@ window.addEventListener('error', function(e){
       + '<div class="meta">' + human + '</div>\n'
       + imgTag + '\n'
       + '<div class="content">' + content + '</div>\n'
+      + share + '\n'
       + '</article>\n'
       + '<a class="btn-back" href="/">На главную</a>\n'
       + '</main>\n'
