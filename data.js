@@ -568,3 +568,7 @@ window.TICKER = [
     "url": ""
   }
 ];
+window.PICKED = [
+  { url: "/news/fsb-zaderzhala-podrostka-s-zazhigatelnym-ustroystvom-v-ozerske.html", title: "ФСБ задержала подростка с зажигательным устройством в Озерске", date: "2026-12-30T12:27:00" },
+  { url: "/news/v-rostove-na-donu-zaderzhali-beneficiara-zavoda-za-moshennichestvo.html", title: "В Ростове-на-Дону задержали бенефициара завода за мошенничество", date: "2026-12-30T12:17:00" }
+];
