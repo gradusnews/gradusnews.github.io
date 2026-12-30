@@ -1159,8 +1159,10 @@
 <noscript><p style="text-align:center;padding:20px">Включите JavaScript, чтобы видеть ленту новостей ГРАДУС.</p></noscript>
 
 <script src="data.js"></script>
+<script src="/views.js" defer></script>
 <script>
 (function(){
+  var PAGE = 10, page = 1;
   var PAGE = 10, page = 1;
   var grid = document.getElementById('news-grid');
   var empty = document.getElementById('empty');
