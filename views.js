@@ -1,5 +1,5 @@
 (function () {
-  var COUNTER_ID = '33adc4d5974a489fa2a42179939529ba';   // номер твоего счётчика Метрики
+  var COUNTER_ID = '116380407';   // номер твоего счётчика Метрики
   var TOKEN = 'y0__wgBENvTyZUIGMySVyCpnsrAGki9Ai9EavJ0ob2bE9wkRrmBbZAw';     // OAuth-токен (только для чтения!)
   var TTL = 10 * 60 * 1000;      // обновление раз в 10 минут
   var el = document.getElementById('article-views');
