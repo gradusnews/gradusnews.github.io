@@ -253,7 +253,26 @@
       animation-play-state: paused;
     }
 
-       .ticker-label--video video {
+    /* Плашка «Сейчас» — полностью непрозрачная, поверх размытия */
+    .ticker-label {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 0;
+      background: transparent;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      text-transform: uppercase;
+      z-index: 3;
+    }
+    
+        .ticker-label--video video {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -268,7 +287,6 @@
       z-index: 1;
       text-shadow: 0 1px 3px rgba(0,0,0,.6);
     }
-
 
     /* Зона затемнения в цвет плашки «Сейчас» */
     .ticker-blur {
@@ -1087,7 +1105,7 @@
 <div class="ticker" aria-label="Лента заголовков">
   <div class="ticker-blur"></div>
   <div class="ticker-track" id="ticker-track"><span>Загрузка новостей…</span></div>
-  <div class="ticker-label ticker-label--video">
+    <div class="ticker-label ticker-label--video">
     <video autoplay muted loop playsinline src="img/label-siren.mp4"></video>
     <span>Сейчас</span>
   </div>
