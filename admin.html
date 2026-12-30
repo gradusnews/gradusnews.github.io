@@ -77,7 +77,19 @@
 }
 
 </style>
-</head>
+      + '<!-- Yandex.Metrika counter -->\n'
+      + '<script type="text/javascript">\n'
+      + '    (function(m,e,t,r,i,k,a){\n'
+      + '        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};\n'
+      + '        m[i].l=1*new Date();\n'
+      + '        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}\n'
+      + '        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)\n'
+      + '    })(window, document,\'script\',\'https://mc.yandex.ru/metrika/tag.js?id=116380407\', \'ym\');\n'
+      + '    ym(116380407, \'init\', {ssr:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});\n'
+      + '</script>\n'
+      + '<noscript><div><img src="https://mc.yandex.ru/watch/116380407" style="position:absolute; left:-9999px;" alt="" /></div></noscript>\n'
+      + '<!-- /Yandex.Metrika counter -->\n'
+
 <body>
 <div class="wrap">
   <div class="logo-mini">ГРАДУС · админ-панель</div>
@@ -627,6 +639,19 @@ window.buildArticle = function(n){
       + (imgAbs ? '<meta property="og:image" content="'+escapeAttr(imgAbs.indexOf('http')===0?imgAbs:SITE+imgAbs.replace(/^\//,''))+'">\n' : '')
       + '<meta name="twitter:card" content="summary_large_image">\n'
       + '<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">\n'
+      + '<!-- Yandex.Metrika counter -->\n'
+      + '<script type="text/javascript">\n'
+      + '(function(m,e,t,r,i,k,a){\n'
+      + 'm[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};\n'
+      + 'm[i].l=1*new Date();\n'
+      + 'for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}\n'
+      + 'k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)\n'
+      + '})(window, document,\'script\',\'https://mc.yandex.ru/metrika/tag.js?id=116380407\', \'ym\');\n'
+      + 'ym(116380407, \'init\', {ssr:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});\n'
+      + '</script>\n'
+      + '<noscript><div><img src="https://mc.yandex.ru/watch/116380407" style="position:absolute; left:-9999px;" alt="" /></div></noscript>\n'
+      + '<!-- /Yandex.Metrika counter -->\n'
+
       + '<script type="application/ld+json">\n' + JSON.stringify(ld, null, 2) + '\n<\/script>\n'
       + '<style>\n'
       + ':root{--red:#c62828;--dark:#1a1a1a;--grey:#f5f5f5;--muted:#777;--radius:10px}\n'
@@ -665,7 +690,19 @@ window.buildArticle = function(n){
       + '.btn-back{display:inline-block;background:var(--dark);color:#fff;padding:10px 22px;border-radius:var(--radius);text-decoration:none;font-weight:700;margin-top:24px}\n'
       + '.btn-back:hover{background:var(--red)}\n'
       + '@media(min-width:700px){h1.title{font-size:34px}}\n'
-      + '</style>\n</head>\n<body>\n'
+      + '</style>\n      + '<!-- Yandex.Metrika counter -->\n'
+      + '<script type="text/javascript">\n'
+      + '    (function(m,e,t,r,i,k,a){\n'
+      + '        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};\n'
+      + '        m[i].l=1*new Date();\n'
+      + '        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}\n'
+      + '        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)\n'
+      + '    })(window, document,\'script\',\'https://mc.yandex.ru/metrika/tag.js?id=116380407\', \'ym\');\n'
+      + '    ym(116380407, \'init\', {ssr:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});\n'
+      + '</script>\n'
+      + '<noscript><div><img src="https://mc.yandex.ru/watch/116380407" style="position:absolute; left:-9999px;" alt="" /></div></noscript>\n'
+      + '<!-- /Yandex.Metrika counter -->\n'
+\n<body>\n'
       + '<header class="site"><div class="header-inner"><a class="logo" href="/"><img src="/img/logo.svg" alt="Логотип ГРАДУС" width="48" height="48" class="logo-img">ГРАДУС</a><a class="back" href="/">← Все новости</a></div></header>\n'
       + '<main>\n'
       + '<article itemscope itemtype="https://schema.org/NewsArticle">\n'
