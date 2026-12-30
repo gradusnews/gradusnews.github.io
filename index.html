@@ -9,6 +9,9 @@
   <meta name="robots" content="index, follow">
   <meta name="author" content="ГРАДУС">
   <meta name="theme-color" content="#c62828">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="canonical" href="https://gradusnews.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ГРАДУС">
@@ -19,7 +22,6 @@
   <meta property="og:image" content="https://gradusnews.github.io/img/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/x-icon" href="/img/favicon.ico?v=2">
-
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -33,8 +35,8 @@
   </script>
   <noscript><div><img src="https://mc.yandex.ru/watch/116380407" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <!-- /Yandex.Metrika counter -->
-
   <script type="application/ld+json">
+
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -58,7 +60,6 @@
     "logo": "https://gradusnews.github.io/img/logo.png"
   }
   </script>
-
   <style>
     /* ===== Переменные и база ===== */
     :root {
@@ -83,7 +84,7 @@
     }
 
     body {
-      font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-family: 'Golos Text', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
       color: var(--text);
       background: #fff;
       line-height: 1.6;
@@ -110,8 +111,8 @@
 
     /* ===== Шапка ===== */
     header.site {
-      position: relative;
-      z-index: 100;
+     position: relative;
+     z-index: 100;
       background: #fff url('/img/header-bg.jpg') center / cover no-repeat;
       box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
     }
@@ -273,8 +274,8 @@
       text-transform: uppercase;
       z-index: 3;
     }
-
-    .ticker-label--video video {
+    
+        .ticker-label--video video {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -469,11 +470,12 @@
       border: 1px solid #eee;
       border-radius: var(--radius);
       overflow: hidden;
-      transition: box-shadow .2s;
+      transition: box-shadow .2s, transform .2s;
     }
 
     .hero-card:hover {
-      box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+      transform: translateY(-2px);
     }
 
     .hero-img {
@@ -577,10 +579,6 @@
       transform: scale(1.07);
     }
 
-    article.card:hover .card-img-wrap img {
-      transform: scale(1.04);
-    }
-
     .card-body {
       padding: 14px 16px 16px;
       display: flex;
@@ -638,6 +636,61 @@
     .empty {
       padding: 40px 16px;
       text-align: center;
+      color: var(--muted);
+    }
+
+    /* ===== Выбор редакции (внутри сетки «Все новости») ===== */
+    .picked-block {
+      grid-column: 1 / -1;
+    }
+
+    .picked {
+      background: var(--grey);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .picked-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid var(--red);
+    }
+
+    .picked-item {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e6e6e6;
+    }
+
+    .picked-item:last-child {
+      border-bottom: none;
+    }
+
+    .picked-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--red);
+      flex: 0 0 auto;
+    }
+
+    .picked-item a {
+      color: var(--dark);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .picked-item a:hover {
+      color: var(--red);
+      text-decoration: underline;
+    }
+
+    .picked-time {
+      font-size: 12px;
       color: var(--muted);
     }
 
@@ -741,61 +794,6 @@
     .brief-item a:hover {
       color: var(--red);
       text-decoration: underline;
-    }
-
-    /* ===== Выбор редакции (внутри сетки «Все новости») ===== */
-    .picked-block {
-      grid-column: 1 / -1;
-    }
-
-    .picked {
-      background: var(--grey);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-    }
-
-    .picked-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin: 0 0 12px;
-      padding-left: 12px;
-      border-left: 4px solid var(--red);
-    }
-
-    .picked-item {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid #e6e6e6;
-    }
-
-    .picked-item:last-child {
-      border-bottom: none;
-    }
-
-    .picked-num {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--red);
-      flex: 0 0 auto;
-    }
-
-    .picked-item a {
-      color: var(--dark);
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .picked-item a:hover {
-      color: var(--red);
-      text-decoration: underline;
-    }
-
-    .picked-time {
-      font-size: 12px;
-      color: var(--muted);
     }
 
     /* ===== Пагинация ===== */
@@ -1003,16 +1001,6 @@
       }
     }
 
-    @media (min-width: 700px) {
-      h1.page-title {
-        font-size: 30px;
-      }
-
-      .header-date {
-        font-size: 14px;
-      }
-    }
-
     /* ===== Разделительная линия под HERO ===== */
     .hero-separator {
       height: 2px;
@@ -1021,12 +1009,10 @@
       margin: 34px 0;
     }
 
-    /* ===== ТОП 5 — карточка в правой колонке ===== */
+    /* ===== ТОП 5 — отдельным блоком после ленты ===== */
     .content-row {
       display: grid;
-      grid-template-columns: 1fr 320px;
-      gap: 32px;
-      align-items: start;
+      grid-template-columns: 1fr;
     }
 
     .top5-wrapper {
@@ -1034,7 +1020,7 @@
       border: 1px solid #eee;
       border-radius: var(--radius);
       padding: 20px;
-      margin-top: 80px;
+      margin-top: 26px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
     }
 
@@ -1094,17 +1080,7 @@
       padding: 6px 0 2px;
     }
 
-    @media (max-width: 960px) {
-      .content-row {
-        grid-template-columns: 1fr;
-      }
-
-      .top5-wrapper {
-        margin-top: 26px;
-      }
-    }
-
-    /* ===== Срочная новость: мигающий маркер ===== */
+        /* ===== Срочная новость: мигающий маркер ===== */
     .urgent {
       display: inline-flex;
       align-items: center;
@@ -1138,478 +1114,480 @@
     @media (prefers-reduced-motion: reduce) {
       .urgent::before { animation: none; }
     }
-  </style>
+
+</style>
 </head>
 <body>
 
-  <header class="site">
-    <div class="header-inner">
-      <a class="logo" href="/"><img src="/img/logo.svg" alt="Логотип ГРАДУС" width="48" height="48" class="logo-img">ГРАДУС</a>
-      <div class="header-date" id="today"></div>
-      <div class="search-wrap">
-        <input type="search" id="search" placeholder="Поиск по новостям…" aria-label="Поиск по новостям" autocomplete="off">
-        <div class="search-suggest" id="suggest"></div>
-      </div>
+<header class="site">
+  <div class="header-inner">
+    <a class="logo" href="/"><img src="/img/logo.svg" alt="Логотип ГРАДУС" width="48" height="48" class="logo-img">ГРАДУС</a>
+    <div class="header-date" id="today"></div>
+    <div class="search-wrap">
+      <input type="search" id="search" placeholder="Поиск по новостям…" aria-label="Поиск по новостям" autocomplete="off">
+      <div class="search-suggest" id="suggest"></div>
     </div>
-    <nav class="main-nav" aria-label="Категории">
-      <a href="/" class="active">Главная</a>
-      <a href="#" data-cat="ДТП">ДТП</a>
-      <a href="#" data-cat="Пожары">Пожары</a>
-      <a href="#" data-cat="Криминал">Криминал</a>
-      <a href="#" data-cat="ЧС">ЧС</a>
-      <a href="#" data-cat="Общество">Общество</a>
-    </nav>
-  </header>
+  </div>
+  <nav class="main-nav" aria-label="Категории">
+    <a href="/" class="active">Главная</a>
+    <a href="#" data-cat="ДТП">ДТП</a>
+    <a href="#" data-cat="Пожары">Пожары</a>
+    <a href="#" data-cat="Криминал">Криминал</a>
+    <a href="#" data-cat="ЧС">ЧС</a>
+    <a href="#" data-cat="Общество">Общество</a>
+  </nav>
+</header>
 
-  <div class="ticker" aria-label="Лента заголовков">
-    <div class="ticker-blur"></div>
-    <div class="ticker-track" id="ticker-track"><span>Загрузка новостей…</span></div>
+<div class="ticker" aria-label="Лента заголовков">
+  <div class="ticker-blur"></div>
+  <div class="ticker-track" id="ticker-track"><span>Загрузка новостей…</span></div>
     <div class="ticker-label ticker-label--video">
-      <video autoplay muted loop playsinline src="img/label-siren.mp4"></video>
-      <span>Сейчас</span>
+    <video autoplay muted loop playsinline src="img/label-siren.mp4"></video>
+    <span>Сейчас</span>
+  </div>
+</div>
+<main>
+  <h1 class="page-title">Новости происшествий — ГРАДУС</h1>
+  <p class="page-sub">ДТП, пожары, криминал и ЧС: всё важное за сегодня</p>
+
+  <!-- 1. Hero -->
+  <section id="hero">
+    <div class="hero-card" id="hero-card" hidden></div>
+  </section>
+
+  <div class="hero-separator"></div>
+
+  <!-- 2. Коротко -->
+  <h2 class="section-title" id="brief-title" hidden>Коротко</h2>
+  <section class="brief" id="brief" hidden></section>
+
+  <!-- 3. Все новости: 5 карточек, «Выбор редакции», ещё 5 карточек -->
+  <div class="content-row">
+    <div>
+      <h2 class="section-title" id="grid-title">Все новости</h2>
+      <section id="news-grid" class="news-grid" aria-label="Лента новостей"></section>
+      <p class="empty" id="empty" hidden>Новостей пока нет. Но скоро появятся.</p>
     </div>
   </div>
 
-  <main>
-    <h1 class="page-title">Новости происшествий — ГРАДУС</h1>
-    <p class="page-sub">ДТП, пожары, криминал и ЧС: всё важное за сегодня</p>
+  <!-- 4. ТОП 5 -->
+  <aside class="top5-wrapper">
+    <h3 class="top5-title">ТОП 5</h3>
+    <ul class="top5-list" id="top5-list"></ul>
+  </aside>
 
-    <section id="hero">
-      <div class="hero-card" id="hero-card" hidden></div>
-    </section>
+  <!-- 5. Остальное как было -->
+  <nav class="pagination" id="pagination" aria-label="Страницы новостей" hidden></nav>
+  <p class="page-info" id="page-info" hidden></p>
+  <h2 class="section-title" id="catcards-title" hidden>Разделы</h2>
+  <section class="cat-cards" id="cat-cards" hidden></section>
+  <h2 class="section-title" id="stats-title" hidden>Сайт в цифрах</h2>
+  <section class="stats" id="stats" hidden></section>
+  <section class="seo-block">
+    <h2>О сайте</h2>
+    <p>«ГРАДУС» — независимый сайт новостей о происшествиях. Мы оперативно сообщаем о ДТП, пожарах, чрезвычайных ситуациях и преступлениях в России. Каждая новость проходит проверку перед публикацией.</p>
+    <p>Материалы обновляются круглосуточно. Чтобы ничего не пропустить, добавьте сайт в закладки и поделитесь ссылкой с друзьями.</p>
+  </section>
+</main>
+<footer class="site">
+  <div class="footer-inner">
+    <div><strong style="color:#fff">ГРАДУС</strong> — новости происшествий</div>
+    <div><a href="#hero">Главное</a> · <a href="#grid-title">Все новости</a> · <a href="#brief">Коротко</a></div>
+    <div>НАПИШИТЕ НАМ: <a href="mailto:gradusnews@inbox.ru">Стали свидетелем происшествия — присылайте нам на почту.</a></div>
+    <div class="footer-copy">© <span id="year"></span> ГРАДУС. Все права защищены. Копирование материалов только с активной ссылкой на источник.</div>
+  </div>
+</footer>
 
-    <div class="hero-separator"></div>
+<button class="to-top" id="to-top" aria-label="Наверх">↑</button>
 
-    <h2 class="section-title" id="brief-title" hidden>Коротко</h2>
-    <section class="brief" id="brief" hidden></section>
+<noscript><p style="text-align:center;padding:20px">Включите JavaScript, чтобы видеть ленту новостей ГРАДУС.</p></noscript>
 
-    <div class="content-row">
-      <div>
-        <h2 class="section-title" id="grid-title">Все новости</h2>
-        <section id="news-grid" class="news-grid" aria-label="Лента новостей"></section>
-        <p class="empty" id="empty" hidden>Новостей пока нет. Но скоро появятся.</p>
-      </div>
-      <aside class="top5-wrapper">
-        <h3 class="top5-title">ТОП 5</h3>
-        <ul class="top5-list" id="top5-list"></ul>
-      </aside>
-    </div>
+<script src="data.js"></script>
+<script src="/views.js" defer></script>
+<script>
+(function(){
+  var PAGE = 10, page = 1;
+  var grid = document.getElementById('news-grid');
+  var empty = document.getElementById('empty');
+  var pagin = document.getElementById('pagination');
+  var pageInfo = document.getElementById('page-info');
+  var cat = '', query = '';
+  var NEWS = (typeof window.NEWS !== 'undefined') ? window.NEWS : [];
+  NEWS.sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
 
-    <nav class="pagination" id="pagination" aria-label="Страницы новостей" hidden></nav>
-    <p class="page-info" id="page-info" hidden></p>
+  document.getElementById('today').textContent = new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var setHeaderH=function(){document.documentElement.style.setProperty('--header-h',document.querySelector('header.site').offsetHeight+'px');};setHeaderH();window.addEventListener('resize',setHeaderH);
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-    <h2 class="section-title" id="catcards-title" hidden>Разделы</h2>
-    <section class="cat-cards" id="cat-cards" hidden></section>
+  function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+  function fmt(d){ try{ return new Date(d).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}) + ', ' + new Date(d).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}); }catch(e){ return d; } }
 
-    <h2 class="section-title" id="stats-title" hidden>Сайт в цифрах</h2>
-    <section class="stats" id="stats" hidden></section>
+  function filtered(){
+    return NEWS.filter(function(n, idx){
+      if(idx === 0) return false; /* hero-статья не дублируется в ленте */
+      var okCat = !cat || n.category === cat;
+      var okQ = !query || (n.title+' '+(n.excerpt||'')).toLowerCase().indexOf(query) !== -1;
+      return okCat && okQ;
+    });
+  }
 
-    <section class="seo-block">
-      <h2>О сайте</h2>
-      <p>«ГРАДУС» — независимый сайт новостей о происшествиях. Мы оперативно сообщаем о ДТП, пожарах, чрезвычайных ситуациях и преступлениях в России. Каждая новость проходит проверку перед публикацией.</p>
-      <p>Материалы обновляются круглосуточно. Чтобы ничего не пропустить, добавьте сайт в закладки и поделитесь ссылкой с друзьями.</p>
-    </section>
-  </main>
+  /* ===== JPG-заглушки по разделам (папка img в корне репозитория) ===== */
+window.buildPlaceholder = function(category){
+  var map = {
+    'ДТП':      'img/placeholder-dtp.jpg',
+    'Пожары':   'img/placeholder-fire.jpg',
+    'Криминал': 'img/placeholder-crime.jpg',
+    'ЧС':       'img/placeholder-ems.jpg',
+    'Общество': 'img/placeholder-society.jpg'
+  };
+  return map[category] || 'img/placeholder-default.jpg';
+};
 
-  <footer class="site">
-    <div class="footer-inner">
-      <div><strong style="color:#fff">ГРАДУС</strong> — новости происшествий</div>
-      <div><a href="#hero">Главное</a> · <a href="#grid-title">Все новости</a> · <a href="#brief">Коротко</a></div>
-      <div>НАПИШИТЕ НАМ: <a href="mailto:gradusnews@inbox.ru">Стали свидетелем происшествия — присылайте нам на почту.</a></div>
-      <div class="footer-copy">© <span id="year"></span> ГРАДУС. Все права защищены. Копирование материалов только с активной ссылкой на источник.</div>
-    </div>
-  </footer>
 
-  <button class="to-top" id="to-top" aria-label="Наверх">↑</button>
+    /* ===== Бегущая строка: один проход, плавный вход справа, без дёргания ===== */
+  function ticker(){
+    var t = document.getElementById('ticker-track');
+    var src = (typeof window.TICKER !== 'undefined' && window.TICKER.length) ? window.TICKER : NEWS.slice(0,10);
+    var items = src.map(function(n, i){
+      var href = n.url || '#';
+      var dot  = (i < src.length - 1) ? '<span class="ticker-dot"></span>' : '';
+      return '<span>'+(n.urgent ? '<span class="urgent">Молния</span>' : '')+'<a href="'+esc(href)+'">'+esc(n.title)+'</a>'+dot+'</span>';
+    });
+    if(!items.length) items = ['<span>Новости появятся скоро</span>'];
 
-  <noscript><p style="text-align:center;padding:20px">Включите JavaScript, чтобы видеть ленту новостей ГРАДУС.</p></noscript>
+    t.innerHTML = items.join('');
 
-  <script src="data.js"></script>
-  <script src="/views.js" defer></script>
+    // скорость 60 пикселей в секунду, дистанция = ширина ленты минус ширина экрана
+    var dist = t.scrollWidth - window.innerWidth;
+    if(dist > 0){ t.style.animationDuration = Math.max(20, Math.round(dist/60)) + 's'; }
+    else { t.style.animationDuration = '40s'; }
+  }
 
-  <script>
-    (function(){
-      var PAGE = 10, page = 1;
-      var grid = document.getElementById('news-grid');
-      var empty = document.getElementById('empty');
-      var pagin = document.getElementById('pagination');
-      var pageInfo = document.getElementById('page-info');
-      var cat = '', query = '';
-      var NEWS = (typeof window.NEWS !== 'undefined') ? window.NEWS : [];
-      NEWS.sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
+  /* ===== Главное ===== */
+  function hero(){
+    var card = document.getElementById('hero-card');
+    if(!NEWS.length){ card.hidden = true; return; }
+    var n = NEWS[0];
+    var img = '<div class="hero-img"><img src="'+(n.image ? esc(n.image) : buildPlaceholder(n.category))+'" alt="'+esc(n.title)+'" loading="lazy"></div>';
+    card.innerHTML = img
+      + '<div class="hero-body">'
+      + '<div class="hero-label">Главное сейчас</div>'
+      + '<h2><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a></h2>'
+      + (n.excerpt ? '<p>'+esc(n.excerpt)+'</p>' : '')
+      + '<div class="hero-meta"><span class="badge">'+esc(n.category)+'</span> &nbsp;'+fmt(n.date)+'</div>'
+      + '</div>';
+    card.hidden = false;
+  }
 
-      document.getElementById('today').textContent = new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-      var setHeaderH=function(){document.documentElement.style.setProperty('--header-h',document.querySelector('header.site').offsetHeight+'px');};setHeaderH();window.addEventListener('resize',setHeaderH);
-      document.getElementById('year').textContent = new Date().getFullYear();
+  /* ===== Карточка ===== */
+  function card(n){
+    var img = '<img src="'+(n.image ? esc(n.image) : buildPlaceholder(n.category))+'" alt="'+esc(n.title)+'" loading="lazy">';
+    var url = esc(n.url||'#');
+    return '<article class="card" itemscope itemtype="https://schema.org/NewsArticle">'
+      + '<div class="card-img-wrap">'+img+'</div>'
+      + '<div class="card-body">'
+      + '<div class="card-meta"><span class="badge">'+esc(n.category)+'</span><span class="card-date">'+fmt(n.date)+'</span></div>'
+      + '<h2 itemprop="headline"><a href="'+url+'" itemprop="url">'+esc(n.title)+'</a></h2>'
+      + (n.excerpt ? '<p class="card-excerpt" itemprop="description">'+esc(n.excerpt)+'</p>' : '')
+      + '</div></article>';
+  }
 
-      function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
-      function fmt(d){ try{ return new Date(d).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}) + ', ' + new Date(d).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}); }catch(e){ return d; } }
+  /* ===== Пагинация ===== */
+  function totalPages(list){ return Math.max(1, Math.ceil(list.length / PAGE)); }
 
-      function filtered(){
-        return NEWS.filter(function(n, idx){
-          if(idx === 0) return false; /* hero-статья не дублируется в ленте */
-          var okCat = !cat || n.category === cat;
-          var okQ = !query || (n.title+' '+(n.excerpt||'')).toLowerCase().indexOf(query) !== -1;
-          return okCat && okQ;
-        });
+  function renderPagination(tp, total){
+    if(tp <= 1){ pagin.hidden = true; pageInfo.hidden = true; return; }
+    var html = '<button class="page-btn" data-page="prev" '+(page===1?'disabled':'')+'>‹</button>';
+    function num(i){
+      html += '<button class="page-btn'+(i===page?' active':'')+'" data-page="'+i+'">'+i+'</button>';
+    }
+    function dots(){
+      html += '<span class="page-btn" style="border:none;background:none;cursor:default;pointer-events:none">…</span>';
+    }
+    if(tp <= 6){
+      for(var i=1;i<=tp;i++) num(i);
+    } else if(page <= 5){
+      for(var j=1;j<=5;j++) num(j);
+      dots();
+      num(tp);
+    } else {
+      num(1);
+      dots();
+      var from = Math.max(2, page-1), to = Math.min(tp-1, page+1);
+      if(from > 2) dots();
+      for(var k=from;k<=to;k++) num(k);
+      if(to < tp-1) dots();
+      num(tp);
+    }
+    html += '<button class="page-btn" data-page="next" '+(page===tp?'disabled':'')+'>›</button>';
+    pagin.innerHTML = html;
+    pagin.hidden = false;
+    pageInfo.textContent = 'Показаны ' + ((page-1)*PAGE+1) + '–' + Math.min(page*PAGE, total) + ' из ' + total + ' новостей';
+    pageInfo.hidden = false;
+  }
+
+  pagin.addEventListener('click', function(e){
+    var b = e.target.closest('.page-btn'); if(!b) return;
+    var tp = totalPages(filtered());
+    var p = b.dataset.page;
+    if(p === 'prev'){ page = Math.max(1, page-1); }
+    else if(p === 'next'){ page = Math.min(tp, page+1); }
+    else { page = parseInt(p, 10); }
+    renderPage();
+    document.getElementById('grid-title').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* ===== Выбор редакции: ручной список из data.js (window.PICKED) ===== */
+  function pickedHTML(excludeUrls){
+    var items = (typeof window.PICKED !== 'undefined')
+      ? window.PICKED.filter(function(n){ return excludeUrls.indexOf(n.url) === -1; }).slice(0, 4)
+      : [];
+    if(!items.length) return '';
+    var rows = items.map(function(n, i){
+      var d = new Date(n.date);
+      var t = isNaN(d.getTime()) ? '' : ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+      return '<li class="picked-item"><span class="picked-num">'+(i+1)+'</span>'
+        + '<div><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a>'
+        + (t ? ' <span class="picked-time">'+t+'</span>' : '') + '</div></li>';
+    }).join('');
+    return '<div class="picked-block"><section class="picked">'
+      + '<h2 class="picked-title">Выбор редакции</h2>'
+      + '<ul style="list-style:none;margin:0;padding:0">' + rows + '</ul>'
+      + '</section></div>';
+  }
+
+  function renderPage(){
+    var list = filtered();
+    var tp = totalPages(list);
+    if(page > tp) page = tp;
+    var cards = list.slice((page-1)*PAGE, page*PAGE).map(card);
+    if(page === 1 && cards.length > 5){
+      var shown = list.slice(0, 5).map(function(n){ return n.url; });
+      if(NEWS.length && NEWS[0].url) shown.push(NEWS[0].url); /* hero не дублируем */
+      var picked = pickedHTML(shown);
+      if(picked) cards.splice(5, 0, picked);
+    }
+    grid.innerHTML = cards.join('');
+    empty.hidden = list.length > 0;
+    renderPagination(tp, list.length);
+  }
+
+  /* ===== Статистика ===== */
+  function stats(){
+    if(!NEWS.length) return;
+    var cats = {}; NEWS.forEach(function(n){ cats[n.category] = (cats[n.category]||0)+1; });
+    var sec = document.getElementById('stats');
+    sec.innerHTML =
+      '<div class="stat"><b>'+NEWS.length+'</b><span>новостей на сайте</span></div>'
+      + '<div class="stat"><b>'+Object.keys(cats).length+'</b><span>рубрик</span></div>'
+      + '<div class="stat"><b>'+fmt(NEWS[0].date).split(',')[0]+'</b><span>последнее обновление</span></div>';
+    document.getElementById('stats-title').hidden = false;
+    sec.hidden = false;
+  }
+
+  /* ===== Разделы ===== */
+  function catCards(){
+    if(!NEWS.length) return;
+    var cats = {}; NEWS.forEach(function(n){ cats[n.category] = (cats[n.category]||0)+1; });
+    var sec = document.getElementById('cat-cards');
+    sec.innerHTML = Object.keys(cats).map(function(c){
+      return '<button class="cat-card" data-cat="'+esc(c)+'"><b>'+esc(c)+'</b><span>'+cats[c]+' материал(ов)</span></button>';
+    }).join('');
+    document.getElementById('catcards-title').hidden = false;
+    sec.hidden = false;
+  }
+
+  function applyCat(c){
+    cat = c; page = 1;
+    document.querySelectorAll('.cat-btn').forEach(function(x){ x.classList.toggle('active', x.dataset.cat === c); });
+    document.querySelectorAll('nav.main-nav a').forEach(function(a){ a.classList.toggle('active', a.dataset.cat === c); });
+    document.getElementById('grid-title').textContent = c ? c : 'Все новости';
+    renderPage();
+    document.getElementById('grid-title').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  document.getElementById('cat-cards').addEventListener('click', function(e){
+    var b = e.target.closest('.cat-card'); if(!b) return;
+    applyCat(b.dataset.cat);
+  });
+
+  /* ===== Коротко ===== */
+  function brief(){
+    if(NEWS.length < 2) return;
+    var sec = document.getElementById('brief');
+    sec.innerHTML = NEWS.slice(0,10).map(function(n){
+      var d = new Date(n.date);
+      var t = ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+      return '<div class="brief-item"><span class="brief-time">'+t+'</span><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a></div>';
+    }).join('');
+    document.getElementById('brief-title').hidden = false;
+    sec.hidden = false;
+  }
+
+  document.querySelectorAll('nav.main-nav a[data-cat]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      applyCat(a.dataset.cat);
+    });
+  });
+
+  /* ===== Умный поиск: индекс, подсказки, клавиатура ===== */
+  function plainText(html){
+    var d = document.createElement('div');
+    d.innerHTML = html || '';
+    return (d.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function norm(s){ return (s || '').toLowerCase().replace(/ё/g, 'е'); }
+
+  var INDEX = NEWS.map(function(n){
+    return {
+      url: n.url || '#',
+      title: n.title || '',
+      excerpt: n.excerpt || '',
+      category: n.category || '',
+      text: plainText(n.content)
+    };
+  });
+
+  var searchInput = document.getElementById('search');
+  var suggest = document.getElementById('suggest');
+  var sugList = [], sugActive = -1;
+
+  function scoreItem(item, words){
+    var t = norm(item.title), e = norm(item.excerpt),
+        c = norm(item.category), x = norm(item.text);
+    var hay = t + ' ' + e + ' ' + c + ' ' + x;
+    var score = 0;
+    for(var i = 0; i < words.length; i++){
+      var w = words[i];
+      if(hay.indexOf(w) === -1) return 0; /* каждое слово запроса должно найтись */
+      if(t.indexOf(w) !== -1) score += 10;
+      if(e.indexOf(w) !== -1) score += 5;
+      if(c.indexOf(w) !== -1) score += 4;
+      if(x.indexOf(w) !== -1) score += 1;
+    }
+    return score;
+  }
+
+  function hlMark(text, words){
+    var low = norm(text), pos = -1, len = 0;
+    for(var i = 0; i < words.length; i++){
+      var p = low.indexOf(words[i]);
+      if(p !== -1 && (pos === -1 || p < pos)){ pos = p; len = words[i].length; }
+    }
+    if(pos === -1) return esc(text);
+    return esc(text.slice(0, pos)) + '<mark>' + esc(text.slice(pos, pos + len)) + '</mark>' + esc(text.slice(pos + len));
+  }
+
+  function closeSuggest(){
+    suggest.classList.remove('open');
+    sugList = []; sugActive = -1;
+  }
+
+  function paintActive(){
+    var rows = suggest.querySelectorAll('.suggest-item');
+    rows.forEach(function(r, i){ r.classList.toggle('active', i === sugActive); });
+  }
+
+  function renderSuggest(words){
+    if(!words.length){ closeSuggest(); return; }
+    var hits = [];
+    for(var i = 0; i < INDEX.length; i++){
+      var s = scoreItem(INDEX[i], words);
+      if(s > 0) hits.push({ item: INDEX[i], score: s });
+    }
+    hits.sort(function(a, b){ return b.score - a.score; });
+    sugList = hits.slice(0, 8).map(function(h){ return h.item; });
+    if(!sugList.length){
+      suggest.innerHTML = '<div class="suggest-empty">По запросу ничего не найдено</div>';
+      suggest.classList.add('open');
+      sugActive = -1;
+      return;
+    }
+    suggest.innerHTML = sugList.map(function(item){
+      return '<div class="suggest-item" data-url="' + esc(item.url) + '">'
+        + '<span class="cat">' + esc(item.category) + '</span>'
+        + '<span class="t">' + hlMark(item.title, words) + '</span>'
+        + '</div>';
+    }).join('');
+    suggest.classList.add('open');
+    sugActive = -1;
+  }
+
+  searchInput.addEventListener('input', function(e){
+    query = e.target.value.trim().toLowerCase();
+    page = 1; renderPage();
+    renderSuggest(norm(query).split(/\s+/).filter(Boolean));
+  });
+
+  searchInput.addEventListener('keydown', function(e){
+    if(!suggest.classList.contains('open')) return;
+    if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+      e.preventDefault();
+      if(!sugList.length) return;
+      sugActive = e.key === 'ArrowDown'
+        ? (sugActive + 1) % sugList.length
+        : (sugActive <= 0 ? sugList.length - 1 : sugActive - 1);
+      paintActive();
+    } else if(e.key === 'Enter'){
+      if(sugActive >= 0 && sugList[sugActive]){
+        window.location.href = sugList[sugActive].url;
+      } else if(sugList.length){
+        window.location.href = sugList[0].url;
       }
+    } else if(e.key === 'Escape'){
+      closeSuggest();
+    }
+  });
 
-      /* ===== JPG-заглушки по разделам (папка img в корне репозитория) ===== */
-      window.buildPlaceholder = function(category){
-        var map = {
-          'ДТП':      'img/placeholder-dtp.jpg',
-          'Пожары':   'img/placeholder-fire.jpg',
-          'Криминал': 'img/placeholder-crime.jpg',
-          'ЧС':       'img/placeholder-ems.jpg',
-          'Общество': 'img/placeholder-society.jpg'
-        };
-        return map[category] || 'img/placeholder-default.jpg';
-      };
+  suggest.addEventListener('mousedown', function(e){
+    var row = e.target.closest('.suggest-item');
+    if(!row) return;
+    e.preventDefault();
+    window.location.href = row.dataset.url;
+  });
 
-      /* ===== Бегущая строка: один проход, плавный вход справа, без дёргания ===== */
-      function ticker(){
-        var t = document.getElementById('ticker-track');
-        var src = (typeof window.TICKER !== 'undefined' && window.TICKER.length) ? window.TICKER : NEWS.slice(0,10);
-        var items = src.map(function(n, i){
-          var href = n.url || '#';
-          var dot  = (i < src.length - 1) ? '<span class="ticker-dot"></span>' : '';
-          return '<span>'+(n.urgent ? '<span class="urgent">Молния</span>' : '')+'<a href="'+esc(href)+'">'+esc(n.title)+'</a>'+dot+'</span>';
-        });
-        if(!items.length) items = ['<span>Новости появятся скоро</span>'];
+  document.addEventListener('click', function(e){
+    if(e.target === searchInput || suggest.contains(e.target)) return;
+    closeSuggest();
+  });
 
-        t.innerHTML = items.join('');
+  /* ===== Наверх ===== */
+  var topBtn = document.getElementById('to-top');
+  window.addEventListener('scroll', function(){
+    topBtn.classList.toggle('show', window.scrollY > 600);
+  });
+  topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
 
-        // скорость 60 пикселей в секунду, дистанция = ширина ленты минус ширина экрана
-        var dist = t.scrollWidth - window.innerWidth;
-        if(dist > 0){ t.style.animationDuration = Math.max(20, Math.round(dist/60)) + 's'; }
-        else { t.style.animationDuration = '40s'; }
-      }
+    /* ===== ТОП 5 — ручной список из data.js (window.TOP5) ===== */
+  function top5(){
+    var list = document.getElementById('top5-list');
+    var items = (typeof window.TOP5 !== 'undefined') ? window.TOP5.slice(0, 5) : [];
+    if(!items.length){
+      list.innerHTML = '<li class="top5-empty">Загрузка...</li>';
+      return;
+    }
+    list.innerHTML = items.map(function(n){
+      var d = new Date(n.date);
+      var t = isNaN(d.getTime()) ? '' :
+        d.toLocaleDateString('ru-RU') + ', ' + ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+      return '<li class="top5-item"><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a>'
+        + (t ? '<span class="top5-time">'+t+'</span>' : '')
+        + '</li>';
+    }).join('');
+  }
 
-      /* ===== Главное ===== */
-      function hero(){
-        var card = document.getElementById('hero-card');
-        if(!NEWS.length){ card.hidden = true; return; }
-        var n = NEWS[0];
-        var img = '<div class="hero-img"><img src="'+(n.image ? esc(n.image) : buildPlaceholder(n.category))+'" alt="'+esc(n.title)+'" loading="lazy"></div>';
-        card.innerHTML = img
-          + '<div class="hero-body">'
-          + '<div class="hero-label">Главное сейчас</div>'
-          + '<h2><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a></h2>'
-          + (n.excerpt ? '<p>'+esc(n.excerpt)+'</p>' : '')
-          + '<div class="hero-meta"><span class="badge">'+esc(n.category)+'</span> &nbsp;'+fmt(n.date)+'</div>'
-          + '</div>';
-        card.hidden = false;
-      }
-
-      /* ===== Карточка ===== */
-      function card(n){
-        var img = '<img src="'+(n.image ? esc(n.image) : buildPlaceholder(n.category))+'" alt="'+esc(n.title)+'" loading="lazy">';
-        var url = esc(n.url||'#');
-        return '<article class="card" itemscope itemtype="https://schema.org/NewsArticle">'
-          + '<div class="card-img-wrap">'+img+'</div>'
-          + '<div class="card-body">'
-          + '<div class="card-meta"><span class="badge">'+esc(n.category)+'</span><span class="card-date">'+fmt(n.date)+'</span></div>'
-          + '<h2 itemprop="headline"><a href="'+url+'" itemprop="url">'+esc(n.title)+'</a></h2>'
-          + (n.excerpt ? '<p class="card-excerpt" itemprop="description">'+esc(n.excerpt)+'</p>' : '')
-          + '</div></article>';
-      }
-
-      /* ===== Пагинация ===== */
-      function totalPages(list){ return Math.max(1, Math.ceil(list.length / PAGE)); }
-
-      function renderPagination(tp, total){
-        if(tp <= 1){ pagin.hidden = true; pageInfo.hidden = true; return; }
-        var html = '<button class="page-btn" data-page="prev" '+(page===1?'disabled':'')+'>‹</button>';
-        function num(i){
-          html += '<button class="page-btn'+(i===page?' active':'')+'" data-page="'+i+'">'+i+'</button>';
-        }
-        function dots(){
-          html += '<span class="page-btn" style="border:none;background:none;cursor:default;pointer-events:none">…</span>';
-        }
-        if(tp <= 6){
-          for(var i=1;i<=tp;i++) num(i);
-        } else if(page <= 5){
-          for(var j=1;j<=5;j++) num(j);
-          dots();
-          num(tp);
-        } else {
-          num(1);
-          dots();
-          var from = Math.max(2, page-1), to = Math.min(tp-1, page+1);
-          if(from > 2) dots();
-          for(var k=from;k<=to;k++) num(k);
-          if(to < tp-1) dots();
-          num(tp);
-        }
-        html += '<button class="page-btn" data-page="next" '+(page===tp?'disabled':'')+'>›</button>';
-        pagin.innerHTML = html;
-        pagin.hidden = false;
-        pageInfo.textContent = 'Показаны ' + ((page-1)*PAGE+1) + '–' + Math.min(page*PAGE, total) + ' из ' + total + ' новостей';
-        pageInfo.hidden = false;
-      }
-
-      pagin.addEventListener('click', function(e){
-        var b = e.target.closest('.page-btn'); if(!b) return;
-        var tp = totalPages(filtered());
-        var p = b.dataset.page;
-        if(p === 'prev'){ page = Math.max(1, page-1); }
-        else if(p === 'next'){ page = Math.min(tp, page+1); }
-        else { page = parseInt(p, 10); }
-        renderPage();
-        document.getElementById('grid-title').scrollIntoView({behavior:'smooth', block:'start'});
-      });
-
-            /* ===== Выбор редакции: ручной список из data.js (window.PICKED) ===== */
-      function pickedHTML(excludeUrls){
-        var items = (typeof window.PICKED !== 'undefined')
-          ? window.PICKED.filter(function(n){ return excludeUrls.indexOf(n.url) === -1; }).slice(0, 4)
-          : [];
-        if(!items.length) return '';
-        var rows = items.map(function(n, i){
-          var d = new Date(n.date);
-          var t = isNaN(d.getTime()) ? '' : ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
-          return '<li class="picked-item"><span class="picked-num">'+(i+1)+'</span>'
-            + '<div><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a>'
-            + (t ? ' <span class="picked-time">'+t+'</span>' : '') + '</div></li>';
-        }).join('');
-        return '<div class="picked-block"><section class="picked">'
-          + '<h2 class="picked-title">Выбор редакции</h2>'
-          + '<ul style="list-style:none;margin:0;padding:0">' + rows + '</ul>'
-          + '</section></div>';
-      }
-
-      function renderPage(){
-        var list = filtered();
-        var tp = totalPages(list);
-        if(page > tp) page = tp;
-        var cards = list.slice((page-1)*PAGE, page*PAGE).map(card);
-        if(page === 1 && cards.length > 4){
-          var shown = list.slice(0, 4).map(function(n){ return n.url; });
-          if(NEWS.length && NEWS[0].url) shown.push(NEWS[0].url); /* hero не дублируем */
-          var picked = pickedHTML(shown);
-          if(picked) cards.splice(4, 0, picked);
-        }
-        grid.innerHTML = cards.join('');
-        empty.hidden = list.length > 0;
-        renderPagination(tp, list.length);
-      }
-
-      /* ===== Статистика ===== */
-      function stats(){
-        if(!NEWS.length) return;
-        var cats = {}; NEWS.forEach(function(n){ cats[n.category] = (cats[n.category]||0)+1; });
-        var sec = document.getElementById('stats');
-        sec.innerHTML =
-          '<div class="stat"><b>'+NEWS.length+'</b><span>новостей на сайте</span></div>'
-          + '<div class="stat"><b>'+Object.keys(cats).length+'</b><span>рубрик</span></div>'
-          + '<div class="stat"><b>'+fmt(NEWS[0].date).split(',')[0]+'</b><span>последнее обновление</span></div>';
-        document.getElementById('stats-title').hidden = false;
-        sec.hidden = false;
-      }
-
-      /* ===== Разделы ===== */
-      function catCards(){
-        if(!NEWS.length) return;
-        var cats = {}; NEWS.forEach(function(n){ cats[n.category] = (cats[n.category]||0)+1; });
-        var sec = document.getElementById('cat-cards');
-        sec.innerHTML = Object.keys(cats).map(function(c){
-          return '<button class="cat-card" data-cat="'+esc(c)+'"><b>'+esc(c)+'</b><span>'+cats[c]+' материал(ов)</span></button>';
-        }).join('');
-        document.getElementById('catcards-title').hidden = false;
-        sec.hidden = false;
-      }
-
-      function applyCat(c){
-        cat = c; page = 1;
-        document.querySelectorAll('.cat-btn').forEach(function(x){ x.classList.toggle('active', x.dataset.cat === c); });
-        document.querySelectorAll('nav.main-nav a').forEach(function(a){ a.classList.toggle('active', a.dataset.cat === c); });
-        document.getElementById('grid-title').textContent = c ? c : 'Все новости';
-        renderPage();
-        document.getElementById('grid-title').scrollIntoView({behavior:'smooth', block:'start'});
-      }
-
-      document.getElementById('cat-cards').addEventListener('click', function(e){
-        var b = e.target.closest('.cat-card'); if(!b) return;
-        applyCat(b.dataset.cat);
-      });
-
-      /* ===== Коротко ===== */
-      function brief(){
-        if(NEWS.length < 2) return;
-        var sec = document.getElementById('brief');
-        sec.innerHTML = NEWS.slice(1,7).map(function(n){
-          var d = new Date(n.date);
-          var t = ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
-          return '<div class="brief-item"><span class="brief-time">'+t+'</span><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a></div>';
-        }).join('');
-        document.getElementById('brief-title').hidden = false;
-        sec.hidden = false;
-      }
-
-      document.querySelectorAll('nav.main-nav a[data-cat]').forEach(function(a){
-        a.addEventListener('click', function(e){
-          e.preventDefault();
-          applyCat(a.dataset.cat);
-        });
-      });
-
-      /* ===== Умный поиск: индекс, подсказки, клавиатура ===== */
-      function plainText(html){
-        var d = document.createElement('div');
-        d.innerHTML = html || '';
-        return (d.textContent || '').replace(/\s+/g, ' ').trim();
-      }
-      function norm(s){ return (s || '').toLowerCase().replace(/ё/g, 'е'); }
-
-      var INDEX = NEWS.map(function(n){
-        return {
-          url: n.url || '#',
-          title: n.title || '',
-          excerpt: n.excerpt || '',
-          category: n.category || '',
-          text: plainText(n.content)
-        };
-      });
-
-      var searchInput = document.getElementById('search');
-      var suggest = document.getElementById('suggest');
-      var sugList = [], sugActive = -1;
-
-      function scoreItem(item, words){
-        var t = norm(item.title), e = norm(item.excerpt),
-            c = norm(item.category), x = norm(item.text);
-        var hay = t + ' ' + e + ' ' + c + ' ' + x;
-        var score = 0;
-        for(var i = 0; i < words.length; i++){
-          var w = words[i];
-          if(hay.indexOf(w) === -1) return 0; /* каждое слово запроса должно найтись */
-          if(t.indexOf(w) !== -1) score += 10;
-          if(e.indexOf(w) !== -1) score += 5;
-          if(c.indexOf(w) !== -1) score += 4;
-          if(x.indexOf(w) !== -1) score += 1;
-        }
-        return score;
-      }
-
-      function hlMark(text, words){
-        var low = norm(text), pos = -1, len = 0;
-        for(var i = 0; i < words.length; i++){
-          var p = low.indexOf(words[i]);
-          if(p !== -1 && (pos === -1 || p < pos)){ pos = p; len = words[i].length; }
-        }
-        if(pos === -1) return esc(text);
-        return esc(text.slice(0, pos)) + '<mark>' + esc(text.slice(pos, pos + len)) + '</mark>' + esc(text.slice(pos + len));
-      }
-
-      function closeSuggest(){
-        suggest.classList.remove('open');
-        sugList = []; sugActive = -1;
-      }
-
-      function paintActive(){
-        var rows = suggest.querySelectorAll('.suggest-item');
-        rows.forEach(function(r, i){ r.classList.toggle('active', i === sugActive); });
-      }
-
-      function renderSuggest(words){
-        if(!words.length){ closeSuggest(); return; }
-        var hits = [];
-        for(var i = 0; i < INDEX.length; i++){
-          var s = scoreItem(INDEX[i], words);
-          if(s > 0) hits.push({ item: INDEX[i], score: s });
-        }
-        hits.sort(function(a, b){ return b.score - a.score; });
-        sugList = hits.slice(0, 8).map(function(h){ return h.item; });
-        if(!sugList.length){
-          suggest.innerHTML = '<div class="suggest-empty">По запросу ничего не найдено</div>';
-          suggest.classList.add('open');
-          sugActive = -1;
-          return;
-        }
-        suggest.innerHTML = sugList.map(function(item){
-          return '<div class="suggest-item" data-url="' + esc(item.url) + '">'
-            + '<span class="cat">' + esc(item.category) + '</span>'
-            + '<span class="t">' + hlMark(item.title, words) + '</span>'
-            + '</div>';
-        }).join('');
-        suggest.classList.add('open');
-        sugActive = -1;
-      }
-
-      searchInput.addEventListener('input', function(e){
-        query = e.target.value.trim().toLowerCase();
-        page = 1; renderPage();
-        renderSuggest(norm(query).split(/\s+/).filter(Boolean));
-      });
-
-      searchInput.addEventListener('keydown', function(e){
-        if(!suggest.classList.contains('open')) return;
-        if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
-          e.preventDefault();
-          if(!sugList.length) return;
-          sugActive = e.key === 'ArrowDown'
-            ? (sugActive + 1) % sugList.length
-            : (sugActive <= 0 ? sugList.length - 1 : sugActive - 1);
-          paintActive();
-        } else if(e.key === 'Enter'){
-          if(sugActive >= 0 && sugList[sugActive]){
-            window.location.href = sugList[sugActive].url;
-          } else if(sugList.length){
-            window.location.href = sugList[0].url;
-          }
-        } else if(e.key === 'Escape'){
-          closeSuggest();
-        }
-      });
-
-      suggest.addEventListener('mousedown', function(e){
-        var row = e.target.closest('.suggest-item');
-        if(!row) return;
-        e.preventDefault();
-        window.location.href = row.dataset.url;
-      });
-
-      document.addEventListener('click', function(e){
-        if(e.target === searchInput || suggest.contains(e.target)) return;
-        closeSuggest();
-      });
-
-      /* ===== Наверх ===== */
-      var topBtn = document.getElementById('to-top');
-      window.addEventListener('scroll', function(){
-        topBtn.classList.toggle('show', window.scrollY > 600);
-      });
-      topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
-
-      /* ===== ТОП 5 — ручной список из data.js (window.TOP5) ===== */
-      function top5(){
-        var list = document.getElementById('top5-list');
-        var items = (typeof window.TOP5 !== 'undefined') ? window.TOP5.slice(0, 5) : [];
-        if(!items.length){
-          list.innerHTML = '<li class="top5-empty">Загрузка...</li>';
-          return;
-        }
-        list.innerHTML = items.map(function(n){
-          var d = new Date(n.date);
-          var t = isNaN(d.getTime()) ? '' :
-            d.toLocaleDateString('ru-RU') + ', ' + ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
-          return '<li class="top5-item"><a href="'+esc(n.url||'#')+'">'+esc(n.title)+'</a>'
-            + (t ? '<span class="top5-time">'+t+'</span>' : '')
-            + '</li>';
-        }).join('');
-      }
-
-      /* ===== Старт ===== */
-      hero();
-      stats();
-      catCards();
-      brief();
-      top5();
-      renderPage();
-      ticker();
-      window.addEventListener('resize', ticker);
-    })();
-  </script>
+  /* ===== Старт ===== */
+  hero();
+  stats();
+  catCards();
+  brief();
+  top5();
+  renderPage();
+  ticker();
+  window.addEventListener('resize', ticker);
+})();
+</script>
 
 </body>
 </html>
