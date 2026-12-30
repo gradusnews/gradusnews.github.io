@@ -960,7 +960,7 @@ window.addEventListener('error', function(e){
     if(t.length >= 5){ say('В ТОП 5 уже 5 новостей — уберите одну, чтобы добавить другую.', false); return; }
     var n = loadAll().filter(function(x){ return (x.slug || makeSlug(x.title)) === slug; })[0];
     if(!n){ say('Новость не найдена.', false); return; }
-    t.push({ slug: slug, title: n.title, url: articlePath(n), date: n.date });
+    t.unshift({ slug: slug, title: n.title, url: articlePath(n), date: n.date });
     saveTop5(t);
     say('Новость добавлена в ТОП 5. Она попадёт в data.js при публикации.');
   };
@@ -1018,7 +1018,7 @@ window.addEventListener('error', function(e){
       if(t[i].title.toLowerCase() === title.toLowerCase()){ say('Такой заголовок уже есть в строке.', false); return; }
     }
     if(t.length >= 10){ say('В бегущей строке уже 10 заголовков — уберите один, чтобы добавить другой.', false); return; }
-    t.push({ title: title, url: url });
+    t.unshift({ title: title, url: url });
     saveTicker(t);
     document.getElementById('ticker-title').value = '';
     document.getElementById('ticker-url').value = '';
