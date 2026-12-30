@@ -602,6 +602,7 @@ window.addEventListener('error', function(e){
     + '.article-img{margin:0 0 20px}\n'
     + '.article-img img{display:block;margin:0 auto;border-radius:var(--radius)}\n'
     + '.article-img figcaption{font-size:12px;color:var(--muted);margin-top:6px;text-align:center}\n'
+    + '.lead{font-size:18px;font-weight:600;color:#333;margin:0 0 16px;padding-left:12px;border-left:4px solid var(--red)}\n'
     + '.content{font-size:17px}\n'
     + '.content p{margin:0 0 16px}\n'
     + '.content h2{font-size:22px;margin:26px 0 10px}\n'
@@ -713,6 +714,7 @@ window.addEventListener('error', function(e){
       + '<span class="badge" itemprop="articleSection">' + escapeHtml(category) + '</span>\n'
       + '<h1 class="title" itemprop="headline">' + escapeHtml(n.title) + '</h1>\n'
       + '<div class="meta"><time datetime="' + iso + '" itemprop="datePublished">' + human + '</time> · ГРАДУС</div>\n'
+      + (n.excerpt ? '<p class="lead" itemprop="description">' + escapeHtml(n.excerpt) + '</p>\n' : '')
       + '<span id="article-views"></span>\n'
       + imgTag + '\n'
       + '<div class="content" itemprop="articleBody">' + content + '</div>\n'
