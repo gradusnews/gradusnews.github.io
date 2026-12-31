@@ -1209,21 +1209,9 @@ window.buildPlaceholder = function(category){
     function dots(){
       html += '<span class="page-btn" style="border:none;background:none;cursor:default;pointer-events:none">…</span>';
     }
-    if(tp <= 6){
-      for(var i=1;i<=tp;i++) num(i);
-    } else if(page <= 5){
-      for(var j=1;j<=5;j++) num(j);
-      dots();
-      num(tp);
-    } else {
-      num(1);
-      dots();
-      var from = Math.max(2, page-1), to = Math.min(tp-1, page+1);
-      if(from > 2) dots();
-      for(var k=from;k<=to;k++) num(k);
-      if(to < tp-1) dots();
-      num(tp);
-    }
+    for(var j=1;j<=5;j++) num(j);
+    dots();
+    num(tp);
     html += '<button class="page-btn" data-page="next" '+(page===tp?'disabled':'')+'>›</button>';
     pagin.innerHTML = html;
     pagin.hidden = false;
