@@ -583,6 +583,11 @@ var NEWS = [
 ];
 window.TOP5 = [
   {
+    "title": "У пещеры «Подарок» под Красноярском обвалился грунт",
+    "url": "news/u-peschery-podarok-pod-krasnoyarskom-obvalilsya-grunt.html",
+    "date": "2026-12-31T08:15:10.831Z"
+  },
+  {
     "title": "Тело новорождённого нашли на мусоросортировке в Брянске",
     "url": "news/telo-novorozhdennogo-nashli-na-musorosortirovke-v-bryanske.html",
     "date": "2026-12-29T10:18:40.201Z"
@@ -598,17 +603,16 @@ window.TOP5 = [
     "date": "2026-12-28T11:22:37.714Z"
   },
   {
-    "title": "Отец надругался над дочерью в Краснодарском крае",
-    "url": "news/otec-nadrugalsya-nad-docheryu-v-krasnodarskom-krae.html",
-    "date": "2026-12-28T15:18:21.706Z"
-  },
-  {
     "title": "В Перми третьи сутки ищут пропавшую школьницу",
     "url": "news/v-permi-treti-sutki-ischut-propavshuyu-shkolnicu.html",
     "date": "2026-12-28T13:47:10.233Z"
   }
 ];
 window.TICKER = [
+  {
+    "title": "Пять мирных жителей погибли, еще шестеро пострадали в результате украинских атак на Белгородскую область за минувшие сутки",
+    "url": ""
+  },
   {
     "title": "До 19 увеличилось число погибших после атаки ВСУ по Льгову в Курской области",
     "url": ""
